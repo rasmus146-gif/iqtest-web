@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<!-- Skapad av tools/bygg.py. Ändra där, inte här. -->
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fem i rad – luffarschack för Android</title>
+  <meta name="description" content="Klassiskt luffarschack på rutat papper eller på ett träbräde i 3D. Mot datorn, en kompis eller online. Gratis för Android.">
+  <meta name="theme-color" content="#F5EEDF">
+  <link rel="canonical" href="https://klokr.se/sv/femirad/">
+  <link rel="alternate" hreflang="sv" href="https://klokr.se/sv/femirad/">
+  <link rel="alternate" hreflang="en" href="https://klokr.se/femirad/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/icon-192.webp">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://klokr.se/sv/femirad/">
+  <meta property="og:title" content="Fem i rad – luffarschack för Android">
+  <meta property="og:description" content="Klassiskt luffarschack på rutat papper eller på ett träbräde i 3D. Mot datorn, en kompis eller online. Gratis för Android.">
+  <meta property="og:image" content="https://klokr.se/assets/dela-sv.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:locale" content="sv_SE">
+  <link rel="preload" href="/assets/fonts/Kalam-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/SpaceGrotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/klokr.css">
+  <link rel="stylesheet" href="/assets/hem.css">
+  <link rel="stylesheet" href="/assets/kanter.css">
+  <script src="/assets/neural.js" defer></script>
+  <script src="/assets/hem.js" defer></script><script src="/assets/parti.js" defer></script>
+</head>
+<body>
+  <a class="hoppa" href="#innehall">Till innehållet</a>
+  <div class="bg" aria-hidden="true"><div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div></div>
+
+  <header class="topp pa-papper">
+    <div class="stig"><a class="brand" href="/sv/"><span data-brain-logo></span>Klokr</a><span class="har">Fem i rad</span></div>
+    <div class="val"><a href="/sv/">Alla spel</a><a href="#villkor">Villkor</a><nav class="lang" aria-label="Språk"><a href="/sv/femirad/" hreflang="sv" lang="sv" aria-current="true" data-lang="sv">SV</a><a href="/femirad/?lang=en" hreflang="en" lang="en" data-lang="en">EN</a></nav></div>
+  </header>
+  <main id="innehall">
+    <section class="spelhuvud papper">
+      <div class="ark bara-nere" aria-hidden="true"><i class="fiber"></i><i class="blad"></i></div>
+      <div class="parti" data-parti data-status="#status" data-plan="#plan" data-hinder=".topp > *, .spelhuvud .hall > *" data-v="0" data-text='{"start": "Din tur. Ett kryss till räcker!", "borja": "Du börjar. Sätt ett kryss.", "tur": "Din tur.", "tanker": "Datorn tänker …", "vann": "Fem i rad! Tryck för ett nytt parti.", "forlorade": "Datorn fick fem. Tryck för revansch.", "lika": "Papperet är fullt. Tryck för ett nytt."}' tabindex="0" role="application" aria-label="Spelbart parti luffarschack. Piltangenterna flyttar, Enter sätter ett kryss."><svg aria-hidden="true"></svg></div>
+      <div class="inre">
+        <div class="hall">
+          <h1 class="hand">Fem i rad</h1>
+          <p class="lead">Klassiskt luffarschack, ritat med penna på rutat papper som aldrig tar slut. Prova direkt här på sidan.</p>
+          <div class="status" id="status" role="status">Din tur. Ett kryss till räcker!</div>
+          <div class="val-rad"><a class="knapp gron" href="https://play.google.com/store/apps/details?id=com.klokr.femirad"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.2 2.4c-.3.3-.4.7-.4 1.3v16.6c0 .6.1 1 .4 1.3l9.3-9.6-9.3-9.6Zm10.6 10.9 2.8 2.9-11.1 6.3c-.5.3-1 .3-1.4.1l9.7-9.3Zm0-2.6L5.1 1.4c.4-.2.9-.2 1.4.1l11.1 6.3-2.8 2.9Zm3.9-2.2 3 1.7c.9.5.9 1.4 0 1.9l-3 1.7-3-3.1 3-2.2Z"/></svg>Hämta på Google Play</a></div>
+          <p class="fine">Gratis för Android · Svenska och engelska</p>
+        </div>
+        <div class="scen" id="plan"></div>
+      </div>
+    </section>
+    <section class="bordet" style="margin-top:-24px">
+      <picture><source media="(max-width: 899px)" srcset="/assets/spel/tra-bred-liten.webp"><img src="/assets/spel/tra-bred.webp" width="2000" height="1000" alt="Turneringsparti på träbrädet med svarta och vita stenar"></picture>
+      <div class="wrap"><h2>Eller på ett träbräde i 3D</h2><p>Zooma in, vrid och luta. Välj svarta och vita stenar, eller blå och röda.</p></div>
+    </section>
+    <section class="papper pappersida" style="margin-top:-24px">
+      <div class="ark " aria-hidden="true"><i class="fiber"></i><i class="blad"></i></div>
+      <div class="lager">
+        <div class="wrap"><h2>Välj <span class="over">reglerna</span></h2><div class="tre"><div><h3>Klassiskt</h3><p>Oändligt bräde. Fem eller fler i rad vinner.</p></div><div><h3>Turnering</h3><p>19×19 och exakt fem i rad, med öppningen Swap2 och betänketid.</p></div><div><h3>Egna regler</h3><p>Välj bräde, öppning och klocka, och spara till nästa gång.</p></div></div></div>
+        <div class="wrap" style="margin-top:76px"><h2>Ensam, med en kompis eller online</h2></div>
+        <div class="remsa" tabindex="0" role="region" aria-label="Ensam, med en kompis eller online"><span class="tele"><img src="/assets/spel/femirad-start-sv.webp" width="520" height="1167" alt="Startsidan med din rank" loading="lazy"></span><span class="tele"><img src="/assets/spel/femirad-vinst-sv.webp" width="520" height="1167" alt="Fem kryss i rad på rutat papper, överstrukna med grönt" loading="lazy"></span><span class="tele"><img src="/assets/spel/femirad-turnering-sv.webp" width="520" height="1167" alt="Turneringsparti på träbrädet med svarta och vita stenar" loading="lazy"></span><span class="tele"><img src="/assets/spel/femirad-lobby-sv.webp" width="520" height="1167" alt="Lobbyn med lediga bord" loading="lazy"></span><span class="tele"><img src="/assets/spel/femirad-travinst-sv.webp" width="520" height="1167" alt="Fem blå stenar i rad på träbrädet" loading="lazy"></span><span class="tele"><img src="/assets/spel/femirad-ranker-sv.webp" width="520" height="1167" alt="Rankerna från Nybörjare till Stormästare" loading="lazy"></span></div>
+        <p class="wrap" style="color:var(--blyerts);margin:0 auto">Gratis med annonser mellan partierna. För spelare från 13 år.</p>
+      </div>
+    </section>
+    <div class="wrap avslut">
+      <section><h2>Integritet och villkor</h2><nav class="lappen legal" id="villkor" aria-label="Integritet och villkor: Fem i rad"><h3 class="vems"><img src="/assets/spel/femirad-ikon.webp" width="36" height="36" alt=""><span>Fem i rad</span></h3><a href="/femirad/integritet.html#sv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg><span>Integritetspolicy<small>Hur vi hanterar dina uppgifter</small></span></a><a href="/femirad/villkor.html#sv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg><span>Användarvillkor<small>Regler för att använda appen</small></span></a><a href="/femirad/radera.html#sv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg><span>Radera konto<small>Ta bort din profil och data</small></span></a></nav></section>
+      <section class="syskon"><h2>Fler spel från Klokr</h2><a class="kort natten" href="/sv/klokr/"><img src="/assets/spel/klokr-ikon.webp" width="72" height="72" alt=""><span><b>Klokr</b>IQ-test och hjärnträning. Alla frågor skapas av appen, så du får aldrig samma fråga två gånger.</span></a></section>
+    </div>
+  </main>
+
+  <footer class="wrap foot">
+    <nav aria-label="Juridiskt och support">
+      <a href="/sv/">Alla spel</a>
+      <a href="/sv/klokr/">Klokr</a>
+      <a href="/sv/femirad/">Fem i rad</a>
+      <a href="mailto:support@klokr.se">support@klokr.se</a>
+    </nav>
+    <small>&copy; 2026 Rasmus Johansson (Enskild firma)</small>
+  </footer>
+</body>
+</html>

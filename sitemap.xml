@@ -38,4 +38,32 @@
     <loc>https://klokr.se/challenge/</loc>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://klokr.se/klokr/</loc>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://klokr.se/sv/klokr/</loc>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://klokr.se/femirad/</loc>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://klokr.se/sv/femirad/</loc>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://klokr.se/femirad/integritet.html</loc>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://klokr.se/femirad/villkor.html</loc>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://klokr.se/femirad/radera.html</loc>
+    <priority>0.3</priority>
+  </url>
 </urlset>

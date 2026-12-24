@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<!-- Skapad av tools/bygg.py. Ändra där, inte här. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Five in a Row – Gomoku for Android</title>
+  <meta name="description" content="Classic Gomoku on squared paper or on a wooden board in 3D. Play the computer, a friend or online. Free for Android.">
+  <meta name="theme-color" content="#F5EEDF">
+  <link rel="canonical" href="https://klokr.se/femirad/">
+  <link rel="alternate" hreflang="sv" href="https://klokr.se/sv/femirad/">
+  <link rel="alternate" hreflang="en" href="https://klokr.se/femirad/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/icon-192.webp">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://klokr.se/femirad/">
+  <meta property="og:title" content="Five in a Row – Gomoku for Android">
+  <meta property="og:description" content="Classic Gomoku on squared paper or on a wooden board in 3D. Play the computer, a friend or online. Free for Android.">
+  <meta property="og:image" content="https://klokr.se/assets/dela-en.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:locale" content="en_US">
+  <script>
+    // Svenska webbläsare går till den svenska sidan, om engelska inte har valts.
+    (function () {
+      var pick = null;
+      try { pick = localStorage.getItem("klokr-lang"); } catch (e) {}
+      if (/[?&]lang=en\b/.test(location.search)) {
+        pick = "en";
+        try { localStorage.setItem("klokr-lang", "en"); } catch (e) {}
+      }
+      var lang = (navigator.language || navigator.userLanguage || "").toLowerCase();
+      if (pick === "sv" || (pick !== "en" && lang.indexOf("sv") === 0)) location.replace("/sv" + location.pathname + location.hash);
+    })();
+  </script>
+  <link rel="preload" href="/assets/fonts/Kalam-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/SpaceGrotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/klokr.css">
+  <link rel="stylesheet" href="/assets/hem.css">
+  <link rel="stylesheet" href="/assets/kanter.css">
+  <script src="/assets/neural.js" defer></script>
+  <script src="/assets/hem.js" defer></script><script src="/assets/parti.js" defer></script>
+</head>
+<body>
+  <a class="hoppa" href="#innehall">Skip to content</a>
+  <div class="bg" aria-hidden="true"><div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div></div>
+
+  <header class="topp pa-papper">
+    <div class="stig"><a class="brand" href="/?lang=en"><span data-brain-logo></span>Klokr</a><span class="har">Five in a Row</span></div>
+    <div class="val"><a href="/?lang=en">All games</a><a href="#villkor">Terms</a><nav class="lang" aria-label="Language"><a href="/sv/femirad/" hreflang="sv" lang="sv" data-lang="sv">SV</a><a href="/femirad/?lang=en" hreflang="en" lang="en" aria-current="true" data-lang="en">EN</a></nav></div>
+  </header>
+  <main id="innehall">
+    <section class="spelhuvud papper">
+      <div class="ark bara-nere" aria-hidden="true"><i class="fiber"></i><i class="blad"></i></div>
+      <div class="parti" data-parti data-status="#status" data-plan="#plan" data-hinder=".topp > *, .spelhuvud .hall > *" data-v="0" data-text='{"start": "Your turn. One more cross wins!", "borja": "You start. Place a cross.", "tur": "Your turn.", "tanker": "The computer is thinking …", "vann": "Five in a row! Tap for a new game.", "forlorade": "The computer got five. Tap for a rematch.", "lika": "The paper is full. Tap for a new one."}' tabindex="0" role="application" aria-label="Playable game of five in a row. Arrow keys move, Enter places a cross."><svg aria-hidden="true"></svg></div>
+      <div class="inre">
+        <div class="hall">
+          <h1 class="hand">Five in a Row</h1>
+          <p class="lead">The classic pen-and-paper game, also known as Gomoku, on squared paper that never runs out. Try it right here on the page.</p>
+          <div class="status" id="status" role="status">Your turn. One more cross wins!</div>
+          <div class="val-rad"><a class="knapp gron" href="https://play.google.com/store/apps/details?id=com.klokr.femirad"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.2 2.4c-.3.3-.4.7-.4 1.3v16.6c0 .6.1 1 .4 1.3l9.3-9.6-9.3-9.6Zm10.6 10.9 2.8 2.9-11.1 6.3c-.5.3-1 .3-1.4.1l9.7-9.3Zm0-2.6L5.1 1.4c.4-.2.9-.2 1.4.1l11.1 6.3-2.8 2.9Zm3.9-2.2 3 1.7c.9.5.9 1.4 0 1.9l-3 1.7-3-3.1 3-2.2Z"/></svg>Get it on Google Play</a></div>
+          <p class="fine">Free for Android · English and Swedish</p>
+        </div>
+        <div class="scen" id="plan"></div>
+      </div>
+    </section>
+    <section class="bordet" style="margin-top:-24px">
+      <picture><source media="(max-width: 899px)" srcset="/assets/spel/tra-bred-liten.webp"><img src="/assets/spel/tra-bred.webp" width="2000" height="1000" alt="A tournament game on the wooden board with black and white stones"></picture>
+      <div class="wrap"><h2>Or on a wooden board in 3D</h2><p>Zoom in, turn and tilt. Choose black and white stones, or blue and red.</p></div>
+    </section>
+    <section class="papper pappersida" style="margin-top:-24px">
+      <div class="ark " aria-hidden="true"><i class="fiber"></i><i class="blad"></i></div>
+      <div class="lager">
+        <div class="wrap"><h2>Choose the <span class="over">rules</span></h2><div class="tre"><div><h3>Classic</h3><p>Endless board. Five or more in a row wins.</p></div><div><h3>Tournament</h3><p>19×19 and exactly five in a row, with the Swap2 opening and a clock.</p></div><div><h3>Custom rules</h3><p>Pick the board, the opening and the clock, and save them for next time.</p></div></div></div>
+        <div class="wrap" style="margin-top:76px"><h2>Alone, with a friend or online</h2></div>
+        <div class="remsa" tabindex="0" role="region" aria-label="Alone, with a friend or online"><span class="tele"><img src="/assets/spel/femirad-start-en.webp" width="520" height="1167" alt="The home screen with your rank" loading="lazy"></span><span class="tele"><img src="/assets/spel/femirad-vinst-en.webp" width="520" height="1167" alt="Five crosses in a row on squared paper, highlighted in green" loading="lazy"></span><span class="tele"><img src="/assets/spel/femirad-turnering-en.webp" width="520" height="1167" alt="A tournament game on the wooden board with black and white stones" loading="lazy"></span><span class="tele"><img src="/assets/spel/femirad-lobby-en.webp" width="520" height="1167" alt="The lobby with open tables" loading="lazy"></span><span class="tele"><img src="/assets/spel/femirad-travinst-en.webp" width="520" height="1167" alt="Five blue stones in a row on the wooden board" loading="lazy"></span><span class="tele"><img src="/assets/spel/femirad-ranker-en.webp" width="520" height="1167" alt="The ranks from Beginner to Grandmaster" loading="lazy"></span></div>
+        <p class="wrap" style="color:var(--blyerts);margin:0 auto">Free, with ads between games. For players aged 13 and up.</p>
+      </div>
+    </section>
+    <div class="wrap avslut">
+      <section><h2>Privacy and terms</h2><nav class="lappen legal" id="villkor" aria-label="Privacy and terms: Five in a Row"><h3 class="vems"><img src="/assets/spel/femirad-ikon.webp" width="36" height="36" alt=""><span>Five in a Row</span></h3><a href="/femirad/integritet.html#en"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg><span>Privacy Policy<small>How we handle your data</small></span></a><a href="/femirad/villkor.html#en"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg><span>Terms of Use<small>Rules for using the app</small></span></a><a href="/femirad/radera.html#en"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg><span>Delete account<small>Remove your profile and data</small></span></a></nav></section>
+      <section class="syskon"><h2>More games from Klokr</h2><a class="kort natten" href="/klokr/?lang=en"><img src="/assets/spel/klokr-ikon.webp" width="72" height="72" alt=""><span><b>Klokr</b>IQ test and brain training. Every question is generated by the app, so you never get the same one twice.</span></a></section>
+    </div>
+  </main>
+
+  <footer class="wrap foot">
+    <nav aria-label="Legal and support">
+      <a href="/?lang=en">All games</a>
+      <a href="/klokr/?lang=en">Klokr</a>
+      <a href="/femirad/?lang=en">Five in a Row</a>
+      <a href="mailto:support@klokr.se">support@klokr.se</a>
+    </nav>
+    <small>&copy; 2026 Rasmus Johansson (Sole Proprietorship)</small>
+  </footer>
+</body>
+</html>

@@ -105,9 +105,8 @@
     import("/assets/brade.js").then(function (m) {
       brade = m.skapa(duk, { lage: lage, lugn: lugn, zoomad: zoomad });
       brade.svep(p); duk.classList.add("klar"); window.klokrBrade = brade;
-    }).catch(function () { // ingen WebGL: en stillbild i stället
-      var b = new Image(); b.className = "reservbild"; b.alt = duk.getAttribute("aria-label"); b.src = "/assets/spel/brade.webp";
-      duk.replaceWith(b); status.hidden = true; document.getElementById("zoom").hidden = true;
+    }).catch(function () { // ingen WebGL: stillbilden bakom får vara kvar
+      duk.remove(); status.hidden = document.getElementById("zoom").hidden = true;
     });
   }
 
@@ -126,7 +125,9 @@
   titlar[1 - app] = svep.dataset.andra;
   varldar.forEach(function (v, i) { v.querySelector(".ord").inert = i !== app; });
   till(app, false); rita();
-  addEventListener("load", function () { (window.requestIdleCallback || setTimeout)(hamta, { timeout: 2500 }); });
+  // I Fem i rad hämtas brädet genast. I Klokr väntar det tills sidan är klar och ingen rör den, och med datasparläge tills man sveper.
+  if (app) hamta();
+  else if (!(navigator.connection && navigator.connection.saveData)) addEventListener("load", function () { setTimeout(function () { (window.requestIdleCallback || setTimeout)(hamta, { timeout: 4000 }); }, 1500); });
   // En liten vink från papperet, så att man förstår att det går att dra fram
   if (!app && !lugn) setTimeout(function () { if (!app && p < .01 && !tag) { varldar[1].classList.add("vink"); varldar[1].addEventListener("animationend", function () { varldar[1].classList.remove("vink"); }); } }, 2600);
 })();

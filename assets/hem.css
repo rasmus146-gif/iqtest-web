@@ -76,7 +76,7 @@ h1, h2, h3 { text-wrap: balance; }
   .figur { grid-column: 2; }
   .figur .brain-stage { transform: translate(var(--px, 0), var(--py, 0)) rotate(calc(var(--p) * -14deg)) scale(1.62); }
   .natt .inre { padding-right: calc(var(--glimt) + var(--gutter)); }
-  .varld.papper .inre { padding-left: max(calc(var(--gutter) + 24px), var(--sidled)); }
+  .varld.papper .inre { --vp: max(calc(var(--gutter) + 24px), var(--sidled)); padding-left: var(--vp); grid-template-columns: calc(47% - var(--vp) * .53 - 34px) 1fr; }
   .vilken { font-size: 23px; gap: 14px; margin-bottom: 16px; }
   .vilken img { width: 48px; height: 48px; border-radius: 12px; }
   .rubrik { font-size: clamp(50px, 5.6vw, 88px); letter-spacing: -.035em; }
@@ -103,7 +103,8 @@ h1, h2, h3 { text-wrap: balance; }
 .ark i { position: absolute; inset: 0; }
 .ark .fiber { background: #FFFDF6; }
 .ark .blad, .papper .ord::before { background-color: var(--papper); background-image: var(--brus), linear-gradient(var(--rutnat) 1.3px, transparent 1.3px), linear-gradient(90deg, var(--rutnat) 1.3px, transparent 1.3px); background-size: 200px 200px, var(--ruta) var(--ruta), var(--ruta) var(--ruta); background-position: 0 100%; }
-.rivduk { position: absolute; inset: 0; background: #1D110A; }
+/* Stillbilden syns direkt; 3D-brädet tonas in ovanpå när det är hämtat (eller aldrig, utan WebGL) */
+.rivduk { position: absolute; inset: 0; background: #1D110A url("/assets/spel/brade-smal.webp") 50% 0 / cover no-repeat; }
 .rivduk canvas { display: block; width: 100%; height: 100%; opacity: 0; transition: opacity .7s; touch-action: pan-x pan-y; }
 .rivduk canvas.klar { opacity: 1; }
 /* Telefonen: brädet på bordet överst, och ritblocket med texten nedanför. Datorn: ett ark till vänster på bordet. */
@@ -111,8 +112,7 @@ h1, h2, h3 { text-wrap: balance; }
   .papper .ord::before { content: ""; position: absolute; z-index: -1; inset: -30px calc(-1 * var(--sidled)) -104px calc(-1 * var(--sidled) - 10px); box-shadow: 0 -8px 22px rgba(0, 0, 0, .5); }
   .papper .ord::after { content: ""; position: absolute; z-index: -1; left: calc(-1 * var(--sidled) - 10px); right: calc(-1 * var(--sidled)); top: -46px; height: 52px; background: var(--spiral) 50% 0 repeat-x; }
 }
-@media (min-width: 900px) { .rivduk { left: 40px; } .ark.vanster { z-index: 1; right: auto; width: 47%; } .varld.papper .inre { z-index: 2; } }
-.reservbild { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 72% 40%; }
+@media (min-width: 900px) { .rivduk { left: 40px; background-image: url("/assets/spel/brade.webp"); background-position: 72% 42%; } .ark.vanster { z-index: 1; right: auto; width: 47%; } .varld.papper .inre { z-index: 2; } }
 
 /* Appens remsa över brädet: vems tur det är */
 .status { position: absolute; z-index: 3; top: 74px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; justify-content: space-between; gap: 16px; width: min(330px, calc(100% - 60px)); min-height: 46px; padding: 0 14px; background: var(--brus) var(--lapp); box-shadow: 0 6px 16px rgba(58, 42, 14, .28), 0 1px 2px rgba(58, 42, 14, .3); font-size: 14px; font-weight: 800; pointer-events: none; }

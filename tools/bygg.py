@@ -276,8 +276,7 @@ def huvud(l, app, extra=""):
   <meta property="og:image" content="https://klokr.se/assets/dela-{APPAR[ton]}-{l}.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta property="og:locale" content="{"sv_SE" if l == "sv" else "en_US"}">{omdirigera}
-  <link rel="preload" href="/assets/fonts/Kalam-Bold.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/fonts/SpaceGrotesk.woff2" as="font" type="font/woff2" crossorigin>
+  {"".join(f'<link rel="preload" href="/assets/fonts/{x}.woff2" as="font" type="font/woff2" crossorigin>' for x in ([["SpaceGrotesk"], ["Kalam-Bold", "Nunito"]][ton]))}{'<link rel="modulepreload" href="/assets/brade.js" fetchpriority="low">' if app == 1 else ""}
   <link rel="stylesheet" href="/assets/klokr.css">
   <link rel="stylesheet" href="/assets/hem.css">
   <link rel="stylesheet" href="/assets/kanter.css">

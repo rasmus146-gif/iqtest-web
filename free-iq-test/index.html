@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<!-- Skapad av tools/bygg.py. Ändra där, inte här. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Free IQ test – 8 questions, instant results | Klokr</title>
+  <meta name="description" content="Take a free IQ test right in your browser. Eight questions on logic, numbers, shapes and words. See your estimate straight away, no sign-up.">
+  <meta name="theme-color" content="#070C26">
+  <link rel="canonical" href="https://klokr.se/free-iq-test/">
+  <link rel="alternate" hreflang="sv" href="https://klokr.se/sv/gratis-iq-test/">
+  <link rel="alternate" hreflang="en" href="https://klokr.se/free-iq-test/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/icon-192.webp">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://klokr.se/free-iq-test/">
+  <meta property="og:title" content="Free IQ test – 8 questions, instant results | Klokr">
+  <meta property="og:description" content="Take a free IQ test right in your browser. Eight questions on logic, numbers, shapes and words. See your estimate straight away, no sign-up.">
+  <meta property="og:image" content="https://klokr.se/assets/dela-klokr-en.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:locale" content="en_US">
+  <script>
+    // Svenska webbläsare går till den svenska sidan, om engelska inte har valts.
+    (function () {
+      var pick = null;
+      try { pick = localStorage.getItem("klokr-lang"); } catch (e) {}
+      if (/[?&]lang=en\b/.test(location.search)) {
+        pick = "en";
+        try { localStorage.setItem("klokr-lang", "en"); } catch (e) {}
+      }
+      var lang = (navigator.language || navigator.userLanguage || "").toLowerCase();
+      if (pick === "sv" || (pick !== "en" && lang.indexOf("sv") === 0)) location.replace("/sv/gratis-iq-test/" + location.hash);
+    })();
+  </script>
+  <link rel="preload" href="/assets/fonts/Kalam-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/SpaceGrotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/klokr.css">
+  <link rel="stylesheet" href="/assets/hem.css">
+  <link rel="stylesheet" href="/assets/kanter.css">
+  <script src="/assets/neural.js" defer></script>
+  <script src="/assets/hem.js" defer></script>
+  <script type="module" src="/assets/iq/prov.js"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Free IQ test – Klokr", "url": "https://klokr.se/free-iq-test/", "description": "Take a free IQ test right in your browser. Eight questions on logic, numbers, shapes and words. See your estimate straight away, no sign-up.", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "browserRequirements": "JavaScript", "inLanguage": "en", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "SEK"}, "publisher": {"@type": "Organization", "name": "Klokr", "url": "https://klokr.se/"}}</script>
+</head>
+<body data-app="0" data-kant="c">
+  <a class="hoppa" href="#innehall">Skip to content</a>
+  <div class="bg" aria-hidden="true"><div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div></div>
+
+  <header class="topp">
+    <a class="brand" data-ton href="/?lang=en" data-till="0"><span data-brain-logo></span>Klokr</a>
+    <div class="val"><a data-ton href="#villkor">Terms</a><nav class="lang" data-ton aria-label="Language"><a href="/sv/gratis-iq-test/" hreflang="sv" lang="sv" data-lang="sv">SV</a><a href="/free-iq-test/?lang=en" hreflang="en" lang="en" aria-current="true" data-lang="en">EN</a></nav></div>
+  </header>
+  <main id="innehall" class="iqsida">
+    <div class="wrap iq-topp"><h1 class="rubrik">Free IQ test</h1><p>Eight questions, instant results. No sign-up and no email.</p></div>
+    <div class="wrap iq-prov"><div class="prov" data-prov data-text='{"fraga": "Question %1 of %2", "formagor": ["Logical", "Numerical", "Spatial", "Verbal"], "svara": "Answer", "alt": "Option", "q": {"matrix": "Which figure fits in the empty square?", "mirror": "Which one is the mirror image? It may be rotated.", "rotation": "Which one is the same shape, rotated?", "odd": "Three are the same shape, rotated. Which one is not? A mirror image counts as a different shape.", "numgrid": "Every row, or every column, follows the same arithmetic rule. Which number belongs where the ? is?", "number": "Which number comes next?", "numberGap": "Which number belongs where the ? is?", "letter": "Which letter comes next?", "letterGap": "Which letter belongs where the ? is?"}, "uppskattning": "First estimate", "troligen": "IQ likely", "antal": "%1 of %2 right", "grov": "Your abilities · rough picture", "starkast": "Strongest", "not": "Eight questions give a wide range. The full test in the app narrows it: 24 questions in 10 minutes.", "ingen": "No estimate yet", "ingenNot": "The test did not find your level. Climb in the app starts from the basics and finds it.", "hela": "Take the full test in the app", "om": "Retake the quick test", "fin": "Klokr is a game and a training tool, not a clinical or psychological test.", "fel": "The questions could not be loaded. Reload the page and try again.", "play": "https://play.google.com/store/apps/details?id=se.klokr.app"}'><p class="p-laddar">Loading the questions …</p><noscript>The test needs JavaScript.</noscript></div></div>
+    <article class="wrap iq-text"><section><h2>How the test works</h2><p>You get two questions each on logic, numbers, shapes and words. The first four are easy. The last four adapt to how you are doing, so that your answers say as much as possible about your level.</p><p>The questions are made by the same engine as in the Klokr app, and the result is calculated the same way as the app’s quick test. There is no time limit here, so take the time you need.</p></section><section><h2>What does the result mean?</h2><p>IQ is a measure of how you do at problem solving compared with other people. The scale is set so that 100 is average, and about two in three people land between 85 and 115.</p><table><thead><tr><th>IQ</th><th>Share of the population</th></tr></thead><tbody><tr><td>Above 130</td><td>about 2%</td></tr><tr><td>115–130</td><td>about 14%</td></tr><tr><td>100–115</td><td>about 34%</td></tr><tr><td>85–100</td><td>about 34%</td></tr><tr><td>70–85</td><td>about 14%</td></tr><tr><td>Below 70</td><td>about 2%</td></tr></tbody></table></section><section><h2>How accurate is a free online IQ test?</h2><p>Eight questions are enough for a rough idea, not for an exact number. That is why we show a range instead of a single score: your result is likely in there, but not certain to be.</p><p>More questions make the range narrower. The full test in the app has 24 questions in 10 minutes, and the extended one has 40. If you need a score that an authority or a society will accept, you need a supervised test with a licensed psychologist or a testing organisation.</p></section>
+      <section><h2>Common questions</h2><details><summary>Is the IQ test really free?</summary><p>Yes. The test on this page costs nothing and you see the whole result straight away. The app is free too, with ads.</p></details><details><summary>Do I need to sign up?</summary><p>No. We ask for neither your name nor your email.</p></details><details><summary>Are my answers saved?</summary><p>No. Everything is calculated in your browser and nothing is sent to us. If you reload the page the test starts over.</p></details><details><summary>How long does it take?</summary><p>There is no time limit. Most questions can be solved in under a minute.</p></details><details><summary>Can I take the test again?</summary><p>Yes, and you will usually get different questions. But practice makes you better at the question types, so your first try says the most.</p></details></section>
+      <section class="iq-app"><img src="/assets/spel/klokr-ikon.webp" width="64" height="64" alt=""><div><h2>How high can you go?</h2><p>Klokr measures how you think and trains you to think sharper. Every question is generated by the app, so you never get the same question twice.</p><div class="handling"><a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=se.klokr.app"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.2 2.4c-.3.3-.4.7-.4 1.3v16.6c0 .6.1 1 .4 1.3l9.3-9.6-9.3-9.6Zm10.6 10.9 2.8 2.9-11.1 6.3c-.5.3-1 .3-1.4.1l9.7-9.3Zm0-2.6L5.1 1.4c.4-.2.9-.2 1.4.1l11.1 6.3-2.8 2.9Zm3.9-2.2 3 1.7c.9.5.9 1.4 0 1.9l-3 1.7-3-3.1 3-2.2Z"/></svg>Get it on Google Play</a><a class="btn btn-ghost" href="/?lang=en">More about Klokr</a></div></div></section>
+    </article>
+    <div class="slut">
+      <section class="wrap" id="villkor"><h2>Privacy and terms</h2><div class="par"><nav class="natten legal" aria-label="Privacy and terms: Klokr"><h3 class="vems"><img src="/assets/spel/klokr-ikon.webp" width="36" height="36" alt=""><span>Klokr</span></h3><a href="/privacy_policy.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg><span>Privacy Policy<small>How we handle your data</small></span></a><a href="/terms.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg><span>Terms of Use<small>Rules for using the app</small></span></a><a href="/radera_konto.html?lang=en"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg><span>Delete account<small>Remove your profile and data</small></span></a></nav></div></section>
+      <footer class="wrap foot" aria-label="Support"><a href="/femirad/?lang=en">Five in a Row</a><a href="mailto:support@klokr.se">support@klokr.se</a><small>&copy; 2026 Rasmus Johansson (Sole Proprietorship)</small></footer>
+    </div>
+  </main>
+</body>
+</html>

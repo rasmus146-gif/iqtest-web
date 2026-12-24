@@ -4,13 +4,16 @@
   var rot = document.documentElement, kropp = document.body, svep = document.getElementById("svep");
   var varldar = [document.getElementById("varld-0"), document.getElementById("varld-1")];
   var duk = document.getElementById("brade"), status = document.getElementById("status");
+  if (/[?&]skiss\b/.test(location.search)) import("/assets/skiss.js"); // skisserna på nederkanten, tas bort när en är vald
   var toner = [].slice.call(document.querySelectorAll("[data-ton]")), lankar = [].slice.call(document.querySelectorAll(".docka [data-till]"));
   var lugn = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var app = +svep.dataset.start, p = app, brade = null, hamtat = false, titlar = {};
+  var app = svep ? +svep.dataset.start : 0, p = app, brade = null, hamtat = false, titlar = {};
 
   document.querySelectorAll("[data-lang]").forEach(function (a) {
     a.addEventListener("click", function () { try { localStorage.setItem("klokr-lang", a.dataset.lang); } catch (e) {} });
   });
+
+  if (!svep) return; // provets egen sida har bara språkvalet
 
   function langst() { return svep.scrollWidth - svep.clientWidth; }
 
@@ -22,7 +25,7 @@
     if (brade) brade.svep(p);
     if (p > .02) hamta();
     var nu = p > .5 ? 1 : 0;
-    if (nu !== app) byt(nu);
+    if (nu !== app) { byt(nu); if (!nu && brade && brade.zoom > 1) brade.zooma(0); }
   }
 
   /* Byter app: innehållet under svepet, färgerna, adressen och språklänkarna. */
@@ -93,15 +96,19 @@
     sp[0].classList.toggle("vila", n === "tanker" || n === "forlorade");
     sp[1].classList.toggle("vila", n === "tur" || n === "vann");
   }
+  // Zoomen: två fingrar på brädet, eller knapparna
+  var knappar = document.getElementById("zoom");
+  function zoomad(z, max) { knappar.classList.toggle("nara", z > 1); knappar.querySelector('[data-z="1.7"]').disabled = z >= max; duk.classList.toggle("nara", z > 1); }
+  knappar.addEventListener("click", function (e) { var b = e.target.closest("button"); if (b && brade) brade.zooma(+b.dataset.z); });
   function hamta() {
     if (hamtat) return;
     hamtat = true;
     import("/assets/brade.js").then(function (m) {
-      brade = m.skapa(duk, { lage: lage, lugn: lugn });
+      brade = m.skapa(duk, { lage: lage, lugn: lugn, zoomad: zoomad });
       brade.svep(p); duk.classList.add("klar"); window.klokrBrade = brade;
     }).catch(function () { // ingen WebGL: en stillbild i stället
       var b = new Image(); b.className = "reservbild"; b.alt = duk.getAttribute("aria-label"); b.src = "/assets/spel/brade.webp";
-      duk.replaceWith(b); status.hidden = true;
+      duk.replaceWith(b); status.hidden = true; document.getElementById("zoom").hidden = true;
     });
   }
 

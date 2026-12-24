@@ -1,16 +1,18 @@
 #!/usr/bin/env python3
-"""Bygger klokr.se: / och /sv/ (börjar i Klokr), /femirad/ och /sv/femirad/ (samma sida, börjar i Fem i rad).
+"""Bygger klokr.se: / och /sv/ (börjar i Klokr), /femirad/ och /sv/femirad/ (samma sida, börjar i Fem i rad)
+och provets egna sidor /free-iq-test/ och /sv/gratis-iq-test/.
 
     python3 tools/bygg.py
 
-Skriver bara de fyra sidorna och assets/kanter.css. Juridiksidorna, /challenge/, /iqtest/, app-ads.txt
+Skriver bara de sex sidorna och assets/kanter.css. Juridiksidorna, /challenge/, /iqtest/, app-ads.txt
 och .well-known skrivs för hand och rörs aldrig härifrån. Apparna och Google Play länkar till dem.
-3D-brädet buntas för sig med tools/brade/bunta.sh.
+3D-brädet buntas för sig med tools/brade/bunta.sh. Provets frågor skapas av Klokrs motor med tools/iq/exportera.sh.
 
 Texterna är butikstexterna (Klokr/docs/BUTIK.md, Klokr/design/play/lista_*.json, Femirad/play/texter.md,
 Femirad/play/grafik/skarmbilder.py) och appens egna ord (strings.xml). Ändras de där: ändra här också.
 """
 import json
+import math
 import random
 from pathlib import Path
 
@@ -39,7 +41,7 @@ T = {
      "Det klassiska luffarschacket från skolbänken, ritat med penna på rutat papper. Eller spela på ett träbräde i 3D."),
   gratis=("Gratis med annonser · Svenska och engelska", "Gratis med annonser mellan partierna · Från 13 år"),
   spel=dict(du="Du", dator="Datorn", tur="Din tur", tanker="Tänker …", vann="Fem i rad!", forlorade="Datorn vann", lika="Oavgjort", vidare="Tryck för att fortsätta"),
-  bradet="Träbrädet i 3D. Tryck där du vill lägga din sten.",
+  bradet="Träbrädet i 3D. Tryck där du vill lägga din sten.", zoom=("Zooma in", "Zooma ut", "Hela brädet"),
   bilder="Bilder ur appen",
   k_bilder=[("fraga", "Fyra förmågor", "Nya frågor varje gång"), ("analys", "Förmågeanalys", "Se var du är starkast"), ("klattra", "Klättra", "Svårare ju bättre det går"),
             ("dagens", "Dagens utmaning", "Fem frågor, samma för alla"), ("utmana", "Utmana en vän", "Samma tolv frågor. Högst IQ vinner."), ("topplista", "Topplista", "Ta en plats på veckans pall")],
@@ -69,6 +71,36 @@ T = {
                               "Saknar du något? Skriv i förslagslådan i appen, så får du svar där."])],
   jur="Integritet och villkor",
   jur_lank=[("Integritetspolicy", "Hur vi hanterar dina uppgifter"), ("Användarvillkor", "Regler för att använda appen"), ("Radera konto", "Ta bort din profil och data")],
+  # Provet (appens "Första provet": strings.xml trial_*, q_*, ability_*)
+  iq_titel="Gratis IQ-test på svenska – 8 frågor, resultat direkt",
+  iq_besk="Gör ett gratis IQ-test direkt i webbläsaren. Åtta frågor om logik, tal, rum och ord. Du ser din uppskattning direkt, utan att registrera dig.",
+  prova="Prova gratis här", iq_h2="Prova Klokr direkt här", iq_p="Åtta frågor ur appen, två per förmåga. Du får en första uppskattning direkt, utan att registrera dig.",
+  iq_lank="Mer om testet och vad resultatet betyder",
+  iq_h1="Gratis IQ-test", iq_lead="Åtta frågor, resultat direkt. Ingen registrering och ingen e-post.", laddar="Hämtar frågorna …", noscript="Testet behöver JavaScript.",
+  prov=dict(fraga="Fråga %1 av %2", formagor=["Logiskt", "Numeriskt", "Spatialt", "Verbalt"], svara="Svara", alt="Alternativ",
+    q=dict(matrix="Vilken figur passar i den tomma rutan?", mirror="Vilken är spegelbilden? Den får vara vriden.", rotation="Vilken är samma form, vriden?",
+           odd="Tre är samma form, vriden. Vilken är det inte? Spegelvänd räknas som en annan form.",
+           numgrid="Alla rader, eller alla kolumner, följer samma räkneregel. Vilket tal ska stå där ? är?",
+           number="Vilket tal kommer härnäst?", numberGap="Vilket tal ska stå där ? är?", letter="Vilken bokstav kommer härnäst?", letterGap="Vilken bokstav ska stå där ? är?"),
+    uppskattning="Första uppskattning", troligen="IQ troligen", antal="%1 av %2 rätt", grov="Dina förmågor · grov bild", starkast="Starkast",
+    **{"not": "Åtta frågor ger ett brett spann. Hela testet i appen gör det smalare: 24 frågor på 10 minuter."},
+    ingen="Ingen uppskattning än", ingenNot="Provet hittade inte din nivå. Klättra i appen börjar från grunden och letar upp den.",
+    hela="Gör hela testet i appen", om="Gör om provet", fin="Klokr är ett spel och ett träningsverktyg, inte ett kliniskt eller psykologiskt test.",
+    fel="Frågorna gick inte att hämta. Ladda om sidan och försök igen."),
+  iq_text=[
+   ("Så fungerar testet", ["Du får två frågor var om logik, tal, former och ord. De fyra första är lätta. De fyra sista anpassas efter hur det har gått, så att svaren säger så mycket som möjligt om just din nivå.",
+     "Frågorna är skapade av samma motor som i appen Klokr, och resultatet räknas på samma sätt som appens första prov. Det finns ingen tidsgräns här, så ta den tid du behöver."]),
+   ("Vad betyder resultatet?", ["IQ är ett mått på hur du klarar problemlösning jämfört med andra. Skalan är gjord så att 100 är medel, och ungefär två av tre hamnar mellan 85 och 115.", "TABELL"]),
+   ("Hur säkert är ett gratis IQ-test på nätet?", ["Åtta frågor räcker för en fingervisning, inte för ett exakt värde. Därför visar vi ett spann i stället för en enda siffra: ditt resultat ligger troligen där, men inte säkert.",
+     "Med fler frågor blir spannet smalare. Hela testet i appen har 24 frågor på 10 minuter, och det utökade har 40. Vill du ha ett värde som gäller hos en myndighet eller en förening behöver du ett övervakat test hos en legitimerad psykolog eller en testorganisation."])],
+  iq_tabell=("IQ", "Andel av befolkningen", [("Över 130", "ungefär 2 %"), ("115–130", "ungefär 14 %"), ("100–115", "ungefär 34 %"), ("85–100", "ungefär 34 %"), ("70–85", "ungefär 14 %"), ("Under 70", "ungefär 2 %")]),
+  iq_fragor_h="Vanliga frågor",
+  iq_fragor=[("Är IQ-testet verkligen gratis?", "Ja. Provet på den här sidan kostar inget och du ser hela resultatet direkt. Appen är också gratis, med annonser."),
+             ("Behöver jag registrera mig?", "Nej. Vi ber varken om namn eller e-post."),
+             ("Sparas mina svar?", "Nej. Allt räknas i din webbläsare och inget skickas till oss. Laddar du om sidan börjar provet om."),
+             ("Hur lång tid tar det?", "Det finns ingen tidsgräns. De flesta frågor går att lösa på under en minut."),
+             ("Kan jag göra om testet?", "Ja, och du får oftast andra frågor. Men man blir bättre av att öva på frågetyperna, så det första försöket säger mest.")],
+  iq_app_h="Hur högt når du?", mer_klokr="Mer om Klokr",
   foten="Support", copy="&copy; 2026 Rasmus Johansson (Enskild firma)"),
  "en": dict(
   titel=("Klokr – IQ test and brain training", "Five in a Row – Gomoku"),
@@ -80,7 +112,7 @@ T = {
      "The classic pen-and-paper game, also known as Gomoku, drawn in ink on squared paper. Or play on a wooden board in 3D."),
   gratis=("Free with ads · English and Swedish", "Free, with ads between games · Ages 13 and up"),
   spel=dict(du="You", dator="Computer", tur="Your turn", tanker="Thinking …", vann="Five in a row!", forlorade="Computer won", lika="Draw", vidare="Tap to continue"),
-  bradet="The wooden board in 3D. Tap where you want to place your stone.",
+  bradet="The wooden board in 3D. Tap where you want to place your stone.", zoom=("Zoom in", "Zoom out", "Whole board"),
   bilder="Pictures from the app",
   k_bilder=[("fraga", "Four abilities", "Fresh questions every time"), ("analys", "Ability analysis", "See where you’re strongest"), ("klattra", "Climb", "Gets harder as you improve"),
             ("dagens", "Daily puzzle", "Five questions, the same for everyone"), ("utmana", "Challenge a friend", "Same questions. Highest IQ wins."), ("topplista", "Leaderboard", "Make this week’s podium")],
@@ -110,6 +142,35 @@ T = {
                                "Missing something? Write in the suggestion box in the app and get your answer there."])],
   jur="Privacy and terms",
   jur_lank=[("Privacy Policy", "How we handle your data"), ("Terms of Use", "Rules for using the app"), ("Delete account", "Remove your profile and data")],
+  iq_titel="Free IQ test – 8 questions, instant results",
+  iq_besk="Take a free IQ test right in your browser. Eight questions on logic, numbers, shapes and words. See your estimate straight away, no sign-up.",
+  prova="Try it free here", iq_h2="Try Klokr right here", iq_p="Eight questions from the app, two for each ability. You get a first estimate straight away, no sign-up.",
+  iq_lank="More about the test and what the result means",
+  iq_h1="Free IQ test", iq_lead="Eight questions, instant results. No sign-up and no email.", laddar="Loading the questions …", noscript="The test needs JavaScript.",
+  prov=dict(fraga="Question %1 of %2", formagor=["Logical", "Numerical", "Spatial", "Verbal"], svara="Answer", alt="Option",
+    q=dict(matrix="Which figure fits in the empty square?", mirror="Which one is the mirror image? It may be rotated.", rotation="Which one is the same shape, rotated?",
+           odd="Three are the same shape, rotated. Which one is not? A mirror image counts as a different shape.",
+           numgrid="Every row, or every column, follows the same arithmetic rule. Which number belongs where the ? is?",
+           number="Which number comes next?", numberGap="Which number belongs where the ? is?", letter="Which letter comes next?", letterGap="Which letter belongs where the ? is?"),
+    uppskattning="First estimate", troligen="IQ likely", antal="%1 of %2 right", grov="Your abilities · rough picture", starkast="Strongest",
+    **{"not": "Eight questions give a wide range. The full test in the app narrows it: 24 questions in 10 minutes."},
+    ingen="No estimate yet", ingenNot="The test did not find your level. Climb in the app starts from the basics and finds it.",
+    hela="Take the full test in the app", om="Retake the quick test", fin="Klokr is a game and a training tool, not a clinical or psychological test.",
+    fel="The questions could not be loaded. Reload the page and try again."),
+  iq_text=[
+   ("How the test works", ["You get two questions each on logic, numbers, shapes and words. The first four are easy. The last four adapt to how you are doing, so that your answers say as much as possible about your level.",
+     "The questions are made by the same engine as in the Klokr app, and the result is calculated the same way as the app’s quick test. There is no time limit here, so take the time you need."]),
+   ("What does the result mean?", ["IQ is a measure of how you do at problem solving compared with other people. The scale is set so that 100 is average, and about two in three people land between 85 and 115.", "TABELL"]),
+   ("How accurate is a free online IQ test?", ["Eight questions are enough for a rough idea, not for an exact number. That is why we show a range instead of a single score: your result is likely in there, but not certain to be.",
+     "More questions make the range narrower. The full test in the app has 24 questions in 10 minutes, and the extended one has 40. If you need a score that an authority or a society will accept, you need a supervised test with a licensed psychologist or a testing organisation."])],
+  iq_tabell=("IQ", "Share of the population", [("Above 130", "about 2%"), ("115–130", "about 14%"), ("100–115", "about 34%"), ("85–100", "about 34%"), ("70–85", "about 14%"), ("Below 70", "about 2%")]),
+  iq_fragor_h="Common questions",
+  iq_fragor=[("Is the IQ test really free?", "Yes. The test on this page costs nothing and you see the whole result straight away. The app is free too, with ads."),
+             ("Do I need to sign up?", "No. We ask for neither your name nor your email."),
+             ("Are my answers saved?", "No. Everything is calculated in your browser and nothing is sent to us. If you reload the page the test starts over."),
+             ("How long does it take?", "There is no time limit. Most questions can be solved in under a minute."),
+             ("Can I take the test again?", "Yes, and you will usually get different questions. But practice makes you better at the question types, so your first try says the most.")],
+  iq_app_h="How high can you go?", mer_klokr="More about Klokr",
   foten="Support", copy="&copy; 2026 Rasmus Johansson (Sole Proprietorship)"),
 }
 
@@ -118,6 +179,7 @@ JUR = {"klokr": {"sv": ["/sv/privacy_policy.html", "/sv/terms.html", "/radera_ko
                  "en": ["/privacy_policy.html", "/terms.html", "/radera_konto.html?lang=en"]},
        "femirad": {l: [f"/femirad/{s}.html#{l}" for s in ("integritet", "villkor", "radera")] for l in ("sv", "en")}}
 APPAR = ("klokr", "femirad")
+IQ = 2
 
 
 # ---------- Den rivna kanten ----------
@@ -156,6 +218,11 @@ def kanter():
     css += f".rivduk{{clip-path:{ut['blad']['vanster_smal']}}}\n"
     css += "@media (min-width:900px){\n" + "".join(f".ark.vanster .{namn}{{clip-path:{k['vanster']}}}\n" for namn, k in ut.items())
     css += f".rivduk{{clip-path:{ut['blad']['vanster']}}}\n}}\n"
+    topp = kant(150, lambda t: 16 + 7 * math.sin(t * 9), 3.4)
+    for sel, extra in (("b", False), ("i", True)):
+        n = len(topp) - 1
+        pt = [f"{100 * i / n:.2f}% {y + (r.uniform(1.5, 6) if extra else 0):.1f}px" for i, y in enumerate(topp)]
+        css += f'[data-kant="a"] .kant {sel}{{clip-path:{poly(pt, ["100% 100%", "0 100%"])}}}\n'
     (ROT / "assets/kanter.css").write_text(css)
 
 
@@ -165,6 +232,9 @@ def ark(k):
 
 # ---------- Delarna ----------
 def adress(l, app):
+    """app: 0 Klokr, 1 Fem i rad, IQ provets egen sida."""
+    if app == IQ:
+        return {"sv": "/sv/gratis-iq-test/", "en": "/free-iq-test/"}[l]
     return ("/sv/" if l == "sv" else "/") + ("femirad/" if app else "")
 
 
@@ -173,8 +243,10 @@ def lank(l, app):
     return adress(l, app) + ("" if l == "sv" else "?lang=en")
 
 
-def huvud(l, app):
+def huvud(l, app, extra=""):
     t = T[l]
+    titel, besk = (t["iq_titel"] + " | Klokr", t["iq_besk"]) if app == IQ else (t["titel"][app], t["besk"][app])
+    ton = 0 if app == IQ else app
     omdirigera = "" if l == "sv" else '''
   <script>
     // Svenska webbläsare går till den svenska sidan, om engelska inte har valts.
@@ -186,7 +258,7 @@ def huvud(l, app):
         try { localStorage.setItem("klokr-lang", "en"); } catch (e) {}
       }
       var lang = (navigator.language || navigator.userLanguage || "").toLowerCase();
-      if (pick === "sv" || (pick !== "en" && lang.indexOf("sv") === 0)) location.replace("/sv" + location.pathname + location.hash);
+      if (pick === "sv" || (pick !== "en" && lang.indexOf("sv") === 0)) location.replace("''' + adress("sv", app) + '''" + location.hash);
     })();
   </script>'''
     return f'''<!DOCTYPE html>
@@ -195,9 +267,9 @@ def huvud(l, app):
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>{t["titel"][app]}</title>
-  <meta name="description" content="{t["besk"][app]}">
-  <meta name="theme-color" content="{("#070C26", "#F5EEDF")[app]}">
+  <title>{titel}</title>
+  <meta name="description" content="{besk}">
+  <meta name="theme-color" content="{("#070C26", "#F5EEDF")[ton]}">
   <link rel="canonical" href="https://klokr.se{adress(l, app)}">
   <link rel="alternate" hreflang="sv" href="https://klokr.se{adress("sv", app)}">
   <link rel="alternate" hreflang="en" href="https://klokr.se{adress("en", app)}">
@@ -205,9 +277,9 @@ def huvud(l, app):
   <link rel="apple-touch-icon" href="/assets/icon-192.webp">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://klokr.se{adress(l, app)}">
-  <meta property="og:title" content="{t["titel"][app]}">
-  <meta property="og:description" content="{t["besk"][app]}">
-  <meta property="og:image" content="https://klokr.se/assets/dela-{APPAR[app]}-{l}.jpg">
+  <meta property="og:title" content="{titel}">
+  <meta property="og:description" content="{besk}">
+  <meta property="og:image" content="https://klokr.se/assets/dela-{APPAR[ton]}-{l}.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta property="og:locale" content="{"sv_SE" if l == "sv" else "en_US"}">{omdirigera}
   <link rel="preload" href="/assets/fonts/Kalam-Bold.woff2" as="font" type="font/woff2" crossorigin>
@@ -217,8 +289,9 @@ def huvud(l, app):
   <link rel="stylesheet" href="/assets/kanter.css">
   <script src="/assets/neural.js" defer></script>
   <script src="/assets/hem.js" defer></script>
+  <script type="module" src="/assets/iq/prov.js"></script>{extra}
 </head>
-<body data-app="{app}">
+<body data-app="{ton}" data-kant="c">
   <a class="hoppa" href="#innehall">{t["hoppa"]}</a>
   <div class="bg" aria-hidden="true"><div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div></div>
 '''
@@ -236,12 +309,14 @@ def topp(l, app):
 def ord_(l, i, tagg):
     t = T[l]
     knapp = ("btn btn-primary", "knapp gron")[i]
+    zoom = "" if not i else f'''
+          <div class="zoom" id="zoom"><button type="button" data-z="1.7" aria-label="{t["zoom"][0]}">+</button><button type="button" data-z="0.588" aria-label="{t["zoom"][1]}">−</button><button type="button" class="hela" data-z="0">{t["zoom"][2]}</button></div>'''
     return f'''<div class="ord">
           <p class="vilken"><img src="/assets/spel/{APPAR[i]}-ikon.webp" width="44" height="44" alt="">{t["namn"][i]}</p>
           <{tagg} class="rubrik">{t["h"][i]}</{tagg}>
           <p class="pitch">{t["p"][i]}</p>
-          <a class="{knapp}" href="{PLAY[APPAR[i]]}">{TRE}{t["play"]}</a>
-          <p class="fine">{t["gratis"][i]}</p>
+          <div class="handling"><a class="{knapp}" href="{PLAY[APPAR[i]]}">{TRE}{t["play"]}</a>{"" if i else f'<a class="btn btn-ghost" href="#prova">{t["prova"]}</a>'}</div>
+          <p class="fine">{t["gratis"][i]}</p>{zoom}
         </div>'''
 
 
@@ -286,6 +361,15 @@ def tele(l, spel, bild, alt):
             f'alt="{alt}" loading="lazy"></span>')
 
 
+KANT = '<div class="kant" aria-hidden="true"><i></i><b></b></div>'
+
+
+def provet(l):
+    t = T[l]
+    text = json.dumps(dict(t["prov"], play=PLAY["klokr"]), ensure_ascii=False).replace("'", "&#39;")
+    return f'''<div class="prov" data-prov data-text='{text}'><p class="p-laddar">{t["laddar"]}</p><noscript>{t["noscript"]}</noscript></div>'''
+
+
 def innehall(l, app):
     t = T[l]
     k = "".join(f'<figure><figcaption><small>{e}</small>{h}</figcaption>{tele(l, "klokr", b, h)}</figure>' for b, e, h in t["k_bilder"])
@@ -294,11 +378,14 @@ def innehall(l, app):
                  for c, (h, p) in zip(("numeric", "core", "logic"), t["k_text"]))
     ft = "".join(f'<section><h3><span class="over">{h}</span></h3><ul>{"".join(f"<li>{x}</li>" for x in p)}</ul></section>' for h, p in t["f_text"])
     return f'''<div class="om om-natt" data-for="0"{" hidden" if app else ""}>
+      {KANT}
+      <section class="wrap prova" id="prova"><div class="prova-ord"><h2>{t["iq_h2"]}</h2><p>{t["iq_p"]}</p><a href="{lank(l, IQ)}">{t["iq_lank"]}</a></div>{provet(l)}</section>
       <div class="remsa" tabindex="0" role="region" aria-label="{t["bilder"]}: {t["namn"][0]}">{k}</div>
       <div class="wrap tre">{kt}</div>
       <p class="wrap not">{t["k_not"]}</p>
     </div>
     <div class="om om-papper" data-for="1"{"" if app else " hidden"}>
+      {KANT}
       <div class="lager">
         <div class="remsa" tabindex="0" role="region" aria-label="{t["bilder"]}: {t["namn"][1]}">{f}</div>
         <div class="wrap tre">{ft}</div>
@@ -312,6 +399,35 @@ def jurkort(l, i):
     rader = "".join(f'<a href="{h}">{ik}<span>{a}<small>{b}</small></span></a>' for h, ik, (a, b) in zip(JUR[spel][l], (SKOLD, DOK, KORG), t["jur_lank"]))
     return (f'<nav class="{("natten", "lappen")[i]} legal" aria-label="{t["jur"]}: {t["namn"][i]}">'
             f'<h3 class="vems"><img src="/assets/spel/{spel}-ikon.webp" width="36" height="36" alt=""><span>{t["namn"][i]}</span></h3>{rader}</nav>')
+
+
+def iqsidan(l):
+    """Provets egen sida, den som ska gå att hitta på "gratis iq-test"."""
+    t = T[l]
+    a, b, rader = t["iq_tabell"]
+    tabell = f"<table><thead><tr><th>{a}</th><th>{b}</th></tr></thead><tbody>" + "".join(f"<tr><td>{x}</td><td>{y}</td></tr>" for x, y in rader) + "</tbody></table>"
+    text = "".join(f"<section><h2>{h}</h2>" + "".join(tabell if x == "TABELL" else f"<p>{x}</p>" for x in p) + "</section>" for h, p in t["iq_text"])
+    fragor = "".join(f"<details><summary>{q}</summary><p>{x}</p></details>" for q, x in t["iq_fragor"])
+    data = {"@context": "https://schema.org", "@type": "WebApplication", "name": t["iq_h1"] + " – Klokr", "url": "https://klokr.se" + adress(l, IQ), "description": t["iq_besk"],
+            "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "browserRequirements": "JavaScript", "inLanguage": l, "isAccessibleForFree": True,
+            "offers": {"@type": "Offer", "price": "0", "priceCurrency": "SEK"}, "publisher": {"@type": "Organization", "name": "Klokr", "url": "https://klokr.se/"}}
+    return huvud(l, IQ, f'\n  <script type="application/ld+json">{json.dumps(data, ensure_ascii=False)}</script>') + f'''
+  {topp(l, IQ)}
+  <main id="innehall" class="iqsida">
+    <div class="wrap iq-topp"><h1 class="rubrik">{t["iq_h1"]}</h1><p>{t["iq_lead"]}</p></div>
+    <div class="wrap iq-prov">{provet(l)}</div>
+    <article class="wrap iq-text">{text}
+      <section><h2>{t["iq_fragor_h"]}</h2>{fragor}</section>
+      <section class="iq-app"><img src="/assets/spel/klokr-ikon.webp" width="64" height="64" alt=""><div><h2>{t["iq_app_h"]}</h2><p>{t["p"][0]}</p><div class="handling"><a class="btn btn-primary" href="{PLAY["klokr"]}">{TRE}{t["play"]}</a><a class="btn btn-ghost" href="{lank(l, 0)}">{t["mer_klokr"]}</a></div></div></section>
+    </article>
+    <div class="slut">
+      <section class="wrap" id="villkor"><h2>{t["jur"]}</h2><div class="par">{jurkort(l, 0)}</div></section>
+      <footer class="wrap foot" aria-label="{t["foten"]}"><a href="{lank(l, 1)}">{t["namn"][1]}</a><a href="mailto:support@klokr.se">support@klokr.se</a><small>{t["copy"]}</small></footer>
+    </div>
+  </main>
+</body>
+</html>
+'''
 
 
 def sidan(l, app):
@@ -338,8 +454,8 @@ def sidan(l, app):
 if __name__ == "__main__":
     kanter()
     for l in ("sv", "en"):
-        for app in (0, 1):
+        for app in (0, 1, IQ):
             fil = ROT / adress(l, app).strip("/") / "index.html"
             fil.parent.mkdir(parents=True, exist_ok=True)
-            fil.write_text(sidan(l, app))
+            fil.write_text(iqsidan(l) if app == IQ else sidan(l, app))
             print(fil.relative_to(ROT))

@@ -57,7 +57,7 @@ const mjuk = (t) => { t = klam(t, 0, 1); return t * t * (3 - 2 * t); };
 const slump = (a, b) => { const s = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return s - Math.floor(s); };
 
 /* duk: canvas som fyller papperet. lage(namn): "tur" | "tanker" | "vann" | "forlorade" | "lika". */
-export function skapa(duk, { lage, lugn = false }) {
+export function skapa(duk, { lage, zoomad = () => {}, lugn = false }) {
   const r3 = new WebGLRenderer({ canvas: duk, antialias: true, alpha: true, powerPreference: "high-performance" });
   let skarpa = Math.min(devicePixelRatio || 1, 2);
   r3.toneMapping = ACESFilmicToneMapping; r3.toneMappingExposure = 1.2;
@@ -204,7 +204,8 @@ export function skapa(duk, { lage, lugn = false }) {
   }
 
   // ---- Kameran ----
-  let w = 1, h = 1, smal = false, p = 1, vrid = 0, lut = 0, nara = null, behov = 3;
+  let w = 1, h = 1, smal = false, p = 1, vrid = 0, lut = 0, nara = null, behov = 3, zoom = 1, mitt = null;
+  const MAX = 3.6;
   const nu = { x: 0, z: 0, d: 40, lut: 1, vrid: 0 }, mal = { ...nu };
   function hem() {
     // Pixlar per ruta vid brädets mitt avgör avståndet: på telefonen närmare, så att det går att träffa.
@@ -214,9 +215,21 @@ export function skapa(duk, { lage, lugn = false }) {
   function vill() {
     const a = hem(), t = lugn ? 1 : mjuk(p); // sveps papperet in börjar kameran nere vid stenarna
     if (nara) Object.assign(mal, { x: nara.x, z: nara.z, d: a.d * .62, lut: 1.02, vrid: a.vrid - .3 });
-    else Object.assign(mal, { x: a.x + (1 - t) * 2, z: a.z + (1 - t) * 2, d: a.d * (.5 + .5 * t), lut: a.lut + (1 - t) * .24 + lut, vrid: a.vrid + (1 - t) * 1.5 + vrid });
+    else Object.assign(mal, { x: (mitt?.x ?? a.x) + (1 - t) * 2, z: (mitt?.z ?? a.z) + (1 - t) * 2, d: a.d * (.5 + .5 * t) / zoom, lut: a.lut + (1 - t) * .24 + lut, vrid: a.vrid + (1 - t) * 1.5 + vrid });
     behov = 2; vack();
   }
+  /* Zoom 1 är hela brädet, som när sidan öppnas. vid: punkten på brädet som ska ligga stilla under fingrarna. */
+  function zooma(z, vid) {
+    const forr = zoom, a = hem(); zoom = klam(z, 1, MAX);
+    if (zoom < 1.02) { zoom = 1; mitt = null; }
+    else { mitt ??= { x: a.x, z: a.z }; if (vid) { const k = 1 - forr / zoom; mitt.x += (vid.x - mitt.x) * k; mitt.z += (vid.z - mitt.z) * k; } hall(); }
+    if ((forr > 1) !== (zoom > 1) || zoom === MAX || forr === MAX) zoomad(zoom, MAX);
+    spoke.visible = false; vill();
+  }
+  const hall = () => { mitt.x = klam(mitt.x, -9, 9); mitt.z = klam(mitt.z, -9, 9); };
+  function flytta(fran, till) { if (fran && till && mitt) { mitt.x += klam(fran.x - till.x, -4, 4); mitt.z += klam(fran.z - till.z, -4, 4); hall(); vill(); Object.assign(nu, { x: mal.x, z: mal.z }); } }
+  /* Knappen zoomar mot partiet: mitten av stenarna. */
+  function tyngd() { let x = 0, z = 0; for (const k of stenar.keys()) { const [a, b] = k.split(","); x += a - HALV; z += b - HALV; } const n = stenar.size || 1; return { x: x / n, z: z / n }; }
   function storlek() {
     const r = duk.parentElement.getBoundingClientRect(); w = Math.max(1, r.width); h = Math.max(1, r.height); smal = w < 900; bortre.visible = !smal; r3.shadowMap.needsUpdate = true;
     r3.setPixelRatio(skarpa); r3.setSize(w, h, false); kam.aspect = w / h;
@@ -239,19 +252,22 @@ export function skapa(duk, { lage, lugn = false }) {
 
   // ---- Fingrar och mus: tryck lägger en sten, dra med musen vrider. Svep med fingret hör till sidan. ----
   const strale = new Raycaster(), plan = new Plane(new Vector3(0, 1, 0), -.1), traff = new Vector3();
-  function ruta(e) {
+  function punkt(e) {
     const r = duk.getBoundingClientRect(); stall(); kam.updateMatrixWorld();
     strale.setFromCamera(new Vector2((e.clientX - r.left) / r.width * 2 - 1, 1 - (e.clientY - r.top) / r.height * 2), kam);
-    if (!strale.ray.intersectPlane(plan, traff)) return null;
+    return strale.ray.intersectPlane(plan, traff) ? { x: traff.x, z: traff.z } : null;
+  }
+  function ruta(e) {
+    if (!punkt(e)) return null;
     const fx = traff.x + HALV, fy = traff.z + HALV;
     if (forsta && !slut && e.pointerType !== "mouse" && Math.hypot(fx - VINST[0], fy - VINST[1]) < 1.7) return VINST; // tummen får missa lite
     const x = Math.round(fx), y = Math.round(fy); return inne(x, y) ? [x, y] : null;
   }
   let nere = null;
-  duk.addEventListener("pointerdown", (e) => { nere = { x: e.clientX, y: e.clientY, v: vrid, l: lut, dragit: false }; if (e.pointerType === "mouse") duk.setPointerCapture(e.pointerId); });
+  duk.addEventListener("pointerdown", (e) => { nere = { x: e.clientX, y: e.clientY, v: vrid, l: lut, dragit: false, vrider: zoom === 1 || e.shiftKey, sist: e }; if (e.pointerType === "mouse") duk.setPointerCapture(e.pointerId); });
   duk.addEventListener("pointermove", (e) => {
     if (e.pointerType !== "mouse") return;
-    if (nere) { const dx = e.clientX - nere.x, dy = e.clientY - nere.y; if (Math.hypot(dx, dy) > 6) nere.dragit = true; if (nere.dragit) { vrid = nere.v - dx * .006; lut = klam(nere.l - dy * .004, -.75, .36); spoke.visible = false; vill(); } return; }
+    if (nere) { const dx = e.clientX - nere.x, dy = e.clientY - nere.y; if (Math.hypot(dx, dy) > 6) nere.dragit = true; if (nere.dragit && !nere.vrider) { flytta(punkt(nere.sist), punkt(e)); nere.sist = e; } else if (nere.dragit) { vrid = nere.v - dx * .006; lut = klam(nere.l - dy * .004, -.75, .36); spoke.visible = false; vill(); } return; }
     const r = !slut && !upptagen && ruta(e), ok = r && !vem(...r); if (ok) spoke.position.set(r[0] - HALV, HOJD, r[1] - HALV);
     if (ok || spoke.visible) { behov = 1; vack(); } spoke.visible = !!ok; duk.style.cursor = ok || slut ? "pointer" : "grab";
   });
@@ -259,7 +275,20 @@ export function skapa(duk, { lage, lugn = false }) {
   duk.addEventListener("pointerup", () => { if (nere?.dragit) sen(() => { nere = null; }, 0); });
   duk.addEventListener("click", (e) => { const dragit = nere?.dragit; nere = null; if (dragit) return; const r = ruta(e); if (r || slut) drag(...(r || [0, 0])); });
 
+  // Två fingrar zoomar och flyttar. När brädet är inzoomat flyttar ett finger det i stället för att byta app.
+  let nyp = null, finger = null;
+  const par = (t) => { const [a, b] = t; return { l: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY), m: { clientX: (a.clientX + b.clientX) / 2, clientY: (a.clientY + b.clientY) / 2 } }; };
+  duk.addEventListener("touchstart", (e) => { if (e.touches.length === 2) { e.preventDefault(); nyp = par(e.touches); finger = null; } else if (zoom > 1 && e.touches.length === 1) finger = e.touches[0]; }, { passive: false });
+  duk.addEventListener("touchmove", (e) => {
+    if (nyp && e.touches.length === 2) {
+      e.preventDefault(); const n = par(e.touches), vid = punkt(n.m); if (zoom > 1) flytta(punkt(nyp.m), vid); zooma(zoom * n.l / nyp.l, vid); Object.assign(nu, mal); nyp = n;
+    } else if (finger && e.touches.length === 1) { if (e.cancelable) e.preventDefault(); flytta(punkt(finger), punkt(e.touches[0])); finger = e.touches[0]; }
+  }, { passive: false });
+  duk.addEventListener("touchend", (e) => { if (nyp && e.touches.length < 2) { e.preventDefault(); nyp = null; } finger = zoom > 1 && e.touches.length === 1 ? e.touches[0] : null; }, { passive: false });
+  duk.addEventListener("touchcancel", () => { nyp = finger = null; });
+  duk.addEventListener("wheel", (e) => { if (!e.ctrlKey && !e.metaKey) return; e.preventDefault(); zooma(zoom * Math.exp(-e.deltaY * .008), punkt(e)); }, { passive: false }); // nyp på styrplattan
+
   new ResizeObserver(storlek).observe(duk.parentElement);
   storlek(); nytt();
-  return { svep(v) { if (Math.abs(v - p) > .0005) { p = v; vill(); } }, vinn: () => drag(...VINST) };
+  return { svep(v) { if (Math.abs(v - p) > .0005) { p = v; vill(); } }, vinn: () => drag(...VINST), zooma(k) { if (k > 1 && zoom === 1) mitt = tyngd(); zooma(k ? zoom * k : 1); }, get zoom() { return zoom; } };
 }

@@ -12,7 +12,6 @@ Texterna är butikstexterna (Klokr/docs/BUTIK.md, Klokr/design/play/lista_*.json
 Femirad/play/grafik/skarmbilder.py) och appens egna ord (strings.xml). Ändras de där: ändra här också.
 """
 import json
-import math
 import random
 from pathlib import Path
 
@@ -200,29 +199,24 @@ def kanter():
         brus = [r.uniform(1.5, 6.5) if extra else 0 for _ in kant_]
         ut = []
         for i, (k, b) in enumerate(zip(kant_, brus)):
-            a, d = f"{100 * i / n:.2f}%", k + b
+            a, d = f"{100 * i / n:.2f}%", (k + b) * min(1, (1 - i / n) * 6)  # kanten går ihop med sidan längst ner
             ut.append(f"{d:.1f}px {a}")
         return ut
-    bred, smal = kant(110, lambda t: 46 - 34 * t, 3.2), kant(110, lambda t: 13 - 5 * t, 1.8)
+    bred, smal = kant(110, lambda t: 46 * (1 - t) ** .6, 3.2 ), kant(110, lambda t: 13 * (1 - t) ** .5, 1.6)
 
     def poly(*delar):
         return "polygon(" + ",".join(p for d in delar for p in d) + ")"
     ut = {}
     for namn, extra in (("fiber", False), ("blad", True)):
         V, S = punkter(bred, extra), punkter(smal, extra)
-        ut[namn] = {"vanster": poly(["100% 0"], V, ["100% 100%"]), "vanster_smal": poly(["100% 0"], S, ["100% 100%"]),
+        ut[namn] = {"vanster": poly(["100% 0"], V, ["96.5% 100%"]), "vanster_smal": poly(["100% 0"], S, ["100% 100%"]),
                     }
     css = "/* Skapad av tools/bygg.py */\n"
     for namn, k in ut.items():
         css += f".ark.vanster .{namn}{{clip-path:{k['vanster_smal']}}}\n"
-    css += f".rivduk{{clip-path:{ut['blad']['vanster_smal']}}}\n"
+    css += f".rivduk,.varld.papper .inre{{clip-path:{ut['blad']['vanster_smal']}}}\n"
     css += "@media (min-width:900px){\n" + "".join(f".ark.vanster .{namn}{{clip-path:{k['vanster']}}}\n" for namn, k in ut.items())
-    css += f".rivduk{{clip-path:{ut['blad']['vanster']}}}\n}}\n"
-    topp = kant(150, lambda t: 16 + 7 * math.sin(t * 9), 3.4)
-    for sel, extra in (("b", False), ("i", True)):
-        n = len(topp) - 1
-        pt = [f"{100 * i / n:.2f}% {y + (r.uniform(1.5, 6) if extra else 0):.1f}px" for i, y in enumerate(topp)]
-        css += f'[data-kant="a"] .kant {sel}{{clip-path:{poly(pt, ["100% 100%", "0 100%"])}}}\n'
+    css += ".rivduk,.varld.papper .inre{clip-path:none}\n}\n"
     (ROT / "assets/kanter.css").write_text(css)
 
 
@@ -269,7 +263,7 @@ def huvud(l, app, extra=""):
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>{titel}</title>
   <meta name="description" content="{besk}">
-  <meta name="theme-color" content="{("#070C26", "#F5EEDF")[ton]}">
+  <meta name="theme-color" content="{("#070C26", "#1D110A")[ton]}">
   <link rel="canonical" href="https://klokr.se{adress(l, app)}">
   <link rel="alternate" hreflang="sv" href="https://klokr.se{adress("sv", app)}">
   <link rel="alternate" hreflang="en" href="https://klokr.se{adress("en", app)}">
@@ -291,7 +285,7 @@ def huvud(l, app, extra=""):
   <script src="/assets/hem.js" defer></script>
   <script type="module" src="/assets/iq/prov.js"></script>{extra}
 </head>
-<body data-app="{ton}" data-kant="c">
+<body data-app="{ton}">
   <a class="hoppa" href="#innehall">{t["hoppa"]}</a>
   <div class="bg" aria-hidden="true"><div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div></div>
 '''

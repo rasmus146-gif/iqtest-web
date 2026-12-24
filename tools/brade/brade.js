@@ -1,14 +1,14 @@
 /* Fem i rads träbräde i 3D för webben. Trä, linjer och stenar är desamma som i appen (Femirad/design/mockup/3d),
-   men brädet står på det rutade papperet i stället för på ett bord. Bunta med tools/brade/bunta.sh. */
+   likaså bordet, skålarna, ritblocket och pennan. Bunta med tools/brade/bunta.sh. */
 import {
-  ACESFilmicToneMapping, BoxGeometry, CanvasTexture, CapsuleGeometry, Color, ConeGeometry, CylinderGeometry, DirectionalLight, Group,
+  ACESFilmicToneMapping, BoxGeometry, CanvasTexture, CapsuleGeometry, Color, ConeGeometry, CylinderGeometry, DirectionalLight, Fog, Group,
   LatheGeometry, MathUtils, Mesh, MeshBasicMaterial, MeshPhysicalMaterial, MeshStandardMaterial, PCFSoftShadowMap, PerspectiveCamera,
-  Plane, PlaneGeometry, PMREMGenerator, Raycaster, Scene, ShaderMaterial, ShadowMaterial, SphereGeometry, SpotLight, SRGBColorSpace,
+  Plane, PlaneGeometry, PMREMGenerator, Raycaster, Scene, SphereGeometry, SpotLight, SRGBColorSpace,
   TorusGeometry, Vector2, Vector3, WebGLRenderer,
 } from "three";
 import { RoundedBoxGeometry } from "rounded";
 
-const N = 19, HALV = 9, R = .478, HOJD = .205, TJOCK = 2.6, SIDA = 19.9, GOLV = -TJOCK - 1, RUTA = 2.4;
+const N = 19, HALV = 9, R = .478, HOJD = .205, TJOCK = 2.6, SIDA = 19.9, GOLV = -TJOCK - 1;
 const RIKT = [[1, 0], [0, 1], [1, 1], [1, -1]];
 // Ställningen från början: blå har fyra i rad och ett drag kvar till vinst på (12, 12).
 const START = [[9, 9], [10, 9], [8, 8], [9, 10], [10, 10], [8, 10], [11, 11], [7, 7], [11, 8], [10, 7]], VINST = [12, 12];
@@ -58,26 +58,27 @@ const slump = (a, b) => { const s = Math.sin(a * 127.1 + b * 311.7) * 43758.5453
 
 /* duk: canvas som fyller papperet. lage(namn): "tur" | "tanker" | "vann" | "forlorade" | "lika". */
 export function skapa(duk, { lage, zoomad = () => {}, lugn = false }) {
-  const r3 = new WebGLRenderer({ canvas: duk, antialias: true, alpha: true, powerPreference: "high-performance" });
+  const r3 = new WebGLRenderer({ canvas: duk, antialias: true, powerPreference: "high-performance" });
   let skarpa = Math.min(devicePixelRatio || 1, 2);
-  r3.toneMapping = ACESFilmicToneMapping; r3.toneMappingExposure = 1.2;
+  r3.toneMapping = ACESFilmicToneMapping; r3.toneMappingExposure = 1.12;
   r3.shadowMap.enabled = true; r3.shadowMap.type = PCFSoftShadowMap; r3.shadowMap.autoUpdate = false;
-  const scen = new Scene(), kam = new PerspectiveCamera(30, 1, .5, 260);
+  const scen = new Scene(); scen.background = new Color("#120a06"); scen.fog = new Fog("#120a06", 70, 150);
+  const kam = new PerspectiveCamera(30, 1, .5, 260);
 
-  // Ljuset: varm lampa bakifrån, svalt fönster, och papperets återsken underifrån
+  // Ljuset: varm lampa bakifrån, svalt fönster och bordets återsken
   {
-    const s = new Scene(); s.background = new Color("#6e5c48");
+    const s = new Scene(); s.background = new Color("#1a120d");
     const yta = (w, h, x, y, z, farg, k) => { const m = new Mesh(new PlaneGeometry(w, h), new MeshBasicMaterial({ color: new Color(farg).multiplyScalar(k), side: 2 })); m.position.set(x, y, z); m.lookAt(0, 0, 0); s.add(m); };
     yta(4.2, 3, -6, 9, -6, "#ffdcae", 20);
     for (const dx of [-2.1, 2.1]) for (const dy of [-1.6, 1.6]) yta(3.6, 2.7, 13 + dx * .2, 7 + dy, 3 + dx, "#bcd4ff", 3.4);
-    yta(30, 30, 0, -9, 0, "#efe2c8", 1.1);
-    const p = new PMREMGenerator(r3); scen.environment = p.fromScene(s, .02).texture; scen.environmentIntensity = .6; p.dispose();
+    yta(30, 30, 0, -9, 0, "#5a3a22", .55); yta(26, 9, 0, 4, 16, "#6b4a30", .5);
+    const p = new PMREMGenerator(r3); scen.environment = p.fromScene(s, .02).texture; scen.environmentIntensity = .62; p.dispose();
   }
-  const lampa = new SpotLight("#ffe2ba", 5200, 0, .74, .8, 2);
+  const lampa = new SpotLight("#ffe2ba", 5200, 0, .62, .75, 2);
   lampa.position.set(-17, 36, -17); lampa.target.position.set(1, 0, 2); lampa.castShadow = true;
   const sk = innerWidth < 900 ? 2048 : 4096;
   lampa.shadow.mapSize.set(sk, sk); lampa.shadow.camera.near = 18; lampa.shadow.camera.far = 80; lampa.shadow.bias = -.0003; lampa.shadow.normalBias = .02; lampa.shadow.radius = 5;
-  const fyll = new DirectionalLight("#c9d8ff", .55); fyll.position.set(20, 16, 10);
+  const fyll = new DirectionalLight("#a9c4ff", .35); fyll.position.set(20, 16, 10);
   scen.add(lampa, lampa.target, fyll);
 
   // Brädet
@@ -86,29 +87,11 @@ export function skapa(duk, { lage, zoomad = () => {}, lugn = false }) {
   const fotM = tramaterial(["#4a2a12", "#7a4a22", "#9a6532"], { tat: 2.4 });
   for (const x of [-1, 1]) for (const z of [-1, 1]) { const f = new Mesh(new CylinderGeometry(1.15, .8, 1, 32), fotM); f.position.set(x * 7.4, -TJOCK - .5, z * 7.4); f.castShadow = true; scen.add(f); }
 
-  // Papperet: bara linjerna och skuggan ritas här, färgen är sidans egen
-  const golv = (m, h) => { const p = new Mesh(new PlaneGeometry(240, 240).rotateX(-Math.PI / 2), m); p.position.y = GOLV + h; scen.add(p); return p; };
-  golv(new ShaderMaterial({
-    transparent: true, depthWrite: false, toneMapped: false,
-    vertexShader: "varying vec2 vG; void main(){ vG = position.xz; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }",
-    fragmentShader: `varying vec2 vG; void main(){ vec2 g = vG / ${RUTA.toFixed(1)}; vec2 fw = fwidth(g); vec2 d = abs(fract(g - .5) - .5);
-      vec2 a = (1. - smoothstep(vec2(.004), vec2(.004) + fw * 1.1, d)) * min(vec2(1.), .022 / fw); float r = length(vG);
-      gl_FragColor = vec4(.78, .69, .53, max(a.x, a.y) * .85 * (1. - smoothstep(26., 74., r))); }`,
-  }), 0);
-  golv(new ShadowMaterial({ color: "#3a240c", opacity: .46 }), .01).receiveShadow = true;
-
-  // Ett uppritat parti på papperet, med appens gröna överstrykning
-  {
-    const c = document.createElement("canvas"), P = 100; c.width = 6 * P; c.height = 6 * P; const g = c.getContext("2d");
-    g.lineCap = "round"; const mitt = (x, y) => [(x + .5) * P, (y + .5) * P];
-    g.save(); g.translate(...mitt(0, 0)); g.rotate(Math.PI / 4); g.fillStyle = "rgba(127,216,168,.85)"; g.fillRect(-46, -36, P * 1.414 * 4 + 92, 72); g.restore();
-    g.lineWidth = 9; g.strokeStyle = "#1f4aa0";
-    for (const p of [[0, 0], [1, 1], [2, 2], [3, 3], [4, 4], [1, 3]]) { const [x, y] = mitt(...p); g.beginPath(); g.moveTo(x - 27, y - 29); g.lineTo(x + 29, y + 26); g.moveTo(x + 29, y - 27); g.lineTo(x - 26, y + 29); g.stroke(); }
-    g.strokeStyle = "#cc3a32"; for (const p of [[1, 0], [2, 1], [0, 2], [3, 2], [2, 4], [4, 3]]) { const [x, y] = mitt(...p); g.beginPath(); g.ellipse(x, y, 29, 27, .3, .2, 6.4); g.stroke(); }
-    const t = new CanvasTexture(c); t.colorSpace = SRGBColorSpace; t.anisotropy = 8;
-    const p = new Mesh(new PlaneGeometry(6 * RUTA, 6 * RUTA).rotateX(-Math.PI / 2), new MeshBasicMaterial({ map: t, transparent: true, toneMapped: false, depthWrite: false }));
-    p.position.set(4 * RUTA, GOLV + .02, 9 * RUTA); scen.add(p);
-  }
+  // Bordet: mörka plankor
+  const PLANK = "vec3(mod(vP.y + 60., 9.) + floor((vP.y + 60.) / 9.) * 37., 0., vP.x + floor((vP.y + 60.) / 9.) * 53.)";
+  const bord = new Mesh(new PlaneGeometry(190, 190), tramaterial(["#24130a", "#4a2c19", "#6b442a"], { tat: .8, kraft: 1.05, koord: PLANK, lack: .22, lackR: .45,
+    extra: "float fog = abs(mod(vP.y + 60., 9.) - 4.5); diffuseColor.rgb *= 1. - .75 * smoothstep(4.44, 4.49, fog);" }));
+  bord.rotation.x = -Math.PI / 2; bord.position.y = GOLV; bord.receiveShadow = true; scen.add(bord);
 
   // Stenarna
   const klot = new SphereGeometry(1, 48, 24), klotLitet = new SphereGeometry(1, 20, 10);
@@ -125,17 +108,30 @@ export function skapa(duk, { lage, zoomad = () => {}, lugn = false }) {
   // Skålarna och pennan
   const skalG = new LatheGeometry([[0, 0], [1.7, 0], [2.0, .12], [2.75, 1.1], [2.95, 2.1], [2.7, 2.75], [2.52, 2.78], [2.42, 2.6], [2.6, 2], [2.4, 1.1], [1.7, .5], [0, .42]].map(p => new Vector2(...p)), 72);
   const skalM = tramaterial(["#2c1208", "#5e2a14", "#8a4526"], { tat: 2.6, lack: .7, lackR: .16, koord: "vP.xzy" }); skalM.side = 2;
-  let bortre = null; // skålen bakom brädet: hamnar under sidans topp på telefonen
-  for (const [x, z, v] of [[-7.6, 15, 1], [8, -15, 2]]) {
+  for (const [x, z, v] of [[-7.2, 14.6, 1], [7.4, -14.8, 2]]) {
     const g = new Group(), s = new Mesh(skalG, skalM); s.castShadow = s.receiveShadow = true; g.add(s);
     for (let i = 0; i < 46; i++) { const a = i * 2.399, r = 2.05 * Math.sqrt(slump(i, v)), m = new Mesh(klotLitet, FARG[v]); m.scale.set(R, HOJD, R); m.position.set(Math.cos(a) * r, 1.5 + .75 * slump(i, 2 + v) + .25 * (1 - r / 2), Math.sin(a) * r); m.rotation.set((slump(i, 7) - .5) * 1.1, slump(i, 2) * 6, (slump(i, 8) - .5) * 1.1); m.castShadow = m.receiveShadow = true; g.add(m); }
-    g.position.set(x, GOLV, z); scen.add(g); if (v === 2) bortre = g;
+    g.position.set(x, GOLV, z); scen.add(g);
   }
-  {
-    const penna = new Group(), pl = new MeshPhysicalMaterial({ color: "#14305f", roughness: .25, clearcoat: 1 }), tr = new MeshStandardMaterial({ color: "#c9ccd2", metalness: 1, roughness: .25 });
+  { // Ritblocket med ett uppritat parti, spiralen och pennan
+    const c = document.createElement("canvas"); c.width = 1024; c.height = 1400; const g = c.getContext("2d");
+    g.fillStyle = "#f5eedf"; g.fillRect(0, 0, 1024, 1400); g.strokeStyle = "#dccdb0"; g.lineWidth = 3; for (let i = 40; i < 1400; i += 82) { g.beginPath(); g.moveTo(0, i); g.lineTo(1024, i); g.moveTo(i, 0); g.lineTo(i, 1400); g.stroke(); }
+    g.lineCap = "round"; const cell = (x, y) => [40 + 82 * (x + .5), 40 + 82 * (y + .5)];
+    g.save(); g.translate(...cell(3, 5)); g.rotate(Math.PI / 4); g.fillStyle = "rgba(127,216,168,.75)"; g.fillRect(-46, -28, 82 * 1.414 * 4 + 92, 56); g.restore();
+    g.lineWidth = 9; g.strokeStyle = "#1f4aa0"; for (const p of [[3, 5], [4, 6], [5, 7], [6, 8], [7, 9], [4, 8]]) { const [x, y] = cell(...p); g.beginPath(); g.moveTo(x - 25, y - 26); g.lineTo(x + 26, y + 24); g.moveTo(x + 26, y - 25); g.lineTo(x - 24, y + 26); g.stroke(); }
+    g.strokeStyle = "#cc3a32"; for (const p of [[4, 5], [5, 6], [3, 7], [6, 7], [5, 9]]) { const [x, y] = cell(...p); g.beginPath(); g.ellipse(x, y, 26, 25, .3, .2, 6.35); g.stroke(); }
+    const t = new CanvasTexture(c); t.colorSpace = SRGBColorSpace; t.anisotropy = 8;
+    const b = new Group(), papper = new MeshStandardMaterial({ color: "#efe6d3", roughness: .95 }), topp = new MeshStandardMaterial({ map: t, roughness: .92 });
+    const k = new Mesh(new BoxGeometry(9, .5, 12.3), [papper, papper, topp, papper, papper, papper]); k.position.y = .37;
+    const parm = new Mesh(new RoundedBoxGeometry(9.3, .12, 12.6, 2, .05), new MeshStandardMaterial({ color: "#b98f5b", roughness: .9 })); parm.position.y = .06;
+    k.castShadow = k.receiveShadow = parm.castShadow = true; b.add(k, parm);
+    const tr = new MeshStandardMaterial({ color: "#c9ccd2", metalness: 1, roughness: .25 }), tg = new TorusGeometry(.4, .055, 10, 28);
+    for (let i = 0; i < 15; i++) { const r = new Mesh(tg, tr); r.position.set(-4.1 + i * .586, .42, -6.15); r.rotation.y = Math.PI / 2 - .12; r.castShadow = true; b.add(r); }
+    b.position.set(6.2, GOLV, 18.4); b.rotation.y = -.2; scen.add(b);
+    const penna = new Group(), pl = new MeshPhysicalMaterial({ color: "#14305f", roughness: .25, clearcoat: 1 });
     const kr = new Mesh(new CapsuleGeometry(.24, 6, 8, 24), pl), sp = new Mesh(new ConeGeometry(.22, .9, 24), tr), kl = new Mesh(new BoxGeometry(.1, 1.8, .1), tr);
     sp.position.y = -3.6; sp.rotation.x = Math.PI; kl.position.set(.27, 2.2, 0); penna.add(kr, sp, kl); penna.traverse(o => o.castShadow = true);
-    penna.rotation.set(Math.PI / 2, 0, -.7); penna.position.set(-.6, GOLV + .26, 17.4); scen.add(penna);
+    penna.rotation.set(Math.PI / 2, 0, .75); penna.position.set(-1.2, GOLV + .26, 17.4); scen.add(penna);
   }
 
   // ---- Partiet: spelaren har blått, datorn rött ----
@@ -209,7 +205,7 @@ export function skapa(duk, { lage, zoomad = () => {}, lugn = false }) {
   const nu = { x: 0, z: 0, d: 40, lut: 1, vrid: 0 }, mal = { ...nu };
   function hem() {
     // Pixlar per ruta vid brädets mitt avgör avståndet: på telefonen närmare, så att det går att träffa.
-    const ppr = smal ? Math.min(w / 18, h / 37) : Math.min(w * .5 / 26, h / 27), d = h / 2 / Math.tan(MathUtils.degToRad(15)) / ppr;
+    const ppr = smal ? Math.min(w / 18, h / 37) : Math.min(w * .5 / 27, h / 31), d = h / 2 / Math.tan(MathUtils.degToRad(15)) / ppr;
     return smal ? { x: 2.2, z: 1.4, d, lut: .7, vrid: -.3 } : { x: 0, z: 0, d, lut: .9, vrid: -.44 };
   }
   function vill() {
@@ -231,12 +227,12 @@ export function skapa(duk, { lage, zoomad = () => {}, lugn = false }) {
   /* Knappen zoomar mot partiet: mitten av stenarna. */
   function tyngd() { let x = 0, z = 0; for (const k of stenar.keys()) { const [a, b] = k.split(","); x += a - HALV; z += b - HALV; } const n = stenar.size || 1; return { x: x / n, z: z / n }; }
   function storlek() {
-    const r = duk.parentElement.getBoundingClientRect(); w = Math.max(1, r.width); h = Math.max(1, r.height); smal = w < 900; bortre.visible = !smal; r3.shadowMap.needsUpdate = true;
+    const r = duk.parentElement.getBoundingClientRect(); w = Math.max(1, r.width); h = Math.max(1, r.height); smal = w < 900;
     r3.setPixelRatio(skarpa); r3.setSize(w, h, false); kam.aspect = w / h;
-    const cx = smal ? .5 : .705, cy = smal ? .27 : .5; kam.setViewOffset(w, h, (.5 - cx) * w, (.5 - cy) * h, w, h);
+    const cx = smal ? .5 : .72, cy = smal ? .27 : .42; kam.setViewOffset(w, h, (.5 - cx) * w, (.5 - cy) * h, w, h);
     vill(); Object.assign(nu, mal);
   }
-  function stall() { const s = Math.sin(nu.lut), c = Math.cos(nu.lut); kam.position.set(nu.x + Math.sin(nu.vrid) * s * nu.d, c * nu.d, nu.z + Math.cos(nu.vrid) * s * nu.d); kam.up.set(0, 1, 0); kam.lookAt(nu.x, 0, nu.z); }
+  function stall() { scen.fog.near = nu.d * 1.15; scen.fog.far = nu.d * 1.15 + 85; const s = Math.sin(nu.lut), c = Math.cos(nu.lut); kam.position.set(nu.x + Math.sin(nu.vrid) * s * nu.d, c * nu.d, nu.z + Math.cos(nu.vrid) * s * nu.d); kam.up.set(0, 1, 0); kam.lookAt(nu.x, 0, nu.z); }
 
   // Ritar bara när något rör sig. Går det trögt sänks skärpan.
   let igang = false, forra = 0, sega = 0;

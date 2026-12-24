@@ -4,7 +4,6 @@
   var rot = document.documentElement, kropp = document.body, svep = document.getElementById("svep");
   var varldar = [document.getElementById("varld-0"), document.getElementById("varld-1")];
   var duk = document.getElementById("brade"), status = document.getElementById("status");
-  if (/[?&]skiss\b/.test(location.search)) import("/assets/skiss.js"); // skisserna på nederkanten, tas bort när en är vald
   var toner = [].slice.call(document.querySelectorAll("[data-ton]")), lankar = [].slice.call(document.querySelectorAll(".docka [data-till]"));
   var lugn = matchMedia("(prefers-reduced-motion: reduce)").matches;
   var app = svep ? +svep.dataset.start : 0, p = app, brade = null, hamtat = false, titlar = {};
@@ -39,7 +38,7 @@
       a.setAttribute("href", a.getAttribute("href").replace(/femirad\//, "").replace(/(\?|$)/, (nu ? "femirad/" : "") + "$1"));
     });
     var farg = document.querySelector('meta[name="theme-color"]');
-    if (farg) farg.content = nu ? "#F5EEDF" : "#070C26";
+    if (farg) farg.content = nu ? "#1D110A" : "#070C26";
     clearTimeout(byt.t);
     byt.t = setTimeout(function () { // först när svepet har lagt sig, så att adressen inte hoppar
       var h = lankar[nu].getAttribute("href");

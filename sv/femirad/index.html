@@ -3,9 +3,9 @@
 <html lang="sv">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Fem i rad – luffarschack för Android</title>
-  <meta name="description" content="Klassiskt luffarschack på rutat papper eller på ett träbräde i 3D. Mot datorn, en kompis eller online. Gratis för Android.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Fem i rad – luffarschack</title>
+  <meta name="description" content="Klassiskt luffarschack på rutat papper. Mot datorn, en kompis eller online.">
   <meta name="theme-color" content="#F5EEDF">
   <link rel="canonical" href="https://klokr.se/sv/femirad/">
   <link rel="alternate" hreflang="sv" href="https://klokr.se/sv/femirad/">
@@ -14,9 +14,9 @@
   <link rel="apple-touch-icon" href="/assets/icon-192.webp">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://klokr.se/sv/femirad/">
-  <meta property="og:title" content="Fem i rad – luffarschack för Android">
-  <meta property="og:description" content="Klassiskt luffarschack på rutat papper eller på ett träbräde i 3D. Mot datorn, en kompis eller online. Gratis för Android.">
-  <meta property="og:image" content="https://klokr.se/assets/dela-sv.jpg">
+  <meta property="og:title" content="Fem i rad – luffarschack">
+  <meta property="og:description" content="Klassiskt luffarschack på rutat papper. Mot datorn, en kompis eller online.">
+  <meta property="og:image" content="https://klokr.se/assets/dela-femirad-sv.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta property="og:locale" content="sv_SE">
   <link rel="preload" href="/assets/fonts/Kalam-Bold.woff2" as="font" type="font/woff2" crossorigin>
@@ -25,58 +25,67 @@
   <link rel="stylesheet" href="/assets/hem.css">
   <link rel="stylesheet" href="/assets/kanter.css">
   <script src="/assets/neural.js" defer></script>
-  <script src="/assets/hem.js" defer></script><script src="/assets/parti.js" defer></script>
+  <script src="/assets/hem.js" defer></script>
 </head>
-<body>
+<body data-app="1">
   <a class="hoppa" href="#innehall">Till innehållet</a>
   <div class="bg" aria-hidden="true"><div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div></div>
 
-  <header class="topp pa-papper">
-    <div class="stig"><a class="brand" href="/sv/"><span data-brain-logo></span>Klokr</a><span class="har">Fem i rad</span></div>
-    <div class="val"><a href="/sv/">Alla spel</a><a href="#villkor">Villkor</a><nav class="lang" aria-label="Språk"><a href="/sv/femirad/" hreflang="sv" lang="sv" aria-current="true" data-lang="sv">SV</a><a href="/femirad/?lang=en" hreflang="en" lang="en" data-lang="en">EN</a></nav></div>
+  <header class="topp">
+    <a class="brand" data-ton href="/sv/" data-till="0"><span data-brain-logo></span>Klokr</a>
+    <div class="val"><a data-ton href="#villkor">Villkor</a><nav class="lang" data-ton aria-label="Språk"><a href="/sv/femirad/" hreflang="sv" lang="sv" aria-current="true" data-lang="sv">SV</a><a href="/femirad/?lang=en" hreflang="en" lang="en" data-lang="en">EN</a></nav></div>
   </header>
   <main id="innehall">
-    <section class="spelhuvud papper">
-      <div class="ark bara-nere" aria-hidden="true"><i class="fiber"></i><i class="blad"></i></div>
-      <div class="parti" data-parti data-status="#status" data-plan="#plan" data-hinder=".topp > *, .spelhuvud .hall > *" data-v="0" data-text='{"start": "Din tur. Ett kryss till räcker!", "borja": "Du börjar. Sätt ett kryss.", "tur": "Din tur.", "tanker": "Datorn tänker …", "vann": "Fem i rad! Tryck för ett nytt parti.", "forlorade": "Datorn fick fem. Tryck för revansch.", "lika": "Papperet är fullt. Tryck för ett nytt."}' tabindex="0" role="application" aria-label="Spelbart parti luffarschack. Piltangenterna flyttar, Enter sätter ett kryss."><svg aria-hidden="true"></svg></div>
-      <div class="inre">
-        <div class="hall">
-          <h1 class="hand">Fem i rad</h1>
-          <p class="lead">Klassiskt luffarschack, ritat med penna på rutat papper som aldrig tar slut. Prova direkt här på sidan.</p>
-          <div class="status" id="status" role="status">Din tur. Ett kryss till räcker!</div>
-          <div class="val-rad"><a class="knapp gron" href="https://play.google.com/store/apps/details?id=com.klokr.femirad"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.2 2.4c-.3.3-.4.7-.4 1.3v16.6c0 .6.1 1 .4 1.3l9.3-9.6-9.3-9.6Zm10.6 10.9 2.8 2.9-11.1 6.3c-.5.3-1 .3-1.4.1l9.7-9.3Zm0-2.6L5.1 1.4c.4-.2.9-.2 1.4.1l11.1 6.3-2.8 2.9Zm3.9-2.2 3 1.7c.9.5.9 1.4 0 1.9l-3 1.7-3-3.1 3-2.2Z"/></svg>Hämta på Google Play</a></div>
-          <p class="fine">Gratis för Android · Svenska och engelska</p>
-        </div>
-        <div class="scen" id="plan"></div>
+    <section class="svep" id="svep" data-start="1" data-andra="Klokr – IQ-test och hjärnträning" aria-label="Apparna">
+      <div class="bana">
+        <i class="stopp"></i><i class="stopp"></i>
+        <article class="varld natt" id="varld-0" aria-label="Klokr">
+          <div class="inre"><div class="ord">
+          <p class="vilken"><img src="/assets/spel/klokr-ikon.webp" width="44" height="44" alt="">Klokr</p>
+          <h2 class="rubrik">Mät din IQ på tio minuter</h2>
+          <p class="pitch">Klokr mäter hur du tänker och tränar dig att tänka skarpare. Alla frågor skapas av appen, så du får aldrig samma fråga två gånger.</p>
+          <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=se.klokr.app"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.2 2.4c-.3.3-.4.7-.4 1.3v16.6c0 .6.1 1 .4 1.3l9.3-9.6-9.3-9.6Zm10.6 10.9 2.8 2.9-11.1 6.3c-.5.3-1 .3-1.4.1l9.7-9.3Zm0-2.6L5.1 1.4c.4-.2.9-.2 1.4.1l11.1 6.3-2.8 2.9Zm3.9-2.2 3 1.7c.9.5.9 1.4 0 1.9l-3 1.7-3-3.1 3-2.2Z"/></svg>Hämta på Google Play</a>
+          <p class="fine">Gratis med annonser · Svenska och engelska</p>
+        </div><div class="figur"><div class="brain-stage" data-brain>
+            <div class="halo"></div><div class="iris"></div><div class="iris2"></div>
+            <div class="spark" style="--dx:70px;--dy:-60px"></div>
+            <div class="spark" style="--dx:-80px;--dy:-30px;animation-delay:1.2s"></div>
+            <div class="spark" style="--dx:40px;--dy:80px;animation-delay:2.4s"></div>
+          </div></div></div>
+        </article>
+        <article class="varld papper" id="varld-1" aria-label="Fem i rad">
+          <div class="ark vanster" aria-hidden="true"><i class="fiber"></i><i class="blad"></i></div>
+          <div class="rivduk"><canvas id="brade" data-text='{"du": "Du", "dator": "Datorn", "tur": "Din tur", "tanker": "Tänker …", "vann": "Fem i rad!", "forlorade": "Datorn vann", "lika": "Oavgjort", "vidare": "Tryck för att fortsätta"}' role="img" aria-label="Träbrädet i 3D. Tryck där du vill lägga din sten."></canvas></div>
+          <div class="inre"><div class="ord">
+          <p class="vilken"><img src="/assets/spel/femirad-ikon.webp" width="44" height="44" alt="">Fem i rad</p>
+          <h1 class="rubrik">Få fem i rad och vinn</h1>
+          <p class="pitch">Det klassiska luffarschacket från skolbänken, ritat med penna på rutat papper. Eller spela på ett träbräde i 3D.</p>
+          <a class="knapp gron" href="https://play.google.com/store/apps/details?id=com.klokr.femirad"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.2 2.4c-.3.3-.4.7-.4 1.3v16.6c0 .6.1 1 .4 1.3l9.3-9.6-9.3-9.6Zm10.6 10.9 2.8 2.9-11.1 6.3c-.5.3-1 .3-1.4.1l9.7-9.3Zm0-2.6L5.1 1.4c.4-.2.9-.2 1.4.1l11.1 6.3-2.8 2.9Zm3.9-2.2 3 1.7c.9.5.9 1.4 0 1.9l-3 1.7-3-3.1 3-2.2Z"/></svg>Hämta på Google Play</a>
+          <p class="fine">Gratis med annonser mellan partierna · Från 13 år</p>
+        </div></div>
+          <div class="status" id="status" role="status"><span class="spelare"><i class="sten bla"></i>Du</span><b>Din tur</b><span class="spelare">Datorn<i class="sten rod"></i></span></div>
+        </article>
       </div>
     </section>
-    <section class="bordet" style="margin-top:-24px">
-      <picture><source media="(max-width: 899px)" srcset="/assets/spel/tra-bred-liten.webp"><img src="/assets/spel/tra-bred.webp" width="2000" height="1000" alt="Turneringsparti på träbrädet med svarta och vita stenar"></picture>
-      <div class="wrap"><h2>Eller på ett träbräde i 3D</h2><p>Zooma in, vrid och luta. Välj svarta och vita stenar, eller blå och röda.</p></div>
-    </section>
-    <section class="papper pappersida" style="margin-top:-24px">
-      <div class="ark " aria-hidden="true"><i class="fiber"></i><i class="blad"></i></div>
+    <div class="om om-natt" data-for="0" hidden>
+      <div class="remsa" tabindex="0" role="region" aria-label="Bilder ur appen: Klokr"><figure><figcaption><small>Fyra förmågor</small>Nya frågor varje gång</figcaption><span class="tele"><img src="/assets/spel/klokr-fraga-sv.webp" width="520" height="1101" alt="Nya frågor varje gång" loading="lazy"></span></figure><figure><figcaption><small>Förmågeanalys</small>Se var du är starkast</figcaption><span class="tele"><img src="/assets/spel/klokr-analys-sv.webp" width="520" height="1101" alt="Se var du är starkast" loading="lazy"></span></figure><figure><figcaption><small>Klättra</small>Svårare ju bättre det går</figcaption><span class="tele"><img src="/assets/spel/klokr-klattra-sv.webp" width="520" height="1101" alt="Svårare ju bättre det går" loading="lazy"></span></figure><figure><figcaption><small>Dagens utmaning</small>Fem frågor, samma för alla</figcaption><span class="tele"><img src="/assets/spel/klokr-dagens-sv.webp" width="520" height="1101" alt="Fem frågor, samma för alla" loading="lazy"></span></figure><figure><figcaption><small>Utmana en vän</small>Samma tolv frågor. Högst IQ vinner.</figcaption><span class="tele"><img src="/assets/spel/klokr-utmana-sv.webp" width="520" height="1101" alt="Samma tolv frågor. Högst IQ vinner." loading="lazy"></span></figure><figure><figcaption><small>Topplista</small>Ta en plats på veckans pall</figcaption><span class="tele"><img src="/assets/spel/klokr-topplista-sv.webp" width="520" height="1101" alt="Ta en plats på veckans pall" loading="lazy"></span></figure></div>
+      <div class="wrap tre"><section class="glass" style="--c:var(--numeric)"><h3>Mät</h3><ul><li>IQ-test: 24 frågor på 10 minuter. Du får ett IQ-värde och en profil över fyra förmågor: spatial, numerisk, verbal och logisk.</li><li>Utökat test: 40 frågor med alla 17 frågetyper och en rapport om dina styrkor, ditt tempo och dina felmönster.</li><li>Förmågeanalys: se hur du utvecklas över tid och var du är starkast och svagast.</li></ul></section><section class="glass" style="--c:var(--core)"><h3>Klättra</h3><ul><li>Tolv blandade frågor som blir svårare ju bättre det går. Hur högt når du?</li><li>Dagens utmaning: fem frågor, samma för alla i dag.</li><li>Veckans utmaning: ett försök, samma för alla, och en topplista med pall.</li><li>Träna på fel: ta om frågorna du har missat, med förklaringar och bilder som visar lösningen.</li></ul></section><section class="glass" style="--c:var(--logic)"><h3>Spela</h3><ul><li>Utmana en vän: samma tolv frågor till er båda. Högst IQ vinner.</li><li>Fyra spel som öppnas när du klättrar: Blixtnät, Talström, Minnesmatris och Nätbyggaren.</li></ul></section></div>
+      <p class="wrap not">Klokr Pro tar bort alla annonser med ett engångsköp. Klokr är ett spel och ett träningsverktyg, inte ett kliniskt eller psykologiskt test.</p>
+    </div>
+    <div class="om om-papper" data-for="1">
       <div class="lager">
-        <div class="wrap"><h2>Välj <span class="over">reglerna</span></h2><div class="tre"><div><h3>Klassiskt</h3><p>Oändligt bräde. Fem eller fler i rad vinner.</p></div><div><h3>Turnering</h3><p>19×19 och exakt fem i rad, med öppningen Swap2 och betänketid.</p></div><div><h3>Egna regler</h3><p>Välj bräde, öppning och klocka, och spara till nästa gång.</p></div></div></div>
-        <div class="wrap" style="margin-top:76px"><h2>Ensam, med en kompis eller online</h2></div>
-        <div class="remsa" tabindex="0" role="region" aria-label="Ensam, med en kompis eller online"><span class="tele"><img src="/assets/spel/femirad-start-sv.webp" width="520" height="1167" alt="Startsidan med din rank" loading="lazy"></span><span class="tele"><img src="/assets/spel/femirad-vinst-sv.webp" width="520" height="1167" alt="Fem kryss i rad på rutat papper, överstrukna med grönt" loading="lazy"></span><span class="tele"><img src="/assets/spel/femirad-turnering-sv.webp" width="520" height="1167" alt="Turneringsparti på träbrädet med svarta och vita stenar" loading="lazy"></span><span class="tele"><img src="/assets/spel/femirad-lobby-sv.webp" width="520" height="1167" alt="Lobbyn med lediga bord" loading="lazy"></span><span class="tele"><img src="/assets/spel/femirad-travinst-sv.webp" width="520" height="1167" alt="Fem blå stenar i rad på träbrädet" loading="lazy"></span><span class="tele"><img src="/assets/spel/femirad-ranker-sv.webp" width="520" height="1167" alt="Rankerna från Nybörjare till Stormästare" loading="lazy"></span></div>
-        <p class="wrap" style="color:var(--blyerts);margin:0 auto">Gratis med annonser mellan partierna. För spelare från 13 år.</p>
+        <div class="remsa" tabindex="0" role="region" aria-label="Bilder ur appen: Fem i rad"><figure><figcaption>Spela ensam, med en kompis eller online</figcaption><span class="tele"><img src="/assets/spel/femirad-start-sv.webp" width="520" height="1167" alt="Spela ensam, med en kompis eller online" loading="lazy"></span></figure><figure><figcaption>Få fem i rad och vinn</figcaption><span class="tele"><img src="/assets/spel/femirad-vinst-sv.webp" width="520" height="1167" alt="Få fem i rad och vinn" loading="lazy"></span></figure><figure><figcaption>Eller spela på ett träbräde i 3D</figcaption><span class="tele"><img src="/assets/spel/femirad-travinst-sv.webp" width="520" height="1167" alt="Eller spela på ett träbräde i 3D" loading="lazy"></span></figure><figure><figcaption>Turneringsregler eller dina egna</figcaption><span class="tele"><img src="/assets/spel/femirad-turnering-sv.webp" width="520" height="1167" alt="Turneringsregler eller dina egna" loading="lazy"></span></figure><figure><figcaption>Hitta ett ledigt bord eller öppna ett eget</figcaption><span class="tele"><img src="/assets/spel/femirad-lobby-sv.webp" width="520" height="1167" alt="Hitta ett ledigt bord eller öppna ett eget" loading="lazy"></span></figure><figure><figcaption>Klättra från Nybörjare till Stormästare</figcaption><span class="tele"><img src="/assets/spel/femirad-ranker-sv.webp" width="520" height="1167" alt="Klättra från Nybörjare till Stormästare" loading="lazy"></span></figure></div>
+        <div class="wrap tre"><section><h3><span class="over">Spela på ditt sätt</span></h3><ul><li>Mot datorn på tio nivåer, från lugn nybörjare till en nivå 10 som sällan missar ett hot. Slår du den får du en pokal bredvid ditt namn.</li><li>Två på samma telefon, perfekt på bussen eller vid köksbordet.</li><li>Online mot spelare på din nivå: snabbmatch med en minut per drag, eller långsamt parti där du drar när du har tid.</li><li>Med en kompis bredvid dig: skapa en QR-kod och låt kompisen skanna den.</li></ul></section><section><h3><span class="over">Välj regler</span></h3><ul><li>Klassiskt: oändligt bräde, fem eller fler i rad vinner.</li><li>Turnering: 19×19, exakt fem i rad, öppningen Swap2 och betänketid med byo-yomi.</li><li>Egna regler: välj bräde, öppning och klocka, och spara dem till nästa gång.</li><li>Öppna ett bord i lobbyn med dina regler eller sätt dig vid någon annans.</li></ul></section><section><h3><span class="over">Klättra i rank</span></h3><ul><li>Samla poäng och klättra från Nybörjare via Brons, Silver, Guld och Diamant till Mästare och Stormästare.</li><li>Spara spelare du har mött som rivaler och utmana dem igen.</li><li>Inget konto behövs – du väljer bara ett namn.</li><li>Saknar du något? Skriv i förslagslådan i appen, så får du svar där.</li></ul></section></div>
       </div>
-    </section>
-    <div class="wrap avslut">
-      <section><h2>Integritet och villkor</h2><nav class="lappen legal" id="villkor" aria-label="Integritet och villkor: Fem i rad"><h3 class="vems"><img src="/assets/spel/femirad-ikon.webp" width="36" height="36" alt=""><span>Fem i rad</span></h3><a href="/femirad/integritet.html#sv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg><span>Integritetspolicy<small>Hur vi hanterar dina uppgifter</small></span></a><a href="/femirad/villkor.html#sv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg><span>Användarvillkor<small>Regler för att använda appen</small></span></a><a href="/femirad/radera.html#sv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg><span>Radera konto<small>Ta bort din profil och data</small></span></a></nav></section>
-      <section class="syskon"><h2>Fler spel från Klokr</h2><a class="kort natten" href="/sv/klokr/"><img src="/assets/spel/klokr-ikon.webp" width="72" height="72" alt=""><span><b>Klokr</b>IQ-test och hjärnträning. Alla frågor skapas av appen, så du får aldrig samma fråga två gånger.</span></a></section>
+    </div>
+    <div class="slut">
+      <section class="wrap" id="villkor">
+        <h2>Integritet och villkor</h2>
+        <div class="par"><nav class="natten legal" aria-label="Integritet och villkor: Klokr"><h3 class="vems"><img src="/assets/spel/klokr-ikon.webp" width="36" height="36" alt=""><span>Klokr</span></h3><a href="/sv/privacy_policy.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg><span>Integritetspolicy<small>Hur vi hanterar dina uppgifter</small></span></a><a href="/sv/terms.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg><span>Användarvillkor<small>Regler för att använda appen</small></span></a><a href="/radera_konto.html?lang=sv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg><span>Radera konto<small>Ta bort din profil och data</small></span></a></nav><nav class="lappen legal" aria-label="Integritet och villkor: Fem i rad"><h3 class="vems"><img src="/assets/spel/femirad-ikon.webp" width="36" height="36" alt=""><span>Fem i rad</span></h3><a href="/femirad/integritet.html#sv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg><span>Integritetspolicy<small>Hur vi hanterar dina uppgifter</small></span></a><a href="/femirad/villkor.html#sv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg><span>Användarvillkor<small>Regler för att använda appen</small></span></a><a href="/femirad/radera.html#sv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg><span>Radera konto<small>Ta bort din profil och data</small></span></a></nav></div>
+      </section>
+      <footer class="wrap foot" aria-label="Support"><a href="mailto:support@klokr.se">support@klokr.se</a><small>&copy; 2026 Rasmus Johansson (Enskild firma)</small></footer>
     </div>
   </main>
-
-  <footer class="wrap foot">
-    <nav aria-label="Juridiskt och support">
-      <a href="/sv/">Alla spel</a>
-      <a href="/sv/klokr/">Klokr</a>
-      <a href="/sv/femirad/">Fem i rad</a>
-      <a href="mailto:support@klokr.se">support@klokr.se</a>
-    </nav>
-    <small>&copy; 2026 Rasmus Johansson (Enskild firma)</small>
-  </footer>
+  <nav class="docka" aria-label="Apparna"><i class="glid" aria-hidden="true"></i><a href="/sv/" data-till="0"><img src="/assets/spel/klokr-ikon.webp" width="28" height="28" alt="">Klokr</a><a href="/sv/femirad/" data-till="1" aria-current="page"><img src="/assets/spel/femirad-ikon.webp" width="28" height="28" alt="">Fem i rad</a></nav>
 </body>
 </html>

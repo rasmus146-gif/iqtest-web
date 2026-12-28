@@ -19,7 +19,7 @@ from pathlib import Path
 ROT = Path(__file__).resolve().parent.parent
 FRAGOR = ROT / "tools/lastbil/fragor.json"
 PUNKT = re.compile(r"(\d{1,2}[.)]|[a-zåäö][.)]|[-–—•])\s")
-DATUM = "28 december 2026"
+DATUM = "29 december 2026"
 # Sätts till butikens adress när appen är släppt: https://play.google.com/store/apps/details?id=se.klokr.lastbil
 PLAY = None
 
@@ -242,21 +242,22 @@ def dokument(fil, titel, besk, kropp):
 
 
 INTEGRITET = '''      <p>Det här gäller appen Lastbilsprovet (se.klokr.lastbil) och sidorna under klokr.se/lastbil. Klokr, Rasmus Johanssons enskilda firma i Sverige, är personuppgiftsansvarig. Frågor om dina uppgifter skickar du till <a href="mailto:support@klokr.se">support@klokr.se</a>.</p>
-      <p>Kort sagt: dina svar sparas i telefonen och skickas inte till oss. Appen har inget konto, ingen reklam och ingen användningsstatistik.</p>
+      <p>Kort sagt: dina svar sparas i telefonen. Flaggar du en fråga eller berättar hur provet gick skickas det till oss, utan namn. Appen har inget konto, ingen reklam och ingen användningsstatistik.</p>
 
       <h2>Det som sparas i telefonen</h2>
       <ul>
         <li>Vilket prov du valt, din provdag, dina svar, ett påbörjat övningsprov och resultaten på gjorda prov.</li>
         <li>I spelet Arbetsveckan: hur veckan gått, spelpengar, hur du utrustat lastbilen och texten du skrivit på takskylten.</li>
         <li>Om köpet är gjort, så att appen fungerar utan nät.</li>
-        <li>Den senaste filen med rättelser av frågor.</li>
+        <li>De senaste filerna från klokr.se, med rättelser av frågor och justeringen av hur din chans räknas ut.</li>
+        <li>Frågor du har flaggat, om du har svarat på hur provet gick och det som väntar på att skickas. Det följer inte med i säkerhetskopian.</li>
       </ul>
-      <p>Vi kommer inte åt något av det. Har du säkerhetskopiering påslagen i Android kan appens filer kopieras till ditt eget Google-konto och följa med till en ny telefon. Den kopian styr du i telefonens inställningar, och Googles villkor gäller för den.</p>
+      <p>Vi kommer inte åt något av det, utom det du själv väljer att skicka enligt nedan. Har du säkerhetskopiering påslagen i Android kan appens filer kopieras till ditt eget Google-konto och följa med till en ny telefon. Den kopian styr du i telefonens inställningar, och Googles villkor gäller för den.</p>
 
-      <h2>Rättelser från klokr.se</h2>
-      <p>När appen startar hämtar den, högst en gång per dygn, filen klokr.se/lastbil/rattelser.json. Med den kan vi dölja eller rätta en fråga utan att du behöver uppdatera appen. Utan nät försöker appen igen vid en senare start.</p>
+      <h2>Filer från klokr.se</h2>
+      <p>När appen startar hämtar den, högst en gång per dygn, filerna rattelser.json och chans.json under klokr.se/lastbil. Med den första kan vi dölja eller rätta en fråga och med den andra justera hur din chans att klara provet räknas ut, utan att du behöver uppdatera appen. Utan nät försöker appen igen vid en senare start.</p>
       <p>Anropet innehåller inga uppgifter om dig eller dina svar. Appen skickar inga kakor och inga parametrar, och uppger bara namnet Lastbilsprovet som avsändare. Som vid all trafik på internet ser servern din IP-adress och tidpunkten. Sidan ligger på GitHub Pages, och GitHub kan spara sådana uppgifter i sina loggar, bland annat för säkerheten. GitHub kan behandla dem utanför EU och EES. Läs mer i <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHubs integritetsmeddelande</a>. Vi får inte del av loggarna och använder inte adressen till något.</p>
-      <p>Grunden är vårt berättigade intresse av att kunna rätta fel i frågorna.</p>
+      <p>Grunden är vårt berättigade intresse av att kunna rätta fel i frågorna och i uppskattningen.</p>
 
       <h2>Köpet via Google Play</h2>
       <p>Hela appen låses upp med ett köp i Google Play. Betalningen sköts av Google, och vi får aldrig dina kort- eller bankuppgifter. Appen frågar Google Play om köpet finns när den startar och när du kommer tillbaka till den. I Googles säljarverktyg ser vi uppgifter om beställningen, till exempel ordernummer, belopp och datum, och vi behöver dem för bokföringen och för återbetalningar.</p>
@@ -264,8 +265,18 @@ INTEGRITET = '''      <p>Det här gäller appen Lastbilsprovet (se.klokr.lastbil
       <p>Grunden för köpet är avtalet med dig. Uppgifter som bokföringslagen kräver sparas så länge lagen säger.</p>
       <p>Har du en kod från din skola öppnar appen Google Play, där koden löses in. Skolan får ingen uppgift från oss om hur du använder appen.</p>
 
+      <h2>När du flaggar en fråga</h2>
+      <p>Trycker du på ”Flagga frågan” och väljer en sort skickar appen frågans nummer och version, sorten, svaret du hade valt, det du skriver och appens version. Servern sätter tiden. Appen skickar inget namn, ingen adress och inget nummer för dig eller telefonen. Skriv inte personuppgifter i kommentaren. Du kan ångra tills panelen stängs och flaggan har skickats.</p>
+      <p>Flaggan tas emot i Googles tjänst Firebase Realtime Database, med lagring i Belgien. Google är vårt personuppgiftsbiträde och <a href="https://firebase.google.com/support/privacy">sparar IP-adress och appens namn i några dagar</a>. Vi hämtar flaggorna till vår egen dator och tar bort dem ur databasen. Vi tar hjälp av en AI-tjänst från Anthropic för att pröva dem, och Anthropic kan behandla uppgifter utanför EU och EES.</p>
+      <p>Grunden är vårt berättigade intresse av att rätta fel i frågorna. Vi sparar flaggorna i högst 24 månader. Eftersom flaggan inte är kopplad till dig kan vi oftast inte hitta just din. Skriv till oss och berätta vad du skrev så letar vi.</p>
+
+      <h2>När du berättar hur provet gick</h2>
+      <p>Har du valt en provdag kan appen fråga hur det gick, med en notis om du tillåter det. Svarar du skickar appen vilket prov det gällde, om du klarade det, antal rätt om du skriver det, den chans appen visade, hur många frågor du har svarat på, din andel rätt per område avrundad till 5 procent och appens version. Servern sätter tiden. Datumet för ditt prov skickas inte, och inte heller namn eller nummer för dig eller telefonen.</p>
+      <p>Klarade du inte provet kan du skriva vad vi kan göra bättre. Texten skickas för sig, med appens version. Skriv inte personuppgifter i den.</p>
+      <p>Uppgifterna tas emot och hämtas på samma sätt som flaggorna. Vi använder svaren för att göra uppskattningen av din chans bättre och texterna för att förbättra appen. Grunden är vårt berättigade intresse av det. Vi sparar svaren i högst 24 månader. Eftersom de inte är kopplade till dig kan vi oftast inte hitta just ditt.</p>
+
       <h2>När du skriver till oss</h2>
-      <p>Knappen ”Något fel med frågan?” och raden ”Skriv till oss” öppnar din egen mejlapp. Ämnesraden och texten är förifyllda med frågans nummer och appens version. Inget skickas förrän du själv trycker på skicka, och du kan ändra texten.</p>
+      <p>Raden ”Skriv till oss” öppnar din egen mejlapp. Ämnesraden och texten är förifyllda med appens version. Inget skickas förrän du själv trycker på skicka, och du kan ändra texten.</p>
       <p>Mejlet innehåller då din adress, ditt namn om din mejlapp skickar det, och det du skriver. Vi tar hjälp av en AI-tjänst från Anthropic för att sortera mejlen och skriva utkast till svar, och då skickas mejlet med avsändare till Anthropic. Inget svar skickas utan att en människa har läst och godkänt det. Vår mejl hanteras av Zoho. Anthropic kan behandla uppgifter utanför EU och EES, bland annat i USA. Skriv inte fler personuppgifter än som behövs.</p>
       <p>Grunden är vårt berättigade intresse av att kunna svara dig och rätta fel. Vi sparar ärendet så länge det behövs för att hantera det. Vill du att det raderas tidigare, skriv till oss.</p>
 
@@ -274,7 +285,7 @@ INTEGRITET = '''      <p>Det här gäller appen Lastbilsprovet (se.klokr.lastbil
       <p>Spelet Arbetsveckan följer med i appen och hämtar ingenting från nätet.</p>
 
       <h2>Radera</h2>
-      <p>”Börja om från början” i inställningarna tömmer dina svar och prov. Spelets sparade vecka och köpet finns kvar. Allt i telefonen försvinner när du rensar appens data eller avinstallerar. En säkerhetskopia i ditt Google-konto kan läsa tillbaka uppgifterna vid en ny installation, och den tar du bort i Googles inställningar.</p>
+      <p>”Börja om från början” i inställningarna tömmer dina svar och prov. Spelets sparade vecka, köpet och det du har flaggat finns kvar. Allt i telefonen försvinner när du rensar appens data eller avinstallerar. En säkerhetskopia i ditt Google-konto kan läsa tillbaka uppgifterna vid en ny installation, och den tar du bort i Googles inställningar.</p>
 
       <h2>Dina rättigheter</h2>
       <p>Du har rätt att få veta vilka uppgifter vi har om dig, få fel rättade, få uppgifter raderade, invända mot behandlingen och få ut dina uppgifter. Skriv till <a href="mailto:support@klokr.se">support@klokr.se</a>. Du kan också klaga till <a href="https://www.imy.se/">Integritetsskyddsmyndigheten</a>.</p>
@@ -285,10 +296,10 @@ INTEGRITET = '''      <p>Det här gäller appen Lastbilsprovet (se.klokr.lastbil
 VILLKOR = '''      <p>Villkoren gäller appen Lastbilsprovet, som ges ut av Klokr, Rasmus Johanssons enskilda firma. Kontakt: <a href="mailto:support@klokr.se">support@klokr.se</a>.</p>
 
       <h2>Vad appen är</h2>
-      <p>Lastbilsprovet är en övningsapp för teoriproven C, CE och YKB gods. Den hör inte till Trafikverket eller Transportstyrelsen. Frågorna är våra egna och är inte frågorna på det riktiga provet. Appen ersätter inte utbildning, och vi kan inte lova att du blir godkänd.</p>
+      <p>Lastbilsprovet är en övningsapp för teoriproven C, CE och YKB gods. Den hör inte till Trafikverket eller Transportstyrelsen. Frågorna är våra egna och är inte frågorna på det riktiga provet. Appen ersätter inte utbildning, och vi kan inte lova att du blir godkänd. Appen kan visa en uppskattning av din chans att klara provet. Den bygger på dina svar i appen. Provet har andra frågor, och uppskattningen är ingen garanti.</p>
 
       <h2>Rätt och fel</h2>
-      <p>Varje fråga har en angiven källa. Regler ändras och vi kan göra fel. Säger appen något annat än den gällande regeln är det regeln som gäller. Hittar du ett fel, tryck på ”Något fel med frågan?”. Rättelser kan komma till appen utan uppdatering, och då kan en fråga ändras eller försvinna.</p>
+      <p>Varje fråga har en angiven källa. Regler ändras och vi kan göra fel. Säger appen något annat än den gällande regeln är det regeln som gäller. Hittar du ett fel, tryck på ”Flagga frågan”. Rättelser kan komma till appen utan uppdatering, och då kan en fråga ändras eller försvinna.</p>
 
       <h2>Gratis och köp</h2>
       <p>En del av appen är gratis. Resten låses upp med ett engångsköp i Google Play. Det är ingen prenumeration. Priset visas i Google Play innan du betalar. Köpet hör till ditt Google-konto, och på en ny telefon trycker du på ”Återställ köp”.</p>

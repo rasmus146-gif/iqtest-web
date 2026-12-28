@@ -1,0 +1,370 @@
+[
+ {
+  "id": "trafikregler-103",
+  "omrade": "Trafikregler",
+  "prov": [
+   "CE"
+  ],
+  "fraga": "Du kör dragbil med påhängsvagn. Vid infarten sitter märket som förbjuder motordrivna fordon med tillkopplad släpvagn. Det finns ingen tilläggstavla. Får du köra in?",
+  "svar": [
+   "Ja, märket gäller inte påhängsvagnar",
+   "Ja, men bara om vagnen är tom",
+   "Nej, märket gäller alla slags släp",
+   "Nej, om vagnen är tyngre än 3,5 ton"
+  ],
+  "forklaring": "Märket gäller inte heller släpkärror. Ska förbudet gälla även dem står det på en tilläggstavla.",
+  "regel": null,
+  "bild": "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" viewBox=\"0 0 360 190\"><desc>Runt gult märke med röd kant, en överstruken lastbil med släp.</desc><path d=\"M180 120L180 190\" fill=\"none\" stroke=\"#8FA39B\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><image x=\"110\" y=\"6\" width=\"140\" height=\"140.4\" xlink:href=\"data:image/png;base64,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\"/></svg>\n",
+  "kalla": {
+   "titel": "Vägmärkesförordningen (2007:90)",
+   "hanvisning": "2 kap. 8 §, märke C6",
+   "url": "https://data.riksdagen.se/dokument/sfs-2007-90.text",
+   "citat": "Märket anger förbud mot trafik med motordrivet fordon med tillkopplad släpvagn av annat slag än påhängsvagn eller släpkärra."
+  }
+ },
+ {
+  "id": "vikter-007",
+  "omrade": "Vikter och mått",
+  "prov": [
+   "C",
+   "CE",
+   "YKB"
+  ],
+  "fraga": "Din lastbil har en enda drivaxel. Hur stort får axeltrycket på den högst vara på en väg med BK1?",
+  "svar": [
+   "11,5 ton",
+   "10 ton",
+   "8 ton",
+   "18 ton"
+  ],
+  "forklaring": "10 ton gäller för en ensam axel som inte är drivande. Drivaxeln får bära lite mer.",
+  "regel": "BK betyder bärighetsklass och säger hur tunga fordon vägen tål. För en drivande axel är gränsen 11,5 ton på BK1, 10 ton på BK2, 8 ton på BK3 och 11,5 ton på BK4.",
+  "bild": "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" viewBox=\"0 0 360 206\"><desc>Tvåaxlad lastbil från sidan. En pil pekar på den bakre axeln, som är drivaxeln.</desc><path d=\"M0 161L360 161\" fill=\"none\" stroke=\"#8FA39B\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M18 132L18 76L30 42L96 42L96 132Z\" fill=\"#FFD300\" stroke=\"#24282B\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M27 78L37 51L64 51L64 78Z\" fill=\"#FFFFFF\" stroke=\"#24282B\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M70 42L70 130\" fill=\"none\" stroke=\"#24282B\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"16\" y=\"104\" width=\"9\" height=\"12\" fill=\"#FFFFFF\" stroke=\"#24282B\" stroke-width=\"2\"/><rect x=\"96\" y=\"124\" width=\"256\" height=\"7\" fill=\"#24282B\"/><rect x=\"104\" y=\"118\" width=\"252\" height=\"7\" fill=\"#24282B\"/><path d=\"M106 118L106 70\" fill=\"none\" stroke=\"#24282B\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"134\" y=\"132\" width=\"46\" height=\"16\" fill=\"#8FA39B\" stroke=\"#24282B\" stroke-width=\"2\" rx=\"7\"/><rect x=\"348\" y=\"126\" width=\"8\" height=\"12\" fill=\"#D9262D\"/><circle cx=\"62\" cy=\"143\" r=\"17\" fill=\"#24282B\" stroke=\"#24282B\" stroke-width=\"1\"/><circle cx=\"62\" cy=\"143\" r=\"7\" fill=\"#EDF0F1\" stroke=\"#24282B\" stroke-width=\"0\"/><circle cx=\"237\" cy=\"143\" r=\"17\" fill=\"#24282B\" stroke=\"#24282B\" stroke-width=\"1\"/><circle cx=\"237\" cy=\"143\" r=\"7\" fill=\"#EDF0F1\" stroke=\"#24282B\" stroke-width=\"0\"/><rect x=\"120\" y=\"74\" width=\"200\" height=\"44\" fill=\"#C99B62\" stroke=\"#24282B\" stroke-width=\"2.5\"/><path d=\"M237 202L237 174\" fill=\"none\" stroke=\"#D9262D\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M237 166L242.3 176.7L231.7 176.7Z\" fill=\"#D9262D\" stroke=\"#D9262D\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"250\" y=\"194\" font-size=\"18\" fill=\"#24282B\" text-anchor=\"start\" font-family=\"Atkinson\">Drivaxel</text></svg>\n",
+  "kalla": {
+   "titel": "Trafikförordningen (1998:1276)",
+   "hanvisning": "12 §, axeltryck",
+   "url": "https://data.riksdagen.se/dokument/sfs-1998-1276.text",
+   "citat": "b. Drivande axel 11,5 10 8 11,5 ton ton ton ton"
+  }
+ },
+ {
+  "id": "last-009",
+  "omrade": "Last",
+  "prov": [
+   "C",
+   "CE",
+   "YKB"
+  ],
+  "fraga": "Du spänner ett band rakt över lasten och ner i flaket på båda sidor. Hur håller bandet kvar lasten?",
+  "svar": [
+   "Det pressar lasten mot flaket så att friktionen ökar",
+   "Det drar lasten framåt så att den ligger mot framstammen",
+   "Det låser lasten så att den inte behöver någon friktion",
+   "Det sänker lastens tyngdpunkt så att den inte tippar"
+  ],
+  "forklaring": "Bandet i sig stoppar inte lasten från att glida framåt. Det är greppet mot flaket som gör jobbet, och bandet ökar det greppet.",
+  "regel": "När bandet går över lasten och ner på båda sidor kallas det överfallssurrning. Den trycker lasten nedåt och ökar friktionen mot flaket.",
+  "bild": "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" viewBox=\"0 0 360 178\"><desc>Låda på ett flak sedd bakifrån. Ett spännband går rakt över lådan och ner i flaket på båda sidor.</desc><rect x=\"99.0\" y=\"132\" width=\"22\" height=\"38\" fill=\"#24282B\" rx=\"4\"/><rect x=\"239.0\" y=\"132\" width=\"22\" height=\"38\" fill=\"#24282B\" rx=\"4\"/><rect x=\"95.0\" y=\"112\" width=\"170\" height=\"10\" fill=\"#24282B\"/><rect x=\"101.0\" y=\"124\" width=\"158\" height=\"11\" fill=\"#5B666B\"/><rect x=\"103.0\" y=\"125\" width=\"15\" height=\"9\" fill=\"#D9262D\"/><rect x=\"242.0\" y=\"125\" width=\"15\" height=\"9\" fill=\"#D9262D\"/><rect x=\"125\" y=\"40\" width=\"110\" height=\"72\" fill=\"#C99B62\" stroke=\"#24282B\" stroke-width=\"2.5\"/><path d=\"M101 112L125 40L235 40L259 112\" fill=\"none\" stroke=\"#D9262D\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>\n",
+  "kalla": {
+   "titel": "EU-kommissionen: Europeiska riktlinjer för bästa praxis, Lastsäkring för vägtransport (2014)",
+   "hanvisning": "avsnitt 5.6",
+   "url": "https://op.europa.eu/sv/publication-detail/-/publication/30c7c1dc-f26e-44af-bd4c-2434b43edd7e/language-sv",
+   "citat": "Överfallssurrning, som även kallas friktionssurrning eller nedtryckande surrning, används för att öka friktionskrafterna mellan lastenheternas botten och flaket"
+  }
+ },
+ {
+  "id": "bromsar-007",
+  "omrade": "Bromsar",
+  "prov": [
+   "C",
+   "CE",
+   "YKB"
+  ],
+  "fraga": "Vad gör ABS när du bromsar hårt?",
+  "svar": [
+   "Hindrar hjulen från att låsa sig",
+   "Bromsar själv innan du krockar",
+   "Flyttar bromskraften till släpet",
+   "Håller farten jämn i nedförsbacke"
+  ],
+  "forklaring": "Att bromsa själv före en krock är nödbromsens uppgift. ABS arbetar först när du redan bromsar.",
+  "regel": null,
+  "bild": null,
+  "kalla": {
+   "titel": "Transportstyrelsen: Utredning av säkerhetshöjande åtgärder för korta dragbilar (2020)",
+   "hanvisning": "avsnitt 5.2",
+   "url": "https://www.transportstyrelsen.se/globalassets/global/publikationer-och-rapporter/vag/sakerhet/utredning-av-sakerhetshojande-atgarder-for-korta-dragbilar.pdf",
+   "citat": "Ett bromssystem med ABS-funktion förhindrar att hjulen låser sig vid kraftig inbromsning."
+  }
+ },
+ {
+  "id": "fordonet-011",
+  "omrade": "Fordonet",
+  "prov": [
+   "C",
+   "CE"
+  ],
+  "fraga": "I juli mäter du mönsterdjupet på framdäcken. Hur djupt måste mönstret minst vara?",
+  "svar": [
+   "1,6 mm",
+   "3 mm",
+   "5 mm",
+   "1 mm"
+  ],
+  "forklaring": "5 mm är kravet för tunga lastbilar under vintern. På sommaren är gränsen lägre.",
+  "regel": "Mönstret ska vara minst 1,6 mm djupt. Från den 10 november till den 10 april gäller i stället minst 5 mm för tunga lastbilar.",
+  "bild": null,
+  "kalla": {
+   "titel": "TSFS 2009:19 om däck (konsoliderad)",
+   "hanvisning": "4 §",
+   "url": "https://www.transportstyrelsen.se/TSFS/TSFS%202009_19k.pdf",
+   "citat": "Slitbana på däck får inte vara mer nött än att det kvarvarande profildjupet i huvudmönstret uppgår till 1,6 mm i de mittersta 75 % av slitbanans bredd."
+  }
+ },
+ {
+  "id": "foraren-101",
+  "omrade": "Föraren",
+  "prov": [
+   "CE"
+  ],
+  "fraga": "Lastbilen har totalvikten 18 ton. Du ska dra ett släp med totalvikten 3 ton. Vilken behörighet behöver du?",
+  "svar": [
+   "CE",
+   "C",
+   "C1E",
+   "BE"
+  ],
+  "forklaring": "Med bara C får du dra ett lätt släp, och 3 ton är för tungt för det. C1E räcker inte eftersom lastbilen är för tung.",
+  "regel": null,
+  "bild": null,
+  "kalla": {
+   "titel": "Körkortslagen (1998:488)",
+   "hanvisning": "2 kap. 5 §, CE",
+   "url": "https://data.riksdagen.se/dokument/sfs-1998-488.text",
+   "citat": "CE bil som omfattas av behörighet C samt ett eller flera släpfordon, oavsett vikt, som är kopplade till en sådan bil."
+  }
+ },
+ {
+  "id": "vikter-009",
+  "omrade": "Vikter och mått",
+  "prov": [
+   "C",
+   "CE",
+   "YKB"
+  ],
+  "fraga": "Vad menas med axeltryck?",
+  "svar": [
+   "Vikten som axelns alla hjul för över till vägen",
+   "Vikten som ett av axelns hjul för över till vägen",
+   "Vikten av axeln med hjul, fjädrar och bromsar",
+   "Lufttrycket i däcken som sitter på samma axel"
+  ],
+  "forklaring": "Alla hjul på axeln räknas ihop, inte ett hjul i taget. Axelns egen vikt är bara en del av det som trycker mot vägen.",
+  "regel": null,
+  "bild": null,
+  "kalla": {
+   "titel": "Lagen (2001:559) om vägtrafikdefinitioner",
+   "hanvisning": "2 §, Axeltryck",
+   "url": "https://data.riksdagen.se/dokument/sfs-2001-559.text",
+   "citat": "Den sammanlagda statiska vikt som hjulen på en hjulaxel för över till vägbanan."
+  }
+ },
+ {
+  "id": "last-015",
+  "omrade": "Last",
+  "prov": [
+   "C",
+   "CE",
+   "YKB"
+  ],
+  "fraga": "Ett av dina spännband har ett jack som gör det svagare. Får du använda det för att säkra lasten?",
+  "svar": [
+   "Nej, bandet får inte ha en sådan skada",
+   "Ja, om du spänner det lite lösare",
+   "Ja, om lasten väger under ett ton",
+   "Ja, om du sätter ett helt band bredvid"
+  ],
+  "forklaring": "Kravet gäller varje del av lastsäkringen, oavsett hur tung lasten är. Ett svagt band blir inte helt av att det sitter ett annat bredvid.",
+  "regel": null,
+  "bild": null,
+  "kalla": {
+   "titel": "TSFS 2017:25 om lastsäkring",
+   "hanvisning": "9 §",
+   "url": "https://www.transportstyrelsen.se/TSFS/TSFS%202017_25.pdf",
+   "citat": "Lastbärare och lastsäkringsutrustning ska vara lämpad för lasten och får inte vara skadad på något sätt som påverkar funktionen eller säkerheten."
+  }
+ },
+ {
+  "id": "bromsar-012",
+  "omrade": "Bromsar",
+  "prov": [
+   "C",
+   "CE",
+   "YKB"
+  ],
+  "fraga": "Vilken av de här är en tillsatsbroms?",
+  "svar": [
+   "Retardern",
+   "Parkeringsbromsen",
+   "ABS-systemet",
+   "Lufttorken"
+  ],
+  "forklaring": "Parkeringsbromsen är till för att hålla bilen still. Tillsatsbromsen är ett extra system som bromsar under färd.",
+  "regel": null,
+  "bild": null,
+  "kalla": {
+   "titel": "Transportstyrelsen: Utredning av säkerhetshöjande åtgärder för korta dragbilar (2020)",
+   "hanvisning": "avsnitt 5.2",
+   "url": "https://www.transportstyrelsen.se/globalassets/global/publikationer-och-rapporter/vag/sakerhet/utredning-av-sakerhetshojande-atgarder-for-korta-dragbilar.pdf",
+   "citat": "Det finns även olika former av hjälp- och tillsatsbromsar, ofta benämnda motor/växellådsbromsar eller så kallade retarders"
+  }
+ },
+ {
+  "id": "fordonet-016",
+  "omrade": "Fordonet",
+  "prov": [
+   "C",
+   "CE",
+   "YKB"
+  ],
+  "fraga": "Chefen ber dig köra en lastbil som har körförbud. Du vet om körförbudet men kör ändå. Kan du som förare få böter?",
+  "svar": [
+   "Ja, eftersom du kände till förbudet",
+   "Ja, men bara om det sker en olycka",
+   "Nej, bara ägaren kan få böter",
+   "Nej, chefen har tagit över ansvaret"
+  ],
+  "forklaring": "Att chefen har bett dig fritar dig inte. Böterna kan drabba ägaren också, men du slipper inte undan för det.",
+  "regel": "Ägaren kan få böter för att inte ha hindrat att ett fordon med körförbud används. Föraren kan också få böter, om han eller hon kände till körförbudet.",
+  "bild": null,
+  "kalla": {
+   "titel": "Fordonsförordningen (2009:211)",
+   "hanvisning": "8 kap. 9 §",
+   "url": "https://data.riksdagen.se/dokument/sfs-2009-211.text",
+   "citat": "Bestämmelserna i första stycket tillämpas även på föraren, om denne har känt till hindret för att använda fordonet på det sätt som har skett"
+  }
+ },
+ {
+  "id": "foraren-102",
+  "omrade": "Föraren",
+  "prov": [
+   "CE"
+  ],
+  "fraga": "Du har C men inte CE och kör en lastbil med totalvikten 12 ton. Vilket släp får du dra?",
+  "svar": [
+   "Ett med totalvikten 700 kg",
+   "Ett med totalvikten 2 000 kg som är tomt",
+   "Ett med totalvikten 1 500 kg och egna bromsar",
+   "Ett med totalvikten 3 500 kg och en axel"
+  ],
+  "forklaring": "Bromsar och antal axlar spelar ingen roll. Bakom en lastbil på 12 ton är ett släp lätt bara om totalvikten är högst 750 kg.",
+  "regel": "Med C får du dra ett lätt släpfordon. Bakom en tung lastbil är det ett släp med totalvikten högst 750 kg.",
+  "bild": null,
+  "kalla": {
+   "titel": "Körkortslagen (1998:488)",
+   "hanvisning": "2 kap. 5 §, C",
+   "url": "https://data.riksdagen.se/dokument/sfs-1998-488.text",
+   "citat": "C tung lastbil och personbil med totalvikt över 3,5 ton samt enbart ett lätt släpfordon som är kopplat till en sådan bil."
+  }
+ },
+ {
+  "id": "vikter-019",
+  "omrade": "Vikter och mått",
+  "prov": [
+   "C",
+   "CE",
+   "YKB"
+  ],
+  "fraga": "Ett förbudsmärke visar att högsta tillåtna bruttovikt på fordon är 12 ton. Din lastbil har totalvikten 18 ton men väger just nu 10 ton. Får du köra förbi märket?",
+  "svar": [
+   "Ja, det är vikten just nu som räknas",
+   "Nej, det är totalvikten som räknas",
+   "Ja, märket gäller bara fordonståg",
+   "Nej, märket gäller alla tunga lastbilar"
+  ],
+  "forklaring": "Bruttovikt är vad bilen väger vid tillfället, inte vad den är byggd för. Därför kan samma bil få passera tom men inte lastad.",
+  "regel": "Märket sätter en gräns för bruttovikten. Bruttovikten är vad fordonet väger mot vägen vid ett visst tillfälle, och siffran på märket är det högsta som är tillåtet.",
+  "bild": "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" viewBox=\"0 0 360 190\"><desc>Runt gult märke med röd kant och texten 12 t.</desc><path d=\"M180 120L180 190\" fill=\"none\" stroke=\"#8FA39B\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><image x=\"110\" y=\"6\" width=\"140\" height=\"140.0\" xlink:href=\"data:image/png;base64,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\"/></svg>\n",
+  "kalla": {
+   "titel": "Vägmärkesförordningen (2007:90)",
+   "hanvisning": "8 §, märke C20",
+   "url": "https://data.riksdagen.se/dokument/sfs-2007-90.text",
+   "citat": "C20 Begränsad bruttovikt på fordon Högsta tillåtna bruttovikt anges på märket."
+  }
+ },
+ {
+  "id": "last-018",
+  "omrade": "Last",
+  "prov": [
+   "C",
+   "CE",
+   "YKB"
+  ],
+  "fraga": "Du ska köra en ISO-container på en bil med vridlås. Hur många vridlås bör vara låsta, enligt EU:s riktlinjer?",
+  "svar": [
+   "Alla fyra",
+   "De två främre",
+   "De två bakre",
+   "Två, snett mitt emot varandra"
+  ],
+  "forklaring": "Med färre lås kan containern börja röra sig. Alla fyra behövs för att den ska sitta helt stilla.",
+  "regel": "Fyra vridlås bör användas så att containern inte kan röra sig alls mot fordonet.",
+  "bild": "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" viewBox=\"0 0 360 172\"><desc>Container på en lastbil från sidan. Vridlåsen sitter i containerns nedre hörn.</desc><path d=\"M0 161L360 161\" fill=\"none\" stroke=\"#8FA39B\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M18 132L18 76L30 42L96 42L96 132Z\" fill=\"#FFD300\" stroke=\"#24282B\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M27 78L37 51L64 51L64 78Z\" fill=\"#FFFFFF\" stroke=\"#24282B\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M70 42L70 130\" fill=\"none\" stroke=\"#24282B\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"16\" y=\"104\" width=\"9\" height=\"12\" fill=\"#FFFFFF\" stroke=\"#24282B\" stroke-width=\"2\"/><rect x=\"96\" y=\"124\" width=\"256\" height=\"7\" fill=\"#24282B\"/><rect x=\"104\" y=\"118\" width=\"252\" height=\"7\" fill=\"#24282B\"/><path d=\"M106 118L106 70\" fill=\"none\" stroke=\"#24282B\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"134\" y=\"132\" width=\"46\" height=\"16\" fill=\"#8FA39B\" stroke=\"#24282B\" stroke-width=\"2\" rx=\"7\"/><rect x=\"348\" y=\"126\" width=\"8\" height=\"12\" fill=\"#D9262D\"/><circle cx=\"62\" cy=\"143\" r=\"17\" fill=\"#24282B\" stroke=\"#24282B\" stroke-width=\"1\"/><circle cx=\"62\" cy=\"143\" r=\"7\" fill=\"#EDF0F1\" stroke=\"#24282B\" stroke-width=\"0\"/><circle cx=\"237\" cy=\"143\" r=\"17\" fill=\"#24282B\" stroke=\"#24282B\" stroke-width=\"1\"/><circle cx=\"237\" cy=\"143\" r=\"7\" fill=\"#EDF0F1\" stroke=\"#24282B\" stroke-width=\"0\"/><rect x=\"112\" y=\"46\" width=\"238\" height=\"72\" fill=\"#6E8FA6\" stroke=\"#24282B\" stroke-width=\"2.5\"/><path d=\"M126 52L126 112\" fill=\"none\" stroke=\"#24282B\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M140 52L140 112\" fill=\"none\" stroke=\"#24282B\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M154 52L154 112\" fill=\"none\" stroke=\"#24282B\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M168 52L168 112\" fill=\"none\" stroke=\"#24282B\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M182 52L182 112\" fill=\"none\" stroke=\"#24282B\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M196 52L196 112\" fill=\"none\" stroke=\"#24282B\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M210 52L210 112\" fill=\"none\" stroke=\"#24282B\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M224 52L224 112\" fill=\"none\" stroke=\"#24282B\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M238 52L238 112\" fill=\"none\" stroke=\"#24282B\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M252 52L252 112\" fill=\"none\" stroke=\"#24282B\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M266 52L266 112\" fill=\"none\" stroke=\"#24282B\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M280 52L280 112\" fill=\"none\" stroke=\"#24282B\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M294 52L294 112\" fill=\"none\" stroke=\"#24282B\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M308 52L308 112\" fill=\"none\" stroke=\"#24282B\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M322 52L322 112\" fill=\"none\" stroke=\"#24282B\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M336 52L336 112\" fill=\"none\" stroke=\"#24282B\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"112\" y=\"108\" width=\"14\" height=\"12\" fill=\"#D9262D\" stroke=\"#24282B\" stroke-width=\"2\"/><rect x=\"336\" y=\"108\" width=\"14\" height=\"12\" fill=\"#D9262D\" stroke=\"#24282B\" stroke-width=\"2\"/></svg>\n",
+  "kalla": {
+   "titel": "EU-kommissionen: Europeiska riktlinjer för bästa praxis, Lastsäkring för vägtransport (2014)",
+   "hanvisning": "avsnitt 5.2",
+   "url": "https://op.europa.eu/sv/publication-detail/-/publication/30c7c1dc-f26e-44af-bd4c-2434b43edd7e/language-sv",
+   "citat": "Fyra vridlås bör användas för att förhindra alla relativa rörelser hos containern på släpet."
+  }
+ },
+ {
+  "id": "bromsar-024",
+  "omrade": "Bromsar",
+  "prov": [
+   "C",
+   "CE",
+   "YKB"
+  ],
+  "fraga": "Lastbilen har kollisionsvarning med nödbroms. Systemet varnar för ett fordon framför dig, men du hinner inte reagera. Vad gör systemet då?",
+  "svar": [
+   "Bromsar lastbilen automatiskt",
+   "Styr undan till körfältet bredvid",
+   "Fortsätter bara att varna dig",
+   "Stänger av motorn och låter bilen rulla"
+  ],
+  "forklaring": "Systemet varnar först och bromsar sedan om risken finns kvar. Räkna ändå inte med att det alltid hinner stanna bilen åt dig.",
+  "regel": null,
+  "bild": null,
+  "kalla": {
+   "titel": "Volvo Lastvagnar: Förarstödsystem",
+   "hanvisning": "webbsida",
+   "url": "https://www.volvotrucks.se/sv-se/trucks/features/driver-support-systems.html",
+   "citat": "Om föraren inte reagerar och risken kvarstår bromsar lastbilen automatiskt för att undvika en kollision."
+  }
+ },
+ {
+  "id": "fordonet-017",
+  "omrade": "Fordonet",
+  "prov": [
+   "C",
+   "CE",
+   "YKB"
+  ],
+  "fraga": "Många lastbilar övervakar däcktrycket. Vad mer än lågt lufttryck kan ett sådant system varna för?",
+  "svar": [
+   "Hög temperatur i däcket",
+   "För litet mönsterdjup",
+   "Fel däckdimension",
+   "Halt väglag"
+  ],
+  "forklaring": "Mönsterdjupet måste du fortfarande kontrollera själv. Systemet mäter trycket och temperaturen, inte slitaget.",
+  "regel": null,
+  "bild": null,
+  "kalla": {
+   "titel": "Volvo Lastvagnar: Förarstödsystem",
+   "hanvisning": "webbsida",
+   "url": "https://www.volvotrucks.se/sv-se/trucks/features/driver-support-systems.html",
+   "citat": "Däcktrycksövervakningen håller reda på trycket i varje däck i fordonskombinationen och varnar för lågt lufttryck, snabbt tryckfall eller hög temperatur."
+  }
+ }
+]

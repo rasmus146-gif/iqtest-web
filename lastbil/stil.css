@@ -1,0 +1,103 @@
+/* klokr.se/lastbil: appens utseende (skiss 1). Ljus plåt, asfalt, skyltfärger. Inga gradienter eller skuggor. */
+@font-face { font-family: "Tratex"; src: url("font/tratex.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "Atkinson"; src: url("font/atkinson.ttf") format("truetype"); font-weight: 200 800; font-display: swap; }
+
+:root {
+  --plat: #EDF0F1; --kort: #FFF; --asfalt: #24282B; --linje: #C3CACD; --dov: #55606A;
+  --gul: #FFD300; --rod: #D9262D; --bla: #005092; --gron: #00785F;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { background: var(--plat); -webkit-text-size-adjust: 100%; }
+body { margin: 0; color: var(--asfalt); font: 17px/1.5 "Atkinson", system-ui, sans-serif; overflow-wrap: break-word; }
+h1, h2, h3 { font-family: "Tratex", "Atkinson", sans-serif; font-weight: 400; line-height: 1.12; margin: 0 0 .5em; }
+h1 { font-size: clamp(32px, 8vw, 50px); }
+h2 { font-size: clamp(25px, 6vw, 32px); }
+h3 { font-size: 21px; }
+p { margin: 0 0 .9em; }
+a { color: inherit; text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--bla); outline-offset: 3px; }
+.wrap { max-width: 920px; margin: 0 auto; padding-left: 20px; padding-right: 20px; }
+.hoppa { position: absolute; left: -999px; }
+.hoppa:focus { left: 12px; top: 12px; background: var(--kort); padding: 8px 12px; z-index: 1; }
+[hidden] { display: none !important; }
+
+.topp { background: var(--gul); }
+.topp.smal { border-bottom: 4px solid var(--asfalt); }
+.marke { display: flex; align-items: center; gap: 10px; padding-top: 16px; padding-bottom: 4px; font: 21px/1 "Tratex", sans-serif; }
+.marke a { display: flex; align-items: center; gap: 10px; text-decoration: none; min-height: 44px; }
+.marke img { width: 40px; height: 40px; }
+.hero { display: grid; gap: 24px; padding-top: 24px; padding-bottom: 28px; align-items: center; }
+.hero figure { margin: 0; justify-self: center; width: 100%; max-width: 380px; }
+.hero figure svg { width: 100%; height: auto; display: block; }
+figcaption { font-size: 15px; text-align: center; margin-top: 8px; }
+@media (min-width: 760px) { .hero { grid-template-columns: 1.1fr 1fr; } }
+
+.knappar { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 12px; }
+.knapp {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 10px 20px;
+  border: 2px solid var(--asfalt); border-radius: 9px; background: var(--asfalt); color: #FFF;
+  font: 20px/1.2 "Tratex", sans-serif; text-decoration: none; text-align: center; cursor: pointer;
+}
+.knapp.ljus { background: var(--kort); color: var(--asfalt); }
+.knapp.kommer { background: transparent; color: var(--asfalt); border-style: dashed; cursor: default; }
+
+main section { padding-top: 34px; }
+.kort { background: var(--kort); border-radius: 9px; padding: 18px 16px; }
+
+table { border-collapse: collapse; width: 100%; background: var(--kort); font-size: 16px; }
+th, td { border-bottom: 1px solid var(--linje); padding: 9px 6px; text-align: left; vertical-align: top; }
+th:first-child, td:first-child { padding-left: 12px; }
+thead th { border-bottom: 2px solid var(--asfalt); font-size: 14px; }
+
+/* Provfrågorna */
+.vagen { display: flex; gap: 3px; margin: 0 0 14px; }
+.vagen i { flex: 1; height: 9px; background: var(--kort); border: 1px solid var(--linje); }
+.vagen i.gjord { background: var(--asfalt); border-color: var(--asfalt); }
+.fraga { background: var(--kort); border-radius: 9px; padding: 18px 16px; margin-bottom: 16px; }
+.etikett { color: var(--dov); font-size: 15px; margin-bottom: 6px; }
+.fraga h3 { font: 700 20px/1.35 "Atkinson", sans-serif; }
+.bild { margin: 0 0 14px; max-width: 420px; }
+.bild svg { width: 100%; height: auto; display: block; }
+.svar { list-style: none; padding: 0; margin: 0 0 12px; display: grid; gap: 8px; }
+.svar li { border: 2px solid var(--linje); border-radius: 9px; padding: 11px 13px; }
+.js .svar li { padding: 0; }
+.svar button {
+  width: 100%; min-height: 48px; border: 0; border-radius: 7px; background: transparent; padding: 11px 13px;
+  text-align: left; font: inherit; color: inherit; cursor: pointer;
+}
+.svar button:disabled { cursor: default; color: var(--asfalt); }
+.svar li.ratt { border-color: var(--gron); background: var(--gron); color: #FFF; }
+.svar li.fel { border-color: var(--rod); }
+.svar li.ratt button, .svar li.ratt button:disabled { color: #FFF; }
+.svar b { display: block; font-size: 14px; }
+.svar li.fel b { color: var(--rod); }
+summary { cursor: pointer; min-height: 44px; padding: 10px 0; text-decoration: underline; }
+.facit p { margin-top: 0; }
+.regel { background: var(--bla); color: #FFF; border-radius: 11px; padding: 5px; margin: 12px 0; }
+.regel > div { border: 2px solid #FFF; border-radius: 7px; padding: 11px 13px; }
+.regel p { margin: 0 0 6px; font-size: 16px; }
+.regel p:last-child { margin: 0; font-size: 15px; }
+.regel .rubrik { font: 18px/1.2 "Tratex", sans-serif; }
+.regel a:focus-visible { outline-color: var(--gul); }
+.resultat h3 { font: 32px/1.15 "Tratex", sans-serif; }
+.status { font-weight: 700; }
+
+.lista { list-style: none; margin: 0; padding: 0; }
+.lista li { border-bottom: 1px solid var(--linje); padding: 11px 0; }
+.lista b { display: block; }
+.tva { display: grid; gap: 0 32px; }
+@media (min-width: 760px) { .tva { grid-template-columns: 1fr 1fr; } }
+.fristaende { border: 3px solid var(--asfalt); border-radius: 9px; background: var(--kort); padding: 18px 16px; }
+.fristaende li { margin-bottom: 6px; }
+
+footer { margin-top: 44px; border-top: 1px solid var(--linje); padding-top: 18px; padding-bottom: 32px; font-size: 15px; }
+footer nav { display: flex; flex-wrap: wrap; column-gap: 18px; margin-bottom: 8px; }
+footer nav a { display: inline-block; padding: 11px 0; }
+
+/* Policy och villkor */
+.dok { padding-top: 24px; }
+.dok article { background: var(--kort); border-radius: 9px; padding: 22px 18px; }
+.dok h1 { font-size: 30px; }
+.dok h2 { font-size: 22px; margin-top: 26px; }
+.dok li { margin-bottom: 8px; }

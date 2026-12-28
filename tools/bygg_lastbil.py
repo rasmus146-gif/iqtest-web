@@ -12,11 +12,13 @@ Delar.kt). Ändras det appen sparar eller skickar: ändra här också.
 import json
 import math
 import random
+import re
 from html import escape
 from pathlib import Path
 
 ROT = Path(__file__).resolve().parent.parent
 FRAGOR = ROT / "tools/lastbil/fragor.json"
+PUNKT = re.compile(r"(\d{1,2}[.)]|[a-zåäö][.)]|[-–—•])\s")
 DATUM = "28 december 2026"
 # Sätts till butikens adress när appen är släppt: https://play.google.com/store/apps/details?id=se.klokr.lastbil
 PLAY = None
@@ -112,6 +114,19 @@ def skiva():
 
 
 # ---------- Frågorna ----------
+def lasvy(k):
+    """Källans text med citatet markerat. Öppnas av prov.js, utan skript går länken till originalet i stället."""
+    if not k.get("stycke"):
+        return ""
+    def stycke(s):
+        punkt = ' class="punkt"' if PUNKT.match(s.replace("\u27e6", "", 1)) else ""
+        return f'<p{punkt}>{escape(s).replace(chr(0x27e6), "<mark>").replace(chr(0x27e7), "</mark>")}</p>'
+    pdf = " (pdf)" if re.search(r"\.pdf($|[?#])", k["url"], re.I) else ""
+    return (f'<dialog class="kalla" aria-label="Källan"><div class="overst"><p><b>{escape(k["titel"])}</b>{escape(k["hanvisning"])}</p>'
+            f'<button type="button">Stäng</button></div><div class="text" tabindex="0">{"".join(map(stycke, k["stycke"]))}</div>'
+            f'<p class="nederst"><a href="{escape(k["url"])}" target="_blank" rel="noopener">Öppna originalet{pdf}</a></p></dialog>')
+
+
 def fraga(f, n, antal):
     svar = list(enumerate(f["svar"]))
     random.Random(f["id"]).shuffle(svar)   # rätt svar står först i filen
@@ -126,7 +141,8 @@ def fraga(f, n, antal):
           <details><summary>Visa svaret</summary><div class="facit">
             <p><b>Rätt svar:</b> {escape(f["svar"][0])}</p>
             <p>{escape(f["forklaring"])}</p>
-            <div class="regel"><div><p class="rubrik">Regeln</p>{regel}<p>”{escape(k["citat"])}”</p><p><a href="{escape(k["url"])}">{escape(k["titel"])}, {escape(k["hanvisning"])}</a></p></div></div>
+            <div class="regel"><div><p class="rubrik">Regeln</p>{regel}<p>”{escape(k["citat"])}”</p><p><a class="ref" href="{escape(k["url"])}">Läs i källan: {escape(k["titel"])}, {escape(k["hanvisning"])}</a></p></div></div>
+            {lasvy(k)}
           </div></details>
         </article>'''
 

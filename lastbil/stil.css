@@ -80,6 +80,22 @@ summary { cursor: pointer; min-height: 44px; padding: 10px 0; text-decoration: u
 .regel p:last-child { margin: 0; font-size: 15px; }
 .regel .rubrik { font: 18px/1.2 "Tratex", sans-serif; }
 .regel a:focus-visible { outline-color: var(--gul); }
+dialog.kalla { border: 0; padding: 0; margin: auto auto 0; width: 100%; max-width: 620px; max-height: 88vh; max-height: 88dvh; border-radius: 14px 14px 0 0; color: var(--asfalt); background: var(--kort); }
+dialog.kalla[open] { display: flex; flex-direction: column; }
+dialog.kalla::backdrop { background: #0E1113B0; }
+.kalla .overst { display: flex; gap: 12px; align-items: flex-start; justify-content: space-between; background: var(--bla); color: #FFF; padding: 14px 16px; }
+.kalla .overst p { margin: 0; font-size: 16px; }
+.kalla .overst b { display: block; font: 20px/1.2 "Tratex", sans-serif; }
+.kalla .overst button { min-height: 44px; border: 0; border-radius: 7px; padding: 8px 14px; background: #FFF; color: var(--asfalt); font: 17px/1.2 "Tratex", sans-serif; cursor: pointer; }
+.kalla .overst button:focus-visible { outline-color: var(--gul); }
+.kalla .text { overflow-y: auto; overscroll-behavior: contain; padding: 16px 18px 20px; font-size: 18px; line-height: 1.55; }
+.kalla .text:focus-visible { outline-offset: -3px; }
+.kalla .text p { margin: 0 0 12px; }
+.kalla .punkt { padding-left: 24px; text-indent: -20px; }
+.kalla mark { background: var(--gul); color: inherit; padding: 2px 0; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.kalla .nederst { margin: 0; border-top: 1px solid var(--linje); padding: 6px 16px calc(6px + env(safe-area-inset-bottom)); }
+.kalla .nederst a { display: inline-block; padding: 11px 0; color: var(--bla); }
+@media (min-width: 760px) { dialog.kalla { margin: auto; border-radius: 14px; } }
 .resultat h3 { font: 32px/1.15 "Tratex", sans-serif; }
 .status { font-weight: 700; }
 

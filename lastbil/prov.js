@@ -34,7 +34,25 @@
       knapp.addEventListener("click", function () { svara(f, li); });
     });
     nasta.addEventListener("click", function () { visa(plats + 1); });
+    lasvy(inne);
   });
+
+  // Hänvisningen öppnar källans text med det citerade stället framrullat.
+  function lasvy(inne) {
+    var ruta = inne.querySelector("dialog.kalla"), ref = inne.querySelector("a.ref");
+    if (!ruta || !ruta.showModal) return;
+    ref.setAttribute("role", "button");
+    ref.addEventListener("click", function (h) {
+      h.preventDefault();
+      ruta.showModal();
+      var text = ruta.querySelector(".text"), m = ruta.querySelector("mark");
+      text.focus({ preventScroll: true });
+      if (m) text.scrollTop += m.getBoundingClientRect().top - text.getBoundingClientRect().top - Math.max(16, (text.clientHeight - m.offsetHeight) / 3);
+    });
+    ref.addEventListener("keydown", function (h) { if (h.key === " ") { h.preventDefault(); ref.click(); } });
+    ruta.querySelector("button").addEventListener("click", function () { ruta.close(); });
+    ruta.addEventListener("click", function (h) { if (h.target === ruta) ruta.close(); });
+  }
 
   function svara(f, valt) {
     var alla = f.querySelector(".svar").children, traff = valt.hasAttribute("data-ratt");

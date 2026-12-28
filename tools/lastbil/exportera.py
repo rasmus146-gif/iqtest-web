@@ -23,6 +23,7 @@ def main(a):
     sys.path.insert(0, str(app / "verktyg"))
     sys.dont_write_bytecode = True
     import kontroll
+    import lasbar
 
     _, stycken, fragor, utslag, fel, _ = kontroll.kontrollera(app)
     if fel:
@@ -63,7 +64,8 @@ def main(a):
             "fraga": f["fraga"], "svar": f["svar"], "forklaring": f["forklaring"], "regel": f.get("regel"),
             "bild": bild.read_text() if bild.exists() else None,
             "kalla": {"titel": s["titel"], "hanvisning": f["kalla"].get("hanvisning") or s["hanvisning"],
-                      "url": s["url"], "citat": f["kalla"]["citat"]},
+                      "url": lasbar.original(s["url"], f["kalla"]["citat"]), "citat": f["kalla"]["citat"],
+                      "stycke": lasbar.markera(s["text"], f["kalla"]["citat"])},
         })
     UT.write_text(json.dumps(ut, ensure_ascii=False, indent=1) + "\n")
     print(f"{len(ut)} av {ANTAL} frågor till {UT.relative_to(ROT)}")

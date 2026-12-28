@@ -15,15 +15,19 @@ private fun fig(f: Figure?) = f?.let { "[${it.kind.ordinal},${it.count},${it.fil
 private fun poly(p: Polyomino) = arr(p.cells.sortedBy { it.y * 100 + it.x }) { "${it.x},${it.y}" }
 private fun pan(p: Panel?) = p?.let { arr(it.v) { x -> "$x" } } ?: "0"
 
+private fun kub(p: Polycube) = arr(p.cells.sortedWith(compareBy({ it.y }, { it.z }, { it.x }))) { "${it.x},${it.y},${it.z}" }
+/** Alternativen i rotation och udda ut: platta former, eller kubfigurer i tre dimensioner (märkta med "d"). */
+private fun former(o: List<Option>) = if (o[0] is Option.SolidOption) "\"d\":1,\"o\":${arr(o) { kub((it as Option.SolidOption).solid) }}" else "\"o\":${arr(o) { poly((it as Option.ShapeOption).shape) }}"
+
 private fun text(item: Item, lang: Lang): String {
     val s = item.stem
     val (lines, prompt) = when (s) {
         is Stem.Syllogism -> (listOf(Phrasing.syllogismIntro(s.terms, lang)) + s.premises.map { Phrasing.statement(it, s.terms, lang) + "." }) to Phrasing.syllogismQuestion(lang)
         is Stem.Order -> (listOf(OrderPhrasing.intro(s.names, s.attr, lang)) + s.premises.map { OrderPhrasing.statement(it, s.names, s.attr, lang) }) to
-            OrderPhrasing.question(s.rank, s.names.size, s.attr, lang)
+            OrderPhrasing.question(s, lang)
         else -> error("ingen text för ${item.type}")
     }
-    val opts = item.options.map { o -> if (o is Option.StatementOption) Phrasing.statement(o.statement, (s as Stem.Syllogism).terms, lang) else (o as Option.Word).value }
+    val opts = item.options.map { o -> if (o is Option.StatementOption) Phrasing.statement(o.statement, (s as Stem.Syllogism).terms, lang) else if (o is Option.Number) "${o.value}" else (o as Option.Word).value }
     return "{\"l\":${arr(lines, ::str)},\"p\":${str(prompt)},\"o\":${arr(opts, ::str)}}"
 }
 
@@ -35,8 +39,9 @@ private fun json(item: Item): String {
         is Stem.NumberSeries -> "\"s\":${arr(s.terms) { "$it" }},\"o\":${arr(o) { "${(it as Option.Number).value}" }}"
         is Stem.NumberGrid -> "\"s\":${arr(s.cells) { "$it" }},\"o\":${arr(o) { "${(it as Option.Number).value}" }}"
         is Stem.LetterSeries -> "\"s\":${arr(s.letters) { c -> c?.let { str("$it") } ?: "null" }},\"o\":${arr(o) { str("${(it as Option.Letter).value}") }}"
-        is Stem.Rotation -> "\"m\":${if (s.mirror) 1 else 0},\"s\":${poly(s.shape)},\"o\":${arr(o) { poly((it as Option.ShapeOption).shape) }}"
-        Stem.OddOneOut -> "\"o\":${arr(o) { poly((it as Option.ShapeOption).shape) }}"
+        is Stem.Rotation -> "\"m\":${if (s.mirror) 1 else 0},\"s\":${poly(s.shape)},${former(o)}"
+        is Stem.Solid -> "\"m\":${if (s.mirror) 1 else 0},\"s\":${kub(s.solid)},${former(o)}"
+        Stem.OddOneOut -> former(o)
         is Stem.Syllogism, is Stem.Order -> "\"sv\":${text(item, Lang.SV)},\"en\":${text(item, Lang.EN)}"
         else -> error("kan inte ritas: ${item.type}")
     }
@@ -49,12 +54,14 @@ fun main(args: Array<String>) {
     fun level(type: String, lv: Int, n: Int): String {
         val made = LinkedHashMap<String, String>()
         var s = seed0
-        while (made.size < n && s < seed0 + n * 20) { val i = Items.create(type, lv, s++); val j = json(i); made.putIfAbsent(j.substringAfter(","), j) }
+        while (made.size < n && s < seed0 + n * 20) { val i = Items.create(type, lv, s++); Validator.check(i)?.let { error("${i.id}: $it") }; val j = json(i); made.putIfAbsent(j.substringAfter(","), j) }
         return "\"$lv\":[" + made.values.joinToString(",\n") + "]"
     }
     val openers = FirstTrial.ORDER.map { FirstTrial.OPENERS.getValue(it) }
-    val parts = openers.map { t -> "\"$t\":{" + level(t, Items.levelFor(t, FirstTrial.START_DIFFICULTY), 24) + "}" } +
-        OTHERS.map { t -> "\"$t\":{" + (1..10).joinToString(",") { level(t, it, 7) } + "}" }
+    // En nivå per tråd: de översta nivåerna tar längst tid. Fröet bestämmer frågan, så ordningen spelar ingen roll.
+    val jobs = openers.map { Triple(it, Items.levelFor(it, FirstTrial.START_DIFFICULTY), 24) } + OTHERS.flatMap { t -> (1..10).map { Triple(t, it, 7) } }
+    val made = jobs.reversed().parallelStream().map { j -> j to level(j.first, j.second, j.third) }.toList().toMap()
+    val parts = jobs.groupBy { it.first }.map { (t, js) -> "\"$t\":{" + js.joinToString(",") { made.getValue(it) } + "}" }
     val types = openers + OTHERS
     File(args[0]).writeText("{\"b\":{" + types.joinToString(",") { t -> "\"$t\":" + arr(1..10) { "${Items.priorDifficulty(t, it)}" } } + "},\n\"c\":{" +
         types.joinToString(",") { "\"$it\":${Items.guess(it)}" } + "},\n\"q\":{" + parts.joinToString(",\n") + "}}\n")

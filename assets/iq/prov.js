@@ -57,6 +57,24 @@ function rutform(p) {
   for (let i = 0; i < p.length; i += 2) { const x = ox + p[i] * s + g, y = oy + p[i + 1] * s + g, b = s - 2 * g; ut += `<rect x="${f1(x - 1.5)}" y="${f1(y - 1.5)}" width="${f1(b + 3)}" height="${f1(b + 3)}" rx="${f1(s * .14)}" fill="var(--c)" fill-opacity=".3"/><rect x="${f1(x)}" y="${f1(y)}" width="${f1(b)}" height="${f1(b)}" rx="${f1(s * .1)}" fill="${BLACK}"/>`; }
   return ut;
 }
+/* Kubfigurer, med samma kamera som appen (SolidView i motorn): ovansidan, framsidan och högersidan har alltid samma tre toner.
+   Alla figurer i en fråga ritas i samma skala. */
+const KA = 56 * Math.PI / 180, KB = 24 * Math.PI / 180;
+const HOGER = [Math.cos(KB), 0, -Math.sin(KB)], UPP = [-Math.sin(KB) * Math.cos(KA), Math.sin(KA), -Math.cos(KB) * Math.cos(KA)], MOT = [Math.sin(KB) * Math.sin(KA), Math.cos(KA), Math.cos(KB) * Math.sin(KA)];
+const prick = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const SIDOR = [[[1, 0, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1]], [[0, 1, 0], [1, 1, 0], [1, 1, 1], [0, 1, 1]], [[0, 0, 1], [1, 0, 1], [1, 1, 1], [0, 1, 1]]], TONER = [38, 100, 68];
+const kuber = (p) => Array.from({ length: p.length / 3 }, (_, i) => p.slice(3 * i, 3 * i + 3));
+const lage = (p) => [100 * prick(p, HOGER), -100 * prick(p, UPP)];
+function ram(p) {
+  const h = kuber(p).flatMap((c) => SIDOR.flat().concat([[0, 0, 0]]).map((d) => lage(c.map((v, k) => v + d[k])))), x = h.map((q) => q[0]), y = h.map((q) => q[1]);
+  return [Math.min(...x), Math.min(...y), Math.max(...x), Math.max(...y)];
+}
+function kubfigur(p, alla) {
+  const r = alla.map(ram), b = Math.max(...r.map((q) => q[2] - q[0])) + 12, h = Math.max(...r.map((q) => q[3] - q[1])) + 12, m = ram(p), k = kuber(p), finns = new Set(k.map(String));
+  const ut = k.sort((a, c) => prick(a, MOT) - prick(c, MOT)).map((c) => SIDOR.map((s, a) => finns.has(String(c.map((v, i) => v + (i === a ? 1 : 0)))) ? "" :
+    `<path d="M${s.map((d) => lage(c.map((v, i) => v + d[i])).map(f1).join(" ")).join("L")}Z" fill="color-mix(in srgb, ${BLACK} ${TONER[a]}%, #14305a)"/>`).join("")).join("");
+  return `<svg viewBox="${f1((m[0] + m[2] - b) / 2)} ${f1((m[1] + m[3] - h) / 2)} ${f1(b)} ${f1(h)}" aria-hidden="true"><g stroke="#0d1b3a" stroke-width="6" stroke-linejoin="round">${ut}</g></svg>`;
+}
 const svg = (inne) => `<svg viewBox="0 0 100 100" aria-hidden="true">${inne}</svg>`;
 const sakert = (s) => String(s).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]);
 const tal = (n) => String(n).replace("-", "−");
@@ -66,7 +84,7 @@ function starta(host) {
   const T = JSON.parse(host.dataset.text), l = document.documentElement.lang === "sv" ? "sv" : "en";
   let bank, svar, sedda = new Set(), fraga, vald, typ, steg, forsta = true;
 
-  const bild = (t, q, o) => (t === "matrix" ? svg(figur(o)) : t === "mosaic" ? svg(mosaik(o, q.u, q.n)) : t === "rotation" || t === "oddoneout" ? svg(rutform(o)) : null);
+  const bild = (t, q, o) => (t === "matrix" ? svg(figur(o)) : t === "mosaic" ? svg(mosaik(o, q.u, q.n)) : t === "rotation" || t === "oddoneout" ? (q.d ? kubfigur(o, q.s ? [q.s, ...q.o] : q.o) : svg(rutform(o))) : null);
 
   function nasta() {
     steg = svar.length;
@@ -83,8 +101,8 @@ function starta(host) {
   function visa() {
     const q = fraga, f = q.f, ord = q[l]; let stam = "", fragan = "", val, sort = "ord";
     if (typ === "matrix" || typ === "mosaic") { fragan = T.q.matrix; stam = `<div class="p-nat">${q.s.map((c) => `<div class="p-ruta${c ? "" : " tom"}">${c ? bild(typ, q, c) : "<span>?</span>"}</div>`).join("")}</div>`; sort = "bild"; val = q.o.map((o) => bild(typ, q, o)); }
-    else if (typ === "rotation") { fragan = q.m ? T.q.mirror : T.q.rotation; stam = `<div class="p-ensam">${svg(rutform(q.s))}</div>`; sort = "bild"; val = q.o.map((o) => bild(typ, q, o)); }
-    else if (typ === "oddoneout") { fragan = T.q.odd; sort = "bild"; val = q.o.map((o) => bild(typ, q, o)); }
+    else if (typ === "rotation") { fragan = q.d ? (q.m ? T.q.solidMirror : T.q.solid) : q.m ? T.q.mirror : T.q.rotation; stam = `<div class="p-ensam">${bild(typ, q, q.s)}</div>`; sort = "bild"; val = q.o.map((o) => bild(typ, q, o)); }
+    else if (typ === "oddoneout") { fragan = q.d ? T.q.solidOdd : T.q.odd; sort = "bild"; val = q.o.map((o) => bild(typ, q, o)); }
     else if (typ === "numgrid") { fragan = T.q.numgrid; stam = `<div class="p-nat p-tal">${q.s.map((c) => `<div class="p-ruta${c === null ? " tom" : ""}"><span>${c === null ? "?" : tal(c)}</span></div>`).join("")}</div>`; sort = "tal"; val = q.o.map(tal); }
     else if (typ === "series" || typ === "letters") { const sist = q.s.at(-1) === null; fragan = T.q[(typ === "series" ? "number" : "letter") + (sist ? "" : "Gap")]; stam = `<p class="p-serie">${q.s.map((c) => c === null ? "<b>?</b>" : `<span>${typ === "series" ? tal(c) : c}</span>`).join("")}</p>`; sort = "tal"; val = q.o.map((o) => typ === "series" ? tal(o) : o); }
     else { stam = `<div class="p-rader">${ord.l.map((x) => `<p>${sakert(x)}</p>`).join("")}</div>`; fragan = ord.p; val = ord.o.map(sakert); }
@@ -137,7 +155,7 @@ function starta(host) {
     host.querySelector("h3").focus({ preventScroll: true });
   }
 
-  fetch(new URL("fragor.json", import.meta.url)).then((r) => { if (!r.ok) throw r.status; return r.json(); }).then((b) => { bank = b; svar = []; nasta(); })
+  fetch(new URL("fragor.json?v=2", import.meta.url)).then((r) => { if (!r.ok) throw r.status; return r.json(); }).then((b) => { bank = b; svar = []; nasta(); })
     .catch(() => { host.innerHTML = `<p class="p-not">${T.fel}</p>`; });
 }
 

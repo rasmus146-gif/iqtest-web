@@ -1,16 +1,17 @@
-/* Fem i rads träbräde i 3D för webben. Trä, linjer och stenar är desamma som i appen (Femirad/design/mockup/3d),
-   likaså bordet, skålarna, ritblocket och pennan. Bunta med tools/brade/bunta.sh. */
+/* Fem i rads träbräde i 3D för webben. Trä, linjer och stenar är desamma som i appen från 1.3: inskannat fanér (assets/tra/ask.webp
+   och bord.webp ur Femirad/app/src/main/assets/3d), lagt som i Femirad/tools/3d/material/tra.mat. Likaså bordet, skålarna, ritblocket
+   och pennan (Femirad/design/mockup/3d). Bunta med tools/brade/bunta.sh. */
 import {
   ACESFilmicToneMapping, BoxGeometry, CanvasTexture, CapsuleGeometry, Color, ConeGeometry, CylinderGeometry, DirectionalLight, Fog, Group,
   LatheGeometry, MathUtils, Mesh, MeshBasicMaterial, MeshPhysicalMaterial, MeshStandardMaterial, PCFSoftShadowMap, PerspectiveCamera,
-  Plane, PlaneGeometry, PMREMGenerator, Raycaster, Scene, SphereGeometry, SpotLight, SRGBColorSpace,
-  TorusGeometry, Vector2, Vector3, WebGLRenderer,
+  Plane, PlaneGeometry, PMREMGenerator, Raycaster, RepeatWrapping, Scene, SphereGeometry, SpotLight, SRGBColorSpace,
+  TextureLoader, TorusGeometry, Vector2, Vector3, WebGLRenderer,
 } from "three";
 import { RoundedBoxGeometry } from "rounded";
 
 const N = 19, HALV = 9, R = .478, HOJD = .205, TJOCK = 2.6, SIDA = 19.9, GOLV = -TJOCK - 1;
 const RIKT = [[1, 0], [0, 1], [1, 1], [1, -1]];
-// Ställningen från början: blå har fyra i rad och ett drag kvar till vinst på (12, 12).
+// Ställningen från början: svart har fyra i rad och ett drag kvar till vinst på (12, 12).
 const START = [[9, 9], [10, 9], [8, 8], [9, 10], [10, 10], [8, 10], [11, 11], [7, 7], [11, 8], [10, 7]], VINST = [12, 12];
 
 const BRUS = `
@@ -18,15 +19,8 @@ const BRUS = `
   float n3(vec3 p){ vec3 i = floor(p), f = fract(p); f = f*f*(3.-2.*f);
     return mix(mix(mix(h31(i),h31(i+vec3(1,0,0)),f.x), mix(h31(i+vec3(0,1,0)),h31(i+vec3(1,1,0)),f.x), f.y),
                mix(mix(h31(i+vec3(0,0,1)),h31(i+vec3(1,0,1)),f.x), mix(h31(i+vec3(0,1,1)),h31(i+vec3(1,1,1)),f.x), f.y), f.z); }
-  float tra(vec3 p, float tat, float kraft){
-    float r = length(p.xy - vec2(-46., -17.)) * tat + 1.5 * n3(p * vec3(.10,.10,.028)) + .22 * n3(p * vec3(.6,.6,.09));
-    float s = fract(r), w = fwidth(r);
-    float ring = mix(smoothstep(0., .8, s) * (1. - smoothstep(.84, 1., s)), .42, smoothstep(.25, .8, w));
-    float px = length(fwidth(p.xz));
-    float fib = (n3(p * vec3(17.,17.,.42)) - .5) * (1. - smoothstep(.03, .11, px));
-    float por = smoothstep(.76, .92, n3(p * vec3(30.,30.,1.3) + 7.)) * (1. - smoothstep(.015, .06, px));
-    return clamp(.66 - .40 * kraft * ring + .26 * kraft * fib - .22 * por + .30 * (n3(p * vec3(.09,.2,.03) + 3.) - .5), 0., 1.);
-  }`;
+  vec3 fan(vec2 p, float k){ vec3 c = texture2D(uFan, p * k).rgb; float px = length(fwidth(p));
+    return c * (1. + .22 * (n3(vec3(p * vec2(.9, 26.), 3.)) - .5) * (1. - smoothstep(.012, .05, px))); }`;
 const LINJER = `
   if (vP.y > ${(TJOCK / 2 - .004).toFixed(3)}) {
     vec2 g = vP.xz + 9.; vec2 nr = clamp(floor(g + .5), 0., 18.), d = abs(g - nr), fw = fwidth(g) * .75;
@@ -39,25 +33,29 @@ const LINJER = `
     diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.018, .009, .004), gL * .93);
   }`;
 
-function tramaterial(farger, o = {}) {
+/* fan: fanéret (ådringen längs x). farg: GLSL som ger färgen ur vP och vN. ton: som "ton" i appens wood(). */
+function tramaterial(fan, farg, o = {}) {
   const m = new MeshPhysicalMaterial({ roughness: .5, clearcoat: o.lack ?? .3, clearcoatRoughness: o.lackR ?? .32 });
   m.onBeforeCompile = (s) => {
-    farger.forEach((f, i) => s.uniforms["f" + i] = { value: new Color(f) });
-    s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 vP;").replace("#include <begin_vertex>", "#include <begin_vertex>\nvP = position;");
-    s.fragmentShader = s.fragmentShader.replace("#include <common>", `#include <common>\nvarying vec3 vP; uniform vec3 f0, f1, f2; float gT = .5, gL = 0.;${BRUS}`)
-      .replace("#include <map_fragment>", `vec3 q = ${o.koord || "vP"}; gT = tra(q, ${(o.tat ?? 1.6).toFixed(2)}, ${(o.kraft ?? 1).toFixed(2)});
-        diffuseColor.rgb = gT < .5 ? mix(f0, f1, gT * 2.) : mix(f1, f2, gT * 2. - 1.); ${o.extra || ""}`)
-      .replace("#include <roughnessmap_fragment>", "float roughnessFactor = roughness + (.5 - gT) * .28; roughnessFactor = mix(roughnessFactor, .6, gL);");
+    s.uniforms.uFan = { value: fan };
+    s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 vP, vN;").replace("#include <begin_vertex>", "#include <begin_vertex>\nvP = position; vN = normal;");
+    s.fragmentShader = s.fragmentShader.replace("#include <common>", `#include <common>\nvarying vec3 vP, vN; uniform sampler2D uFan; float gT = .5, gL = 0.;${BRUS}`)
+      .replace("#include <map_fragment>", `diffuseColor.rgb = (${farg}) * vec3(${(o.ton || [1, 1, 1]).map(x => x.toFixed(2))}); gT = clamp(dot(diffuseColor.rgb, vec3(.33)) * 1.6, 0., 1.); ${o.extra || ""}`)
+      .replace("#include <roughnessmap_fragment>", "float roughnessFactor = mix(roughness + (.5 - gT) * .2, .6, gL);");
   };
-  m.customProgramCacheKey = () => JSON.stringify(o) + farger.join();
+  m.customProgramCacheKey = () => JSON.stringify(o) + farg;
   return m;
 }
+const FAN_BRADE = "abs(vN.y) > .6 ? fan(vP.xz + vec2(3., 6.), .033) : abs(vN.z) > abs(vN.x) ? fan(vec2(vP.x + 3., vP.y + 14.5), .033) : fan(vec2(vP.y * .5 + 21., vP.z + 6.), .033)";
+const FAN_BORD = "mix(fan(vP.xy, .0242), fan(vP.xy * vec2(1., -1.) + vec2(17., 9.), .0242), smoothstep(.35, .65, n3(vec3(vP.xy * vec2(.03, .05), 1.))))";
+const FAN_RUND = "fan(vec2(vP.x + .3 * vP.z, vP.z + vP.y * .8), .09)";
 const klam = (v, a, b) => Math.min(b, Math.max(a, v));
 const mjuk = (t) => { t = klam(t, 0, 1); return t * t * (3 - 2 * t); };
 const slump = (a, b) => { const s = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return s - Math.floor(s); };
 
 /* duk: canvas som fyller papperet. lage(namn): "tur" | "tanker" | "vann" | "forlorade" | "lika". */
-export function skapa(duk, { lage, zoomad = () => {}, lugn = false }) {
+export async function skapa(duk, { lage, zoomad = () => {}, lugn = false }) {
+  const [ask, valnot] = await Promise.all(["ask", "bord"].map(async (n) => { const t = await new TextureLoader().loadAsync(`/assets/tra/${n}.webp`); t.colorSpace = SRGBColorSpace; t.wrapS = t.wrapT = RepeatWrapping; t.anisotropy = 8; return t; }));
   const r3 = new WebGLRenderer({ canvas: duk, antialias: true, powerPreference: "high-performance" });
   let skarpa = Math.min(devicePixelRatio || 1, 2);
   r3.toneMapping = ACESFilmicToneMapping; r3.toneMappingExposure = 1.12;
@@ -82,32 +80,30 @@ export function skapa(duk, { lage, zoomad = () => {}, lugn = false }) {
   scen.add(lampa, lampa.target, fyll);
 
   // Brädet
-  const brade = new Mesh(new RoundedBoxGeometry(SIDA, TJOCK, SIDA, 5, .13), tramaterial(["#a8682a", "#d9a058", "#efc687"], { tat: 1.75, kraft: .62, extra: LINJER, lack: .16, lackR: .42 }));
+  const brade = new Mesh(new RoundedBoxGeometry(SIDA, TJOCK, SIDA, 5, .13), tramaterial(ask, FAN_BRADE, { extra: LINJER, lack: .16, lackR: .42 }));
   brade.position.y = -TJOCK / 2; brade.castShadow = brade.receiveShadow = true; scen.add(brade);
-  const fotM = tramaterial(["#4a2a12", "#7a4a22", "#9a6532"], { tat: 2.4 });
+  const fotM = tramaterial(valnot, FAN_RUND, { ton: [1.6, 1.5, 1.4] });
   for (const x of [-1, 1]) for (const z of [-1, 1]) { const f = new Mesh(new CylinderGeometry(1.15, .8, 1, 32), fotM); f.position.set(x * 7.4, -TJOCK - .5, z * 7.4); f.castShadow = true; scen.add(f); }
 
-  // Bordet: mörka plankor
-  const PLANK = "vec3(mod(vP.y + 60., 9.) + floor((vP.y + 60.) / 9.) * 37., 0., vP.x + floor((vP.y + 60.) / 9.) * 53.)";
-  const bord = new Mesh(new PlaneGeometry(190, 190), tramaterial(["#24130a", "#4a2c19", "#6b442a"], { tat: .8, kraft: 1.05, koord: PLANK, lack: .22, lackR: .45,
-    extra: "float fog = abs(mod(vP.y + 60., 9.) - 4.5); diffuseColor.rgb *= 1. - .75 * smoothstep(4.44, 4.49, fog);" }));
+  // Bordet: valnöt
+  const bord = new Mesh(new PlaneGeometry(190, 190), tramaterial(valnot, FAN_BORD, { lack: .22, lackR: .45 }));
   bord.rotation.x = -Math.PI / 2; bord.position.y = GOLV; bord.receiveShadow = true; scen.add(bord);
 
   // Stenarna
   const klot = new SphereGeometry(1, 48, 24), klotLitet = new SphereGeometry(1, 20, 10);
-  const stenM = (f) => new MeshPhysicalMaterial({ color: f, roughness: .2, clearcoat: 1, clearcoatRoughness: .06 });
-  const FARG = [null, stenM("#0d3fa6"), stenM("#b0140f")];
+  const stenM = (color, roughness, clearcoat, clearcoatRoughness) => new MeshPhysicalMaterial({ color, roughness, clearcoat, clearcoatRoughness });
+  const FARG = [null, stenM("#0b0c0e", .42, .55, .28), stenM("#f1ece0", .34, .7, .16)]; // skiffer och snäcka, som i appen
   const kontakt = (() => { const c = document.createElement("canvas"); c.width = c.height = 128; const g = c.getContext("2d"), s = g.createRadialGradient(64, 64, 20, 64, 64, 64); s.addColorStop(0, "rgba(22,8,0,.85)"); s.addColorStop(.55, "rgba(22,8,0,.5)"); s.addColorStop(1, "rgba(22,8,0,0)"); g.fillStyle = s; g.fillRect(0, 0, 128, 128);
     return new MeshBasicMaterial({ map: new CanvasTexture(c), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 }); })();
   const kontaktG = new PlaneGeometry(1.24, 1.24).rotateX(-Math.PI / 2);
   const ringM = new MeshStandardMaterial({ color: "#e2ab3c", metalness: 1, roughness: .2 });
   const grupp = new Group(), ringar = new Group(); scen.add(grupp, ringar);
   const marke = new Mesh(new TorusGeometry(.17, .024, 12, 40).rotateX(Math.PI / 2), new MeshBasicMaterial({ color: "#fff3d6" })); marke.visible = false; scen.add(marke);
-  const spoke = new Mesh(klot, new MeshPhysicalMaterial({ color: "#2458b8", transparent: true, opacity: .42, roughness: .3 })); spoke.scale.set(R, HOJD, R); spoke.visible = false; scen.add(spoke);
+  const spoke = new Mesh(klot, new MeshPhysicalMaterial({ color: "#1a1b1e", transparent: true, opacity: .45, roughness: .3 })); spoke.scale.set(R, HOJD, R); spoke.visible = false; scen.add(spoke);
 
   // Skålarna och pennan
   const skalG = new LatheGeometry([[0, 0], [1.7, 0], [2.0, .12], [2.75, 1.1], [2.95, 2.1], [2.7, 2.75], [2.52, 2.78], [2.42, 2.6], [2.6, 2], [2.4, 1.1], [1.7, .5], [0, .42]].map(p => new Vector2(...p)), 72);
-  const skalM = tramaterial(["#2c1208", "#5e2a14", "#8a4526"], { tat: 2.6, lack: .7, lackR: .16, koord: "vP.xzy" }); skalM.side = 2;
+  const skalM = tramaterial(valnot, FAN_RUND, { ton: [1.7, 1.35, 1.1], lack: .7, lackR: .16 }); skalM.side = 2;
   for (const [x, z, v] of [[-7.2, 14.6, 1], [7.4, -14.8, 2]]) {
     const g = new Group(), s = new Mesh(skalG, skalM); s.castShadow = s.receiveShadow = true; g.add(s);
     for (let i = 0; i < 46; i++) { const a = i * 2.399, r = 2.05 * Math.sqrt(slump(i, v)), m = new Mesh(klotLitet, FARG[v]); m.scale.set(R, HOJD, R); m.position.set(Math.cos(a) * r, 1.5 + .75 * slump(i, 2 + v) + .25 * (1 - r / 2), Math.sin(a) * r); m.rotation.set((slump(i, 7) - .5) * 1.1, slump(i, 2) * 6, (slump(i, 8) - .5) * 1.1); m.castShadow = m.receiveShadow = true; g.add(m); }
@@ -134,7 +130,7 @@ export function skapa(duk, { lage, zoomad = () => {}, lugn = false }) {
     penna.rotation.set(Math.PI / 2, 0, .75); penna.position.set(-1.2, GOLV + .26, 17.4); scen.add(penna);
   }
 
-  // ---- Partiet: spelaren har blått, datorn rött ----
+  // ---- Partiet: spelaren har svart, datorn vitt ----
   const stenar = new Map(), anim = new Set(); let slut = false, upptagen = false, forsta = true, senaste = null, klockor = [];
   const nyckel = (x, y) => x + "," + y, inne = (x, y) => x >= 0 && y >= 0 && x < N && y < N, vem = (x, y) => stenar.get(nyckel(x, y))?.vem || 0;
   const sen = (f, ms) => klockor.push(setTimeout(f, ms));
@@ -148,7 +144,7 @@ export function skapa(duk, { lage, zoomad = () => {}, lugn = false }) {
     const k = new Mesh(kontaktG, kontakt); k.position.set(px + .03, .004, pz + .03);
     grupp.add(s, k); stenar.set(nyckel(x, y), { vem: v, s }); senaste = nyckel(x, y); marke.visible = spoke.visible = false;
     const rad = fem(x, y, v); if (rad) slut = true;
-    const landad = () => { if (senaste === nyckel(x, y) && !slut) { marke.position.set(px, HOJD * 2 - .012, pz); marke.visible = true; } r3.shadowMap.needsUpdate = true; };
+    const landad = () => { if (senaste === nyckel(x, y) && !slut) { marke.position.set(px, HOJD * 2 - .012, pz); marke.material.color.set(v === 1 ? "#fff3d6" : "#26140a"); marke.visible = true; } r3.shadowMap.needsUpdate = true; };
     if (direkt) return landad();
     const t0 = performance.now(); k.visible = false;
     anim.add(() => {

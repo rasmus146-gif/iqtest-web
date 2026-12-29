@@ -1,4 +1,4 @@
-/* Svepet mellan apparna. Allt på sidan styrs av hur långt papperet är draget (--p, 0 till 1). */
+/* Svepet mellan apparna. Allt på sidan styrs av hur långt träet är draget (--p, 0 till 1). */
 (function () {
   "use strict";
   var rot = document.documentElement, kropp = document.body, svep = document.getElementById("svep");
@@ -64,7 +64,7 @@
     e.preventDefault(); till(e.key === "ArrowRight" ? 1 : 0, true);
   });
 
-  // Mus: dra i natten eller i papperets kant. (På brädet vrider musen kameran i stället.)
+  // Mus: dra i natten eller i träkanten. (På brädet vrider musen kameran i stället.)
   var tag = null;
   svep.addEventListener("pointerdown", function (e) {
     if (e.pointerType !== "mouse" || e.button || e.target.closest("a") || (app === 1 && e.target === duk)) return;
@@ -81,13 +81,13 @@
     var t = tag, dx = e.clientX - t.x; tag = null;
     if (t.drog) { till(dx < -60 ? 1 : dx > 60 ? 0 : app, true); setTimeout(function () { svep.classList.remove("drar"); }, lugn ? 0 : 520); }
   });
-  // Tryck på papperskanten som sticker fram, eller på natten bakom den
+  // Tryck på träkanten som sticker fram, eller på natten bakom den
   svep.addEventListener("click", function (e) {
     var kant = varldar[1].getBoundingClientRect().left;
     if (app === 0 && e.clientX > kant && !e.target.closest("a")) { e.stopPropagation(); till(1, true); }
   }, true);
 
-  // ---- Brädet i 3D hämtas när sidan är klar, eller så fort papperet dras ----
+  // ---- Brädet i 3D hämtas när sidan är klar, eller så fort den dras ----
   var T = JSON.parse(duk.dataset.text), sp = status.querySelectorAll(".spelare"), ord = status.querySelector("b");
   function lage(n) {
     ord.textContent = T[n];
@@ -103,8 +103,9 @@
     if (hamtat) return;
     hamtat = true;
     import("/assets/brade.js").then(function (m) {
-      brade = m.skapa(duk, { lage: lage, lugn: lugn, zoomad: zoomad });
-      brade.svep(p); duk.classList.add("klar"); window.klokrBrade = brade;
+      return m.skapa(duk, { lage: lage, lugn: lugn, zoomad: zoomad }); // väntar in träet, så att brädet tonas in färdigt
+    }).then(function (b) {
+      brade = b; brade.svep(p); duk.classList.add("klar"); window.klokrBrade = brade;
     }).catch(function () { // ingen WebGL: stillbilden bakom får vara kvar
       duk.remove(); status.hidden = document.getElementById("zoom").hidden = true;
     });
@@ -128,6 +129,6 @@
   // I Fem i rad hämtas brädet genast. I Klokr väntar det tills sidan är klar och ingen rör den, och med datasparläge tills man sveper.
   if (app) hamta();
   else if (!(navigator.connection && navigator.connection.saveData)) addEventListener("load", function () { setTimeout(function () { (window.requestIdleCallback || setTimeout)(hamta, { timeout: 4000 }); }, 1500); });
-  // En liten vink från papperet, så att man förstår att det går att dra fram
+  // En liten vink från träet, så att man förstår att det går att dra fram
   if (!app && !lugn) setTimeout(function () { if (!app && p < .01 && !tag) { varldar[1].classList.add("vink"); varldar[1].addEventListener("animationend", function () { varldar[1].classList.remove("vink"); }); } }, 2600);
 })();

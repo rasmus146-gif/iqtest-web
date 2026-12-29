@@ -1,29 +1,26 @@
-/* klokr.se: två världar som man sveper mellan. Klokrs natt kommer från klokr.css, Fem i rads papper finns här.
-   Papperets rivna kanter räknas fram i tools/bygg.py och ligger i assets/kanter.css. */
+/* klokr.se: två världar som man sveper mellan. Klokrs natt kommer från klokr.css. Fem i rads bord ligger sist i filen: riktiga träbitar
+   och papper ur samma scen som appens (assets/tra, renderade med tools/tra/gor_webb.py). */
 
 @font-face { font-family: "Space Grotesk"; src: url("fonts/SpaceGrotesk.woff2") format("woff2"); font-weight: 300 700; font-display: swap; }
-@font-face { font-family: "Kalam"; src: url("fonts/Kalam-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
-@font-face { font-family: "Nunito"; src: url("fonts/Nunito.woff2") format("woff2"); font-weight: 200 1000; font-display: swap; }
+@font-face { font-family: "Kaisei Bran"; src: url("fonts/Kaisei-Bran.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Kaisei"; src: url("fonts/Kaisei-Text.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Kaisei"; src: url("fonts/Kaisei-Fet.woff2") format("woff2"); font-weight: 700; font-display: swap; }
 
 :root {
-  --papper: #F5EEDF; --rutnat: #DCCDB0; --black: #26272B; --blyerts: #4A3B22;
-  --blatt: #1F4AA0; --rott: #CC3A32; --penna: #7FD8A8; --kraftkant: #B8955F; --lapp: #FBF6EA;
-  --max: 1240px; --ruta: 38px; --glimt: 30px; --p: 0;
-  --spiral: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='28' height='52'><defs><linearGradient id='w' x1='0' x2='1'><stop offset='0' stop-color='%233f4247'/><stop offset='.45' stop-color='%23e4e6ea'/><stop offset='1' stop-color='%23565a61'/></linearGradient></defs><ellipse cx='14' cy='36' rx='5' ry='4.500' fill='%2329231a'/><path d='M12.500 36V11a4.500 4.500 0 0 1 9 0v7' fill='none' stroke='rgba(40,25,5,.25)' stroke-width='3.500' transform='translate(2 2)'/><rect x='11' y='7' width='3.600' height='30' rx='1.800' fill='url(%23w)'/><path d='M12.800 9.500a4.200 4.200 0 0 1 8.400 0V17' fill='none' stroke='%237d828a' stroke-width='2.600' stroke-linecap='round'/></svg>");
+  --kol: #24140C; --blyerts: #4A3B22; --ljus: #F3E8D4; --dov: #CDB899; --morker: #1D110A; --lapp: #EDE3D0;
+  --bord: linear-gradient(rgba(16, 8, 3, .42), rgba(16, 8, 3, .42)), url("/assets/tra/bord.webp") 50% 0 / 820px;
+  --max: 1240px; --glimt: 28px; --p: 0;
   --sidled: max(var(--gutter), calc((100vw - 1440px) / 2 + var(--gutter)));
-  --brus: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .35  0 0 0 0 .2  0 0 0 .11 0'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>");
 }
 @media (min-width: 900px) { :root { --glimt: 84px; --gutter: 48px; } }
 
-html:has([data-app="1"]) { background: var(--papper); }
-body[data-app="1"] { background: var(--papper); }
 [data-app="1"] .varld.natt { background: radial-gradient(120% 80% at 50% 0%, var(--night-1) 0%, var(--night-2) 45%, var(--night-3) 100%); }
 [hidden] { display: none !important; }
 h1, h2, h3 { text-wrap: balance; }
-.hoppa { position: absolute; left: -999px; z-index: 20; padding: 12px 18px; background: var(--lapp); color: var(--black); }
+.hoppa { position: absolute; left: -999px; z-index: 20; padding: 12px 18px; background: var(--lapp); color: var(--kol); }
 .hoppa:focus { left: 12px; top: 12px; }
 
-/* ---------- Toppen: varje del byter ton när papperskanten passerar den ---------- */
+/* ---------- Toppen: varje del byter ton när träkanten passerar den ---------- */
 
 .topp { position: absolute; inset: 0 0 auto; z-index: 6; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 18px max(calc(var(--glimt) + 14px), var(--sidled)) 18px max(calc(var(--glimt) + 0px), var(--sidled)); pointer-events: none; }
 .topp > * { pointer-events: auto; }
@@ -32,12 +29,6 @@ h1, h2, h3 { text-wrap: balance; }
 .topp .val > a { color: var(--soft); font-size: 15px; font-weight: 500; text-decoration: none; }
 .topp .val > a:hover { text-decoration: underline; text-underline-offset: 5px; }
 .lang a { min-height: 32px; display: inline-flex; align-items: center; }
-.topp .val > a.ljus { color: #F7EBDA; } /* ligger på bordet */
-@media (min-width: 900px) { .ljus.brand, .ljus.brand:hover { color: var(--black); } }
-.lang.ljus { background: var(--lapp); border-color: var(--kraftkant); }
-.lang.ljus a { color: var(--blyerts); }
-.lang.ljus a[aria-current="true"] { background: var(--black); color: var(--papper); }
-.lang.ljus a:not([aria-current="true"]):hover { color: var(--black); }
 
 /* ---------- Svepet ---------- */
 
@@ -63,7 +54,6 @@ h1, h2, h3 { text-wrap: balance; }
 .ord .fine { margin: 10px 0 0; font-size: 13.5px; }
 .natt .rubrik { background: linear-gradient(180deg, #FFF, var(--cyan-soft)); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: .08em; }
 .natt .pitch { color: var(--soft); }
-@media (max-width: 899px) { .varld.papper .inre { padding-left: calc(var(--sidled) + 10px); } }
 .natt .fine { color: var(--muted); }
 .natt .inre { padding-right: calc(var(--sidled) + 14px); transform: translate3d(calc(var(--p) * -9%), 0, 0) scale(calc(1 - var(--p) * .07)); opacity: calc(1 - var(--p) * 1.05); transform-origin: 30% 50%; }
 .figur { grid-row: 1; display: grid; place-items: center; }
@@ -76,7 +66,6 @@ h1, h2, h3 { text-wrap: balance; }
   .figur { grid-column: 2; }
   .figur .brain-stage { transform: translate(var(--px, 0), var(--py, 0)) rotate(calc(var(--p) * -14deg)) scale(1.62); }
   .natt .inre { padding-right: calc(var(--glimt) + var(--gutter)); }
-  .varld.papper .inre { --vp: max(calc(var(--gutter) + 24px), var(--sidled)); padding-left: var(--vp); grid-template-columns: calc(47% - var(--vp) * .53 - 34px) 1fr; }
   .vilken { font-size: 23px; gap: 14px; margin-bottom: 16px; }
   .vilken img { width: 48px; height: 48px; border-radius: 12px; }
   .rubrik { font-size: clamp(50px, 5.6vw, 88px); letter-spacing: -.035em; }
@@ -86,99 +75,30 @@ h1, h2, h3 { text-wrap: balance; }
 @media (min-width: 900px) and (max-height: 760px) { .rubrik { font-size: clamp(44px, 4.8vw, 62px); } .figur .brain-stage { transform: translate(var(--px, 0), var(--py, 0)) rotate(calc(var(--p) * -14deg)) scale(1.25); } }
 @media (max-width: 899px) and (max-height: 760px) { .figur .brain-stage { transform: translate(var(--px, 0), var(--py, 0)) scale(.58); margin: -62px 0; } .natt .ord .fine { display: none; } .om-natt .kant { height: 58px; } .rubrik { font-size: 32px; } .pitch { font-size: 15px; margin: 6px 0 12px; } }
 
-/* ---------- Papperet ---------- */
 
-.papper, .om-papper { color: var(--black); font-family: Nunito, system-ui, sans-serif; font-weight: 600; }
-.papper .vilken, .papper .rubrik, .om-papper h3, .om-papper figcaption { font-family: Kalam, cursive; font-weight: 700; letter-spacing: 0; }
-.papper .vilken img, .docka img, .vems img { box-shadow: 0 0 0 1px rgba(120, 90, 50, .45); }
-.papper .vilken span { padding-top: 5px; }
-.papper .rubrik { line-height: 1.08; }
-.papper .fine { color: var(--blyerts); }
-.papper .ord { pointer-events: none; }
-.papper .ord a { pointer-events: auto; }
-.papper .inre { pointer-events: none; }
-.papper .ord, .status { opacity: calc((var(--p) - .3) * 2.2); }
-.papper :focus-visible, .om-papper :focus-visible { outline-color: var(--blatt); }
-.ark { position: absolute; inset: 0; filter: drop-shadow(0 4px 20px rgba(0, 0, 0, .65)); pointer-events: none; }
-.ark i { position: absolute; inset: 0; }
-.ark .fiber { background: #FFFDF6; }
-.ark .blad, .papper .ord::before { background-color: var(--papper); background-image: var(--brus), linear-gradient(var(--rutnat) 1.3px, transparent 1.3px), linear-gradient(90deg, var(--rutnat) 1.3px, transparent 1.3px); background-size: 200px 200px, var(--ruta) var(--ruta), var(--ruta) var(--ruta); background-position: 0 100%; }
-/* Stillbilden syns direkt; 3D-brädet tonas in ovanpå när det är hämtat (eller aldrig, utan WebGL) */
-.rivduk { position: absolute; inset: 0; background: #1D110A url("/assets/spel/brade-smal.webp") 50% 0 / cover no-repeat; }
-.rivduk canvas { display: block; width: 100%; height: 100%; opacity: 0; transition: opacity .7s; touch-action: pan-x pan-y; }
-.rivduk canvas.klar { opacity: 1; }
-/* Telefonen: brädet på bordet överst, och ritblocket med texten nedanför. Datorn: ett ark till vänster på bordet. */
-@media (max-width: 899px) {
-  .papper .ord::before { content: ""; position: absolute; z-index: -1; inset: -30px calc(-1 * var(--sidled)) -104px calc(-1 * var(--sidled) - 10px); box-shadow: 0 -8px 22px rgba(0, 0, 0, .5); }
-  .papper .ord::after { content: ""; position: absolute; z-index: -1; left: calc(-1 * var(--sidled) - 10px); right: calc(-1 * var(--sidled)); top: -46px; height: 52px; background: var(--spiral) 50% 0 repeat-x; }
-}
-@media (min-width: 900px) { .rivduk { left: 40px; background-image: url("/assets/spel/brade.webp"); background-position: 72% 42%; } .ark.vanster { z-index: 1; right: auto; width: 47%; } .varld.papper .inre { z-index: 2; } }
 
-/* Appens remsa över brädet: vems tur det är */
-.status { position: absolute; z-index: 3; top: 74px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; justify-content: space-between; gap: 16px; width: min(330px, calc(100% - 60px)); min-height: 46px; padding: 0 14px; background: var(--brus) var(--lapp); box-shadow: 0 6px 16px rgba(58, 42, 14, .28), 0 1px 2px rgba(58, 42, 14, .3); font-size: 14px; font-weight: 800; pointer-events: none; }
-.status b { font: 700 19px/1.1 Kalam, cursive; padding-top: 5px; text-align: center; white-space: nowrap; }
-@media (max-width: 389px) { .status { gap: 8px; padding: 0 10px; font-size: 13px; } .status b { font-size: 17px; } }
-.status b small { display: block; font: 700 11.5px/1.2 Nunito, sans-serif; color: var(--blyerts); }
-.spelare { display: flex; align-items: center; gap: 7px; transition: opacity .3s; }
-.spelare.vila { opacity: .42; }
-.sten { width: 20px; height: 20px; border-radius: 50%; box-shadow: 1px 2px 3px rgba(0, 0, 0, .35); }
-.sten.bla { background: radial-gradient(circle at 35% 30%, #9CC0FF, #2458B8 45%, #0C2560); }
-.sten.rod { background: radial-gradient(circle at 35% 30%, #FFB3A4, #C9332A 45%, #5E0D0D); }
-@media (min-width: 900px) { .status { left: 71.5%; top: 92px; width: 380px; min-height: 52px; font-size: 15px; } .status b { font-size: 22px; } }
 
-.over { background: linear-gradient(100deg, transparent 1%, rgba(127, 216, 168, .85) 3% 97%, transparent 99%) 0 72% / 100% 46% no-repeat; padding: 0 .16em; margin: 0 -.16em; }
-.knapp { position: relative; isolation: isolate; display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 4px 26px 0; font-family: Kalam, cursive; font-weight: 700; font-size: 19px; line-height: 1.1; color: var(--black); text-decoration: none; transition: transform .15s ease; }
-.knapp:hover { color: var(--black); transform: translateY(-2px); }
-.knapp:active { transform: scale(.98); }
-.knapp::before { content: ""; position: absolute; inset: 0; z-index: -1; border: 2.4px solid var(--black); border-radius: 3px 9px 4px 11px / 10px 3px 9px 4px; transform: rotate(-.35deg); background: linear-gradient(98deg, #8ADDB1, #7FD8A8 60%, #92E0B7); }
-.knapp::after { content: ""; position: absolute; inset: 2px -3px -2px 3px; z-index: -1; border: 1.2px solid var(--black); border-radius: 8px 3px 10px 4px / 4px 9px 3px 10px; opacity: .55; transform: rotate(.3deg); }
-.knapp svg { width: 19px; height: 19px; margin-top: -4px; flex: none; }
 
 /* ---------- Dockan: byt app var man än är på sidan ---------- */
 
 .docka { position: fixed; z-index: 8; left: 50%; bottom: max(18px, env(safe-area-inset-bottom)); transform: translateX(-50%); display: grid; grid-template-columns: repeat(2, min(166px, 46vw)); padding: 5px; border-radius: 999px; background: rgba(12, 18, 54, .86); border: 1px solid rgba(255, 255, 255, .16); box-shadow: 0 10px 34px rgba(0, 0, 10, .45); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); transition: background .3s, border-color .3s; }
 .docka a { position: relative; display: flex; align-items: center; justify-content: center; gap: 9px; min-height: 46px; padding: 0 14px 0 9px; border-radius: 999px; color: var(--soft); font-size: 16px; font-weight: 700; line-height: 1; text-decoration: none; white-space: nowrap; }
-.docka a + a { font-family: Kalam, cursive; font-size: 16.5px; }
 .docka img { width: 28px; height: 28px; border-radius: 8px; }
 .glid { position: absolute; top: 5px; bottom: 5px; left: 5px; width: calc(50% - 5px); border-radius: 999px; background: rgba(255, 255, 255, .15); transform: translateX(calc(var(--p) * 100%)); }
 .docka a[aria-current] { color: #FFF; }
-[data-app="1"] .docka { background: rgba(251, 246, 234, .94); border-color: var(--kraftkant); box-shadow: 0 8px 26px rgba(58, 42, 14, .35); }
-[data-app="1"] .docka a { color: var(--blyerts); }
-[data-app="1"] .docka a[aria-current] { color: var(--black); }
-[data-app="1"] .glid { background: var(--penna); }
 
-/* Zoomknapparna, som papperslappar vid brädet */
-.zoom { position: absolute; z-index: 3; right: 0; top: -8px; display: flex; flex-direction: row-reverse; gap: 8px; }
-.papper .ord button { pointer-events: auto; }
-.zoom button { min-width: 44px; height: 44px; padding: 0; border: 0; background: var(--brus) var(--lapp); color: var(--black); font: 800 24px/1 Nunito, sans-serif; box-shadow: 0 4px 12px rgba(58, 42, 14, .32); cursor: pointer; }
-.zoom button:disabled { opacity: .45; cursor: default; }
-.zoom .hela, .zoom [data-z="0.588"] { display: none; }
-.zoom .hela { padding: 4px 14px 0; font: 700 16px/1 Kalam, cursive; }
-.zoom.nara [data-z="0.588"] { display: block; }
-@media (min-width: 900px) {
-  .varld.papper .ord { position: static; }
-  .zoom { right: 24px; top: 50%; transform: translateY(-50%); flex-direction: column; align-items: flex-end; }
-  .zoom.nara .hela { display: block; }
-}
 
 /* ---------- Övergången från svepet till det som ligger under ----------
    .kant ligger över svepets nederkant och hör till appen under. Den sjunker undan när man sveper. */
 .om, .slut { position: relative; z-index: 1; overflow-x: clip; overflow-y: visible; }
 .svep { position: relative; z-index: 0; }
-.varld.papper { --m: calc((1 - var(--p)) * 190px); -webkit-mask-image: linear-gradient(#000 calc(100% - var(--m)), transparent); mask-image: linear-gradient(#000 calc(100% - var(--m)), transparent); }
 .kant { position: absolute; z-index: -1; left: 0; right: 0; bottom: calc(100% - 1px); height: 76px; pointer-events: none; clip-path: inset(-140px 0 0 0); }
 .om-natt .kant { transform: translateY(calc(var(--p) * 190px)); }
-.om-papper .kant { transform: translateY(calc((1 - var(--p)) * 190px)); }
 .kant i, .kant b { position: absolute; inset: 0; }
 .om-natt { background: linear-gradient(#060A22, rgba(6, 10, 34, 0) 420px); }
-.om-papper .kant i { background-color: var(--papper); background-image: var(--brus), linear-gradient(var(--rutnat) 1.3px, transparent 1.3px), linear-gradient(90deg, var(--rutnat) 1.3px, transparent 1.3px); background-size: 200px 200px, var(--ruta) var(--ruta), var(--ruta) var(--ruta); background-position: 0 100%; }
-/* Klokr: en horisont. Fem i rad: ritblockets spiral. */
+/* Klokr: en horisont. Fem i rad: brädets framkant (längst ner i filen). */
 .om-natt .kant { height: 84px; overflow: visible; }
 .om-natt .kant i { left: -12%; right: -12%; border-radius: 50% 50% 0 0 / 100% 100% 0 0; background: linear-gradient(#0B1340, #060A22 80%); box-shadow: 0 -1.5px 0 #8FEBFF, 0 -8px 26px rgba(79, 227, 255, .45), 0 -26px 90px rgba(139, 92, 246, .45); }
-.om-papper .kant { height: 62px; }
-.om-papper .kant i { top: 16px; box-shadow: 0 -5px 14px rgba(58, 42, 14, .3), 0 -1px 0 #E3D4B6; }
-.om-papper .kant b { background: var(--spiral) 50% 0 repeat-x; }
-@media (max-width: 899px) { .om-papper .kant { display: none; } } /* där börjar blocket redan vid texten */
 
 /* ---------- Smakprovet ---------- */
 .handling { display: flex; flex-wrap: wrap; gap: 10px 12px; }
@@ -276,9 +196,7 @@ h1, h2, h3 { text-wrap: balance; }
 .remsa figure { flex: 0 0 min(66vw, 250px); margin: 0; display: flex; flex-direction: column; scroll-snap-align: center; }
 .remsa figcaption { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; min-height: 4.2em; margin-bottom: 16px; font-size: 21px; font-weight: 700; line-height: 1.18; letter-spacing: -.4px; text-align: center; text-wrap: balance; }
 .remsa figcaption small { margin-bottom: 7px; font-size: 11.5px; font-weight: 500; letter-spacing: 2.4px; text-transform: uppercase; color: var(--cyan); }
-.om-papper figcaption { font-size: 22px; }
 .tele { display: block; border-radius: 34px; border: 7px solid #10142E; background: #10142E; overflow: hidden; box-shadow: 0 0 0 1px rgba(255, 255, 255, .18), 0 24px 50px rgba(0, 0, 10, .5); }
-.om-papper .tele { border-color: #1D1A17; box-shadow: 0 0 0 1px rgba(0, 0, 0, .4), 0 18px 34px rgba(58, 42, 14, .36); }
 .tele img { display: block; width: 100%; height: auto; }
 
 .om { position: relative; padding: 56px 0 72px; }
@@ -290,19 +208,11 @@ h1, h2, h3 { text-wrap: balance; }
 .om-natt h3 { color: var(--c); }
 .om-natt li { color: var(--soft); }
 .om-natt li::before { content: ""; position: absolute; left: 3px; top: .55em; width: 8px; height: 8px; border-radius: 50%; background: var(--c); box-shadow: 0 0 10px var(--c); }
-.om-papper .lager { position: relative; }
-.om-papper { background-color: var(--papper); background-image: var(--brus), linear-gradient(var(--rutnat) 1.3px, transparent 1.3px), linear-gradient(90deg, var(--rutnat) 1.3px, transparent 1.3px); background-size: 200px 200px, var(--ruta) var(--ruta), var(--ruta) var(--ruta); }
-.om-papper .tre { gap: 38px; }
-.om-papper h3 { font-size: 30px; }
-.om-papper li { font-size: 17px; padding-left: 30px; }
-.om-papper li::before { content: ""; position: absolute; left: 0; top: .28em; width: 17px; height: 17px; background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%231F4AA0' stroke-width='2.8' stroke-linecap='round'><path d='M3.5 3Q9 10 17 16.500M16.500 3.500Q11 9 3 17'/></svg>") center / contain no-repeat; }
-.om-papper li:nth-child(even)::before { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23CC3A32' stroke-width='2.600' stroke-linecap='round'><path d='M8 2.600C3 4 1.600 9 3 13S10 18.500 14.500 15.600 18.500 7 14 3.800 8.500 2.300 6.500 3.400'/></svg>"); }
 .not { margin-top: 34px; font-size: 15px; color: var(--muted); }
 @media (min-width: 900px) {
   .om { padding: 80px 0 100px; }
   .remsa { gap: 34px; }
   .tre { grid-template-columns: repeat(3, 1fr); gap: 26px; margin-top: 64px; }
-  .om-papper .tre { gap: 60px; }
 }
 
 /* ---------- Integritet, villkor och foten: samma i båda världarna, i den valdas färger ---------- */
@@ -314,17 +224,136 @@ h1, h2, h3 { text-wrap: balance; }
 .legal .vems { display: flex; align-items: center; gap: 12px; padding: 8px 14px 10px; margin: 0; font-size: 20px; line-height: 1.1; }
 .vems img { width: 36px; height: 36px; border-radius: 9px; }
 .legal.natten { background: linear-gradient(160deg, #16205A, #0B1236 60%); border: 1px solid var(--glass-line); color: var(--text); font-family: "Space Grotesk", sans-serif; font-weight: 500; }
-.legal.lappen { border-radius: 3px; background: var(--brus) var(--lapp); color: var(--black); font-family: Nunito, sans-serif; box-shadow: 0 10px 28px rgba(20, 12, 0, .3); }
-.legal.lappen .vems { font-family: Kalam, cursive; font-size: 24px; }
-.legal.lappen .vems span { padding-top: 6px; }
-.legal.lappen a, .legal.lappen a:hover { color: var(--black); font-weight: 700; }
-.legal.lappen a:hover { background: rgba(127, 216, 168, .35); }
-.legal.lappen a svg { color: var(--blatt); }
-.legal.lappen a small, .legal.lappen a::after { color: var(--blyerts); font-weight: 600; }
 .foot { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; border: 0; padding-top: 40px; }
 .foot a { color: var(--soft); min-height: 32px; display: inline-flex; align-items: center; }
-[data-app="1"] .slut { color: var(--black); background-color: var(--papper); background-image: var(--brus), linear-gradient(var(--rutnat) 1.3px, transparent 1.3px), linear-gradient(90deg, var(--rutnat) 1.3px, transparent 1.3px); background-size: 200px 200px, var(--ruta) var(--ruta), var(--ruta) var(--ruta); }
-[data-app="1"] .slut h2 { font-family: Kalam, cursive; letter-spacing: 0; }
-[data-app="1"] .foot { font-family: Nunito, sans-serif; font-weight: 600; }
-[data-app="1"] .foot, [data-app="1"] .foot a { color: var(--blyerts); }
 @media (min-width: 900px) { .par { grid-template-columns: 1fr 1fr; gap: 34px; } }
+
+/* ---------- Fem i rad: bordet ----------
+   Träbitarna är bilder med skugga runt om. --v/--o/--h/--n är luften i bilden i procent av biten, så att biten alltid
+   täcker sitt element och skuggan hamnar utanför. */
+
+html:has([data-app="1"]), body[data-app="1"], .om-papper, [data-app="1"] .slut { background: var(--bord) var(--morker); }
+.om-papper, [data-app="1"] .slut { background: none; }
+.papper, .om-papper { color: var(--ljus); font-family: Kaisei, Georgia, serif; font-weight: 500; }
+.papper .ord, .papper .inre { pointer-events: none; }
+.papper .ord a, .papper .ord button { pointer-events: auto; }
+.papper .ord, .status { opacity: calc((var(--p) - .3) * 2.2); }
+.papper :focus-visible, .om-papper :focus-visible { outline-color: var(--ljus); }
+
+.skylt { margin: 0; }
+.papper .skylt, .knapp, .om-papper figcaption, .status, .zoom button { position: relative; isolation: isolate; color: var(--kol); font-family: "Kaisei Bran", Georgia, serif; font-weight: 400; letter-spacing: 0; }
+.papper .skylt::before, .knapp::before, .om-papper figcaption::before, .status::before, .zoom button::before { content: ""; position: absolute; z-index: -1; pointer-events: none; background: var(--bit) 0 0 / 100% 100% no-repeat; inset: var(--luft); }
+/* bränd text: kolet är svart och fibrerna närmast är svedda */
+.papper .rubrik, .papper .vilken, .knapp, .om-papper figcaption, .status, .zoom button { text-shadow: 0 0 1px rgba(70, 28, 6, .75), 0 0 4px rgba(120, 58, 16, .42); }
+
+/* Stillbilden syns direkt; 3D-brädet tonas in ovanpå när det är hämtat (eller aldrig, utan WebGL) */
+.rivduk { position: absolute; inset: 0 0 0 8px; background: var(--morker) url("/assets/spel/brade-smal.webp") 50% 0 / cover no-repeat; }
+.rivduk canvas { display: block; width: 100%; height: 100%; opacity: 0; transition: opacity .7s; touch-action: pan-x pan-y; }
+.rivduk canvas.klar { opacity: 1; }
+.stolpe { position: absolute; z-index: 1; top: 0; bottom: 0; left: -2px; width: 88px; background: url("/assets/tra/stolpe.webp") 0 0 / 100% 100% no-repeat; pointer-events: none; }
+
+.papper .skylt { --bit: url("/assets/tra/rubrik-smal.webp"); --luft: -10.7% -17.2% -50.7% -4.6%; padding: 15px 20px 14px; margin: 0 0 44px; }
+.papper .vilken { font-size: 17px; margin-bottom: 7px; }
+.papper .vilken img, .docka img, .vems img { box-shadow: 0 0 0 1px rgba(60, 30, 10, .5); }
+.papper .vilken img { width: 30px; height: 30px; border-radius: 7px; }
+.papper .rubrik { font-size: clamp(27px, 8.2vw, 38px); line-height: 1.12; }
+.papper .pitch { font-size: 16px; }
+.papper .fine { position: relative; z-index: 1; color: var(--dov); margin-top: 34px; }
+.papper .ord .pitch, .papper .ord .fine { text-shadow: 0 1px 3px rgba(10, 4, 0, .8); }
+.knapp { --bit: url("/assets/tra/knapp.webp"); --luft: -28.6% -20.7% -135.7% -5.5%; display: inline-flex; align-items: center; justify-content: center; gap: 11px; min-width: 278px; min-height: 54px; padding: 0 22px; font-size: 19px; line-height: 1.1; text-decoration: none; transition: transform .12s ease; }
+.knapp:hover { color: #000; }
+.knapp:active { transform: translateY(2px) scale(.992); }
+.knapp svg { width: 19px; height: 19px; flex: none; }
+
+/* Vems tur det är */
+.status { --bit: url("/assets/tra/status.webp"); --luft: -33.3% -15.8% -158.4% -4.2%; position: absolute; z-index: 3; top: 72px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; justify-content: space-between; gap: 14px; width: min(330px, calc(100% - 66px)); min-height: 44px; padding: 0 14px; font-size: 14.5px; pointer-events: none; }
+.status b { font-size: 17.5px; font-weight: 400; line-height: 1.1; text-align: center; white-space: nowrap; }
+.status b small { display: block; margin-top: 2px; font: 700 11.5px/1.2 Kaisei, serif; }
+.spelare { display: flex; align-items: center; gap: 5px; transition: opacity .3s; }
+.spelare.vila { opacity: .5; }
+.sten { width: 29px; height: 26px; margin: 2px -4px 0; background: url("/assets/tra/sten-svart.webp") center / contain no-repeat; }
+.sten.vit { background-image: url("/assets/tra/sten-vit.webp"); }
+@media (max-width: 389px) { .status { gap: 6px; padding: 0 9px; font-size: 13px; } .status b { font-size: 15.5px; } }
+
+.zoom { position: absolute; z-index: 3; right: 0; top: -122px; display: flex; flex-direction: row-reverse; gap: 14px; }
+.zoom button { --bit: url("/assets/tra/bit.webp"); --luft: -30.8% -115.4% -146.2% -30.8%; min-width: 44px; height: 44px; padding: 0; border: 0; background: none; font-size: 25px; line-height: 1; cursor: pointer; }
+.zoom button:disabled { color: rgba(36, 20, 12, .4); cursor: default; }
+.zoom .hela, .zoom [data-z="0.588"] { display: none; }
+.zoom .hela { --bit: url("/assets/tra/knapp.webp"); --luft: -28.6% -20.7% -135.7% -5.5%; padding: 0 16px; font-size: 16px; }
+.zoom.nara [data-z="0.588"] { display: block; }
+
+/* Brädets framkant går tvärs över sidan mellan partiet och det som ligger på bordet nedanför */
+.om-papper .kant, .papper .ord::after { background: url("/assets/tra/balk.webp") 50% 0 / max(100%, 1655px) 100% no-repeat; }
+.om-papper .kant { z-index: 1; bottom: auto; top: -52px; height: 126px; clip-path: none; transform: translateY(calc((1 - var(--p)) * 190px)); }
+.om-papper .kant i, .om-papper .kant b { display: none; }
+.varld.papper { overflow: hidden; --m: calc((1 - var(--p)) * 190px); -webkit-mask-image: linear-gradient(#000 calc(100% - var(--m)), transparent); mask-image: linear-gradient(#000 calc(100% - var(--m)), transparent); }
+
+/* Toppen när den ligger över bordet */
+.topp .ljus, .topp .val > a.ljus, .ljus.brand:hover { color: var(--ljus); }
+.lang.ljus { background: rgba(29, 17, 10, .72); border-color: rgba(243, 232, 212, .3); }
+.lang.ljus a { color: var(--dov); }
+.lang.ljus a[aria-current="true"] { background: var(--lapp); color: var(--kol); }
+.lang.ljus a:not([aria-current="true"]):hover { color: var(--ljus); }
+
+/* Telefonen: brädet överst, sedan framkanten och bordet med texten. Datorn: allt på samma bord. */
+@media (max-width: 899px) {
+  .varld.papper .inre { padding-left: calc(var(--sidled) + 12px); }
+  .papper .ord::before { content: ""; position: absolute; z-index: -2; inset: -24px calc(-1 * var(--sidled)) -104px calc(-1 * var(--sidled) - 4px); background: var(--bord) var(--morker); }
+  .papper .ord::after { content: ""; position: absolute; z-index: -1; left: calc(-1 * var(--sidled) - 4px); right: calc(-1 * var(--sidled)); top: -66px; height: 100px; }
+  .om-papper .kant { display: none; }
+  .papper .ord { padding-top: 16px; }
+}
+@media (max-width: 899px) and (max-height: 760px) { .papper .vilken, .papper .fine { display: none; } .papper .ord { padding-top: 6px; } .papper .skylt { padding: 11px 18px 10px; margin-bottom: 36px; } .papper .rubrik { font-size: clamp(25px, 7.4vw, 32px); } .papper .pitch { font-size: 15px; line-height: 1.42; margin: 0 0 12px; } .papper .knapp { min-height: 50px; margin-bottom: 14px; } .status { top: 62px; } }
+@media (min-width: 900px) {
+  .rivduk { background-image: url("/assets/spel/brade.webp"); background-position: 72% 42%; }
+  .varld.papper .inre { --vp: max(calc(var(--gutter) + 34px), var(--sidled)); z-index: 2; padding-left: var(--vp); padding-bottom: 120px; grid-template-columns: calc(45% - var(--vp) * .55) 1fr; }
+  .varld.papper .ord { position: static; }
+  .papper .skylt { --bit: url("/assets/tra/rubrik.webp"); --luft: -6.4% -11.1% -30.4% -3%; padding: 32px 38px 34px; margin-bottom: 62px; }
+  .papper .vilken { font-size: 21px; margin-bottom: 14px; }
+  .papper .vilken img { width: 40px; height: 40px; border-radius: 9px; }
+  .papper .rubrik { font-size: clamp(38px, 4.1vw, 60px); }
+  .papper .pitch { font-size: 19px; margin: 0 0 26px; max-width: 36ch; }
+  .papper .fine { max-width: 44ch; margin-top: 46px; }
+  .knapp { min-width: 300px; min-height: 58px; font-size: 21px; }
+  .status { left: 71.5%; top: 88px; width: 380px; min-height: 48px; font-size: 16px; }
+  .status b { font-size: 20px; }
+  .zoom { right: 34px; top: 50%; transform: translateY(-50%); flex-direction: column; align-items: flex-end; gap: 26px; }
+  .zoom.nara .hela { display: block; }
+}
+@media (min-width: 900px) and (max-height: 760px) { .papper .skylt { padding: 20px 32px 22px; margin-bottom: 52px; } .papper .rubrik { font-size: clamp(34px, 3.7vw, 48px); } .papper .pitch { font-size: 17px; margin-bottom: 20px; } }
+@media (min-width: 900px) and (max-height: 700px) { .papper .fine { display: none; } }
+
+/* Skärmbilderna: telefoner på bordet med rubriken på en träbit, som i butiken */
+.om-papper .remsa { padding-top: 26px; }
+.om-papper figcaption { --bit: url("/assets/tra/skylt.webp"); --luft: -25.8% -24% -122.6% -6.4%; flex: none; min-height: 62px; margin: 0 0 46px; padding: 4px 14px; align-items: center; justify-content: center; font-size: 18.5px; line-height: 1.2; }
+.om-papper figure:nth-child(even) figcaption { --bit: url("/assets/tra/skylt2.webp"); }
+.om-papper .tele { border-color: #100F0F; background: #100F0F; box-shadow: 14px 20px 34px rgba(10, 4, 0, .62), 3px 5px 9px rgba(10, 4, 0, .5); }
+
+/* Texten på papper */
+.om-papper .tre section, .legal.lappen { position: relative; isolation: isolate; color: var(--kol); }
+.om-papper .tre section { padding: 30px 30px 34px; }
+.om-papper .tre section::before, .legal.lappen::before { content: ""; position: absolute; z-index: -1; inset: 0; border: 0 solid transparent; border-image: url("/assets/tra/papper.webp") 92 200 252 92 fill / 46px 100px 126px 46px / 16px 60px 76px 16px stretch; pointer-events: none; }
+.om-papper .tre { gap: 30px; }
+.om-papper h3 { margin-bottom: 14px; font: 400 25px/1.2 "Kaisei Bran", Georgia, serif; }
+.om-papper li { padding-left: 33px; font-size: 16.5px; line-height: 1.55; }
+.om-papper li::before { content: ""; position: absolute; left: -3px; top: .02em; width: 29px; height: 26px; background: url("/assets/tra/sten-svart.webp") center / contain no-repeat; }
+.om-papper li:nth-child(even)::before { background-image: url("/assets/tra/sten-vit.webp"); }
+@media (min-width: 900px) { .om-papper { padding-top: 130px; } .om-papper .tre.fyra { grid-template-columns: 1fr 1fr; gap: 44px 48px; align-items: start; } .om-papper .tre section { padding: 38px 40px 42px; } }
+
+.legal.lappen { background: none; border: 0; border-radius: 0; box-shadow: none; font-family: Kaisei, Georgia, serif; }
+.legal.lappen .vems { font: 400 21px/1.1 "Kaisei Bran", Georgia, serif; }
+.legal.lappen a, .legal.lappen a:hover { color: var(--kol); font-weight: 700; }
+.legal.lappen a:hover { background: rgba(120, 80, 30, .13); }
+.legal.lappen a svg { color: var(--kol); }
+.legal.lappen a small, .legal.lappen a::after { color: var(--blyerts); font-weight: 500; }
+[data-app="1"] .slut { color: var(--ljus); }
+[data-app="1"] .slut h2 { font: 400 clamp(26px, 4vw, 34px)/1.15 "Kaisei Bran", Georgia, serif; letter-spacing: 0; }
+[data-app="1"] .foot { font-family: Kaisei, Georgia, serif; }
+[data-app="1"] .foot, [data-app="1"] .foot a { color: var(--dov); }
+
+/* Dockan: en ljus träbit glider i en mörk list */
+.docka a + a { font-family: "Kaisei Bran", Georgia, serif; font-weight: 400; }
+[data-app="1"] .docka { border-radius: 12px; background: #1D110A; border-color: rgba(243, 232, 212, .16); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: 0 10px 26px rgba(8, 3, 0, .6); }
+[data-app="1"] .docka a { color: var(--dov); }
+[data-app="1"] .docka a[aria-current] { color: var(--kol); }
+[data-app="1"] .glid { border-radius: 8px; background: url("/assets/tra/ask.webp") 30% 40% / 620px; }

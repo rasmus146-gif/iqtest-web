@@ -4,15 +4,14 @@ och provets egna sidor /free-iq-test/ och /sv/gratis-iq-test/.
 
     python3 tools/bygg.py
 
-Skriver bara de sex sidorna och assets/kanter.css. Juridiksidorna, /challenge/, /iqtest/, app-ads.txt
+Skriver bara de sex sidorna. Juridiksidorna, /challenge/, /iqtest/, app-ads.txt
 och .well-known skrivs för hand och rörs aldrig härifrån. Apparna och Google Play länkar till dem.
-3D-brädet buntas för sig med tools/brade/bunta.sh. Provets frågor skapas av Klokrs motor med tools/iq/exportera.sh.
+3D-brädet buntas för sig med tools/brade/bunta.sh. Träbitarna i assets/tra renderas med tools/tra/gor_webb.py. Provets frågor skapas av Klokrs motor med tools/iq/exportera.sh.
 
 Texterna är butikstexterna (Klokr/docs/BUTIK.md, Klokr/design/play/lista_*.json, Femirad/play/texter.md,
-Femirad/play/grafik/skarmbilder.py) och appens egna ord (strings.xml). Ändras de där: ändra här också.
+Femirad/play/grafik/gor_butik.py) och appens egna ord (strings.xml). Ändras de där: ändra här också.
 """
 import json
-import random
 from pathlib import Path
 
 ROT = Path(__file__).resolve().parent.parent
@@ -33,39 +32,42 @@ T = {
  "sv": dict(
   titel=("Klokr – IQ-test och hjärnträning", "Fem i rad – luffarschack"),
   besk=("Klokr mäter hur du tänker och tränar dig att tänka skarpare. IQ-test per förmåga, dagliga utmaningar och dueller mot vänner.",
-        "Klassiskt luffarschack på rutat papper. Mot datorn, en kompis eller online."),
+        "Fem i rad på träbräde i 3D. Mot datorn, en kompis eller online. Även renju."),
   namn=("Klokr", "Fem i rad"), hoppa="Till innehållet", appar="Apparna", sprak="Språk", villkor="Villkor", play="Hämta på Google Play",
   h=("Mät din IQ på tio minuter", "Få fem i rad och vinn"),
   p=("Klokr mäter hur du tänker och tränar dig att tänka skarpare. Alla frågor skapas av appen, så du får aldrig samma fråga två gånger.",
-     "Det klassiska luffarschacket från skolbänken, ritat med penna på rutat papper. Eller spela på ett träbräde i 3D."),
-  gratis=("Gratis med annonser · Svenska och engelska", "Gratis med annonser mellan partierna · Från 13 år"),
+     "Spela med svarta och vita stenar på ett träbräde i 3D, eller med kryss och ring på rutat papper som i skolbänken."),
+  gratis=("Gratis med annonser · Svenska och engelska", "Gratis med annonser mellan partierna. Med ett enda köp tar du bort dem. Från 13 år."),
   spel=dict(du="Du", dator="Datorn", tur="Din tur", tanker="Tänker …", vann="Fem i rad!", forlorade="Datorn vann", lika="Oavgjort", vidare="Tryck för att fortsätta"),
   bradet="Träbrädet i 3D. Tryck där du vill lägga din sten.", zoom=("Zooma in", "Zooma ut", "Hela brädet"),
   bilder="Bilder ur appen",
-  k_bilder=[("fraga", "Fyra förmågor", "Nya frågor varje gång"), ("analys", "Förmågeanalys", "Se var du är starkast"), ("klattra", "Klättra", "Svårare ju bättre det går"),
+  k_bilder=[("fraga", "36 sorters frågor", "Nya frågor i 3D varje gång"), ("analys", "Förmågeanalys", "Se var du är starkast"), ("klattra", "Vägen", "Klättra och öppna nya spel"),
             ("dagens", "Dagens utmaning", "Fem frågor, samma för alla"), ("utmana", "Utmana en vän", "Samma tolv frågor. Högst IQ vinner."), ("topplista", "Topplista", "Ta en plats på veckans pall")],
-  f_bilder=[("start", "Spela ensam, med en kompis eller online"), ("vinst", "Få fem i rad och vinn"), ("travinst", "Eller spela på ett träbräde i 3D"),
-            ("turnering", "Turneringsregler eller dina egna"), ("lobby", "Hitta ett ledigt bord eller öppna ett eget"), ("ranker", "Klättra från Nybörjare till Stormästare")],
+  f_bilder=[("vinst", "Fem i rad på träbräde i 3D"), ("analys", "Se var du kunde ha vunnit"), ("problem", "Ett nytt problem varje dag"),
+            ("renju", "Renju med alla förbud"), ("niva", "Tio nivåer mot datorn"), ("lobby", "Hitta ett bord eller öppna ett eget"), ("start", "Ensam, ihop eller online")],
   k_text=[("Mät", ["IQ-test: 24 frågor på 10 minuter. Du får ett IQ-värde och en profil över fyra förmågor: spatial, numerisk, verbal och logisk.",
-                   "Utökat test: 40 frågor med alla 17 frågetyper och en rapport om dina styrkor, ditt tempo och dina felmönster.",
+                   "Utökat test: 40 frågor och en rapport om dina styrkor, ditt tempo och dina felmönster.",
                    "Förmågeanalys: se hur du utvecklas över tid och var du är starkast och svagast."]),
-          ("Klättra", ["Tolv blandade frågor som blir svårare ju bättre det går. Hur högt når du?",
+          ("Klättra", ["Korta etapper om fyra frågor som blir svårare ju bättre det går. 36 sorters frågor, många i 3D. Hur högt når du?",
                        "Dagens utmaning: fem frågor, samma för alla i dag.",
                        "Veckans utmaning: ett försök, samma för alla, och en topplista med pall.",
                        "Träna på fel: ta om frågorna du har missat, med förklaringar och bilder som visar lösningen."]),
           ("Spela", ["Utmana en vän: samma tolv frågor till er båda. Högst IQ vinner.",
                      "Fyra spel som öppnas när du klättrar: Blixtnät, Talström, Minnesmatris och Nätbyggaren."])],
   k_not="Klokr Pro tar bort alla annonser med ett engångsköp. Klokr är ett spel och ett träningsverktyg, inte ett kliniskt eller psykologiskt test.",
-  f_text=[("Spela på ditt sätt", ["Mot datorn på tio nivåer, från lugn nybörjare till en nivå 10 som sällan missar ett hot. Slår du den får du en pokal bredvid ditt namn.",
+  f_text=[("Spela på ditt sätt", ["Mot datorn på tio nivåer, från lugn nybörjare till nivå 10, som sällan missar ett hot. Slår du den får du en pokal bredvid ditt namn.",
                                   "Två på samma telefon, perfekt på bussen eller vid köksbordet.",
-                                  "Online mot spelare på din nivå: snabbmatch med en minut per drag, eller långsamt parti där du drar när du har tid.",
+                                  "Online mot spelare på din nivå: snabbt parti med en minut per drag, eller långsamt parti där du gör ditt drag när du har tid.",
                                   "Med en kompis bredvid dig: skapa en QR-kod och låt kompisen skanna den."]),
           ("Välj regler", ["Klassiskt: oändligt bräde, fem eller fler i rad vinner.",
+                           "Renju: 15×15, där svart inte får göra dubbel trea, dubbel fyra eller fler än fem i rad. Förbjudna punkter markeras på brädet.",
                            "Turnering: 19×19, exakt fem i rad, öppningen Swap2 och betänketid med byo-yomi.",
                            "Egna regler: välj bräde, öppning och klocka, och spara dem till nästa gång.",
                            "Öppna ett bord i lobbyn med dina regler eller sätt dig vid någon annans."]),
-          ("Klättra i rank", ["Samla poäng och klättra från Nybörjare via Brons, Silver, Guld och Diamant till Mästare och Stormästare.",
-                              "Spara spelare du har mött som rivaler och utmana dem igen.",
+          ("Bli bättre", ["Analys efter partiet: se var du kunde ha vunnit och vilket drag som hade varit bättre.",
+                          "Dagens problem: hitta vägen till vinst. Det finns fler att öva på, från lätta till svåra."]),
+          ("Klättra i rank", ["Samla poäng och klättra från Nybörjare via Brons, Silver, Guld och Diamant till Mästare och Stormästare. De två högsta når du bara online.",
+                              "Spara spelare du har mött som rivaler och utmana dem igen. Du får en notis när det är din tur.",
                               "Inget konto behövs – du väljer bara ett namn.",
                               "Saknar du något? Skriv i förslagslådan i appen, så får du svar där."])],
   jur="Integritet och villkor",
@@ -79,6 +81,8 @@ T = {
   prov=dict(fraga="Fråga %1 av %2", formagor=["Logiskt", "Numeriskt", "Spatialt", "Verbalt"], svara="Svara", alt="Alternativ",
     q=dict(matrix="Vilken figur passar i den tomma rutan?", mirror="Vilken är spegelbilden? Den får vara vriden.", rotation="Vilken är samma form, vriden?",
            odd="Tre är samma form, vriden. Vilken är det inte? Spegelvänd räknas som en annan form.",
+           solid="Vilken är samma figur, vriden? En spegelbild räknas inte. Alla delar syns.", solidMirror="Vilken är spegelbilden av figuren? Den får vara vriden. Alla delar syns.",
+           solidOdd="Tre är samma figur, vriden. Vilken är det inte? Spegelvänd räknas som en annan. Alla delar syns.",
            numgrid="Alla rader, eller alla kolumner, följer samma räkneregel. Vilket tal ska stå där ? är?",
            number="Vilket tal kommer härnäst?", numberGap="Vilket tal ska stå där ? är?", letter="Vilken bokstav kommer härnäst?", letterGap="Vilken bokstav ska stå där ? är?"),
     uppskattning="Första uppskattning", troligen="IQ troligen", antal="%1 av %2 rätt", grov="Dina förmågor · grov bild", starkast="Starkast",
@@ -104,41 +108,44 @@ T = {
  "en": dict(
   titel=("Klokr – IQ test and brain training", "Five in a Row – Gomoku"),
   besk=("Klokr measures how you think and trains you to think sharper. IQ test by ability, daily puzzles and duels with friends.",
-        "Classic Gomoku on squared paper. Play the computer, a friend or online."),
+        "Gomoku and Renju on a 3D wooden board. Play the computer, friends or strangers."),
   namn=("Klokr", "Five in a Row"), hoppa="Skip to content", appar="The apps", sprak="Language", villkor="Terms", play="Get it on Google Play",
   h=("Measure your IQ in ten minutes", "Get five in a row to win"),
   p=("Klokr measures how you think and trains you to think sharper. Every question is generated by the app, so you never get the same question twice.",
-     "The classic pen-and-paper game, also known as Gomoku, drawn in ink on squared paper. Or play on a wooden board in 3D."),
-  gratis=("Free with ads · English and Swedish", "Free, with ads between games · Ages 13 and up"),
+     "Play Five in a Row, also known as Gomoku, with black and white stones on a wooden board in 3D. Or with X’s and O’s on graph paper."),
+  gratis=("Free with ads · English and Swedish", "Free, with ads between games. A one-time purchase removes them. Ages 13 and up."),
   spel=dict(du="You", dator="Computer", tur="Your turn", tanker="Thinking …", vann="Five in a row!", forlorade="Computer won", lika="Draw", vidare="Tap to continue"),
   bradet="The wooden board in 3D. Tap where you want to place your stone.", zoom=("Zoom in", "Zoom out", "Whole board"),
   bilder="Pictures from the app",
-  k_bilder=[("fraga", "Four abilities", "Fresh questions every time"), ("analys", "Ability analysis", "See where you’re strongest"), ("klattra", "Climb", "Gets harder as you improve"),
+  k_bilder=[("fraga", "36 kinds of questions", "Fresh 3D questions every time"), ("analys", "Ability analysis", "See where you’re strongest"), ("klattra", "The path", "Climb and unlock new games"),
             ("dagens", "Daily puzzle", "Five questions, the same for everyone"), ("utmana", "Challenge a friend", "Same questions. Highest IQ wins."), ("topplista", "Leaderboard", "Make this week’s podium")],
-  f_bilder=[("start", "Play solo, with a friend or online"), ("vinst", "Get five in a row to win"), ("travinst", "Or play on a wooden board in 3D"),
-            ("turnering", "Tournament rules or your own"), ("lobby", "Find an open table or open your own"), ("ranker", "Climb from Beginner to Grandmaster")],
+  f_bilder=[("vinst", "Five in a row on a 3D wooden board"), ("analys", "See where you could have won"), ("problem", "A new puzzle every day"),
+            ("renju", "Renju with every forbidden move"), ("niva", "Ten levels against the computer"), ("lobby", "Find a table or open your own"), ("start", "Solo, together or online")],
   k_text=[("Measure", ["IQ test: 24 questions in 10 minutes. You get an IQ score and a profile of four abilities: spatial, numerical, verbal and logical.",
-                       "Extended test: 40 questions covering all 17 question types, with a report on your strengths, your pace and your error patterns.",
+                       "Extended test: 40 questions and a report on your strengths, your pace and your error patterns.",
                        "Ability analysis: follow your progress over time and see where you are strongest and weakest."]),
-          ("Climb", ["Twelve mixed questions that get harder the better you do. How high can you climb?",
+          ("Climb", ["Short stages of four questions that get harder the better you do. 36 kinds of questions, many in 3D. How high can you climb?",
                      "Daily puzzle: five questions, the same for everyone today.",
                      "Weekly challenge: one attempt, the same for everyone, and a leaderboard with a podium.",
                      "Train on mistakes: retry the questions you missed, with explanations and pictures that show the solution."]),
           ("Play", ["Challenge a friend: the same twelve questions for both of you. Highest IQ wins.",
                     "Four games that unlock as you climb: Flash Grid, Number Stream, Memory Matrix and Net Builder."])],
   k_not="Klokr Pro removes all ads with a one-time purchase. Klokr is a game and a training tool, not a clinical or psychological test.",
-  f_text=[("Play your way", ["Against the computer on ten levels, from a relaxed beginner to a level 10 that rarely misses a threat. Beat it and you get a trophy next to your name.",
+  f_text=[("Play your way", ["Against the computer on ten levels, from a relaxed beginner to a level 10 that punishes every mistake. Beat it and you get a trophy next to your name.",
                              "Two players on one phone, perfect on the bus or at the kitchen table.",
-                             "Online against players at your level: a quick match with one minute per move, or a slow game where you move when you have time.",
+                             "Online against players at your level: a quick game with one minute per move, or a slow game where you move when you have time.",
                              "With a friend next to you: create a QR code and let your friend scan it."]),
           ("Choose your rules", ["Classic: endless board, five or more in a row wins.",
-                                 "Tournament: 19×19, exactly five in a row, Swap2 opening and byo-yomi time.",
+                                 "Renju: 15×15, where Black can’t make a double three, a double four, or six or more in a row. Forbidden points are marked on the board.",
+                                 "Tournament: 19×19, exactly five in a row, Swap2 opening and a byo-yomi clock.",
                                  "Custom rules: pick the board, the opening and the clock, and save them for next time.",
                                  "Open a table in the lobby with your rules, or sit down at someone else’s."]),
-          ("Climb the ranks", ["Earn points and climb from Beginner through Bronze, Silver, Gold and Diamond to Master and Grandmaster.",
-                               "Save players you have met as rivals and challenge them again.",
+          ("Get better", ["Analysis after the game: see where you could have won and which move was better.",
+                          "Daily puzzle: find the way to win. There are plenty more to practice on, from easy to hard."]),
+          ("Climb the ranks", ["Earn points and climb from Beginner through Bronze, Silver, Gold and Diamond to Master and Grandmaster. The top two can only be reached online.",
+                               "Save opponents as rivals and challenge them again. You get a notification when it is your turn.",
                                "No account needed – just pick a name.",
-                               "Missing something? Write in the suggestion box in the app and get your answer there."])],
+                               "Missing something? Use the suggestion box in the app and we’ll reply there."])],
   jur="Privacy and terms",
   jur_lank=[("Privacy Policy", "How we handle your data"), ("Terms of Use", "Rules for using the app"), ("Delete account", "Remove your profile and data")],
   iq_titel="Free IQ test – 8 questions, instant results",
@@ -149,6 +156,8 @@ T = {
   prov=dict(fraga="Question %1 of %2", formagor=["Logical", "Numerical", "Spatial", "Verbal"], svara="Answer", alt="Option",
     q=dict(matrix="Which figure fits in the empty square?", mirror="Which one is the mirror image? It may be rotated.", rotation="Which one is the same shape, rotated?",
            odd="Three are the same shape, rotated. Which one is not? A mirror image counts as a different shape.",
+           solid="Which one is the same figure, rotated? A mirror image does not count. All parts are visible.", solidMirror="Which one is the mirror image of the figure? It may be rotated. All parts are visible.",
+           solidOdd="Three are the same figure, rotated. Which one is not? A mirror image counts as different. All parts are visible.",
            numgrid="Every row, or every column, follows the same arithmetic rule. Which number belongs where the ? is?",
            number="Which number comes next?", numberGap="Which number belongs where the ? is?", letter="Which letter comes next?", letterGap="Which letter belongs where the ? is?"),
     uppskattning="First estimate", troligen="IQ likely", antal="%1 of %2 right", grov="Your abilities · rough picture", starkast="Strongest",
@@ -179,49 +188,6 @@ JUR = {"klokr": {"sv": ["/sv/privacy_policy.html", "/sv/terms.html", "/radera_ko
        "femirad": {l: [f"/femirad/{s}.html#{l}" for s in ("integritet", "villkor", "radera")] for l in ("sv", "en")}}
 APPAR = ("klokr", "femirad")
 IQ = 2
-
-
-# ---------- Den rivna kanten ----------
-def kanter():
-    """Polygoner för papperets rivna kanter. Bladet är lite mindre än fibern, så att en ljus rivkant syns."""
-    r = random.Random(7)
-
-    def kant(n, bas, sving):
-        """n+1 mjukt vandrande avstånd från kanten, i px."""
-        v, ut = 0.0, []
-        for i in range(n + 1):
-            v = v * .82 + r.uniform(-1, 1) * sving
-            ut.append(max(1.0, bas(i / n) + v + r.uniform(-1.2, 1.2)))
-        return ut
-
-    def punkter(kant_, extra):
-        n = len(kant_) - 1
-        brus = [r.uniform(1.5, 6.5) if extra else 0 for _ in kant_]
-        ut = []
-        for i, (k, b) in enumerate(zip(kant_, brus)):
-            a, d = f"{100 * i / n:.2f}%", (k + b) * min(1, (1 - i / n) * 6)  # kanten går ihop med sidan längst ner
-            ut.append(f"{d:.1f}px {a}")
-        return ut
-    bred, smal = kant(110, lambda t: 46 * (1 - t) ** .6, 3.2 ), kant(110, lambda t: 13 * (1 - t) ** .5, 1.6)
-
-    def poly(*delar):
-        return "polygon(" + ",".join(p for d in delar for p in d) + ")"
-    ut = {}
-    for namn, extra in (("fiber", False), ("blad", True)):
-        V, S = punkter(bred, extra), punkter(smal, extra)
-        ut[namn] = {"vanster": poly(["100% 0"], V, ["96.5% 100%"]), "vanster_smal": poly(["100% 0"], S, ["100% 100%"]),
-                    }
-    css = "/* Skapad av tools/bygg.py */\n"
-    for namn, k in ut.items():
-        css += f".ark.vanster .{namn}{{clip-path:{k['vanster_smal']}}}\n"
-    css += f".rivduk,.varld.papper .inre{{clip-path:{ut['blad']['vanster_smal']}}}\n"
-    css += "@media (min-width:900px){\n" + "".join(f".ark.vanster .{namn}{{clip-path:{k['vanster']}}}\n" for namn, k in ut.items())
-    css += ".rivduk,.varld.papper .inre{clip-path:none}\n}\n"
-    (ROT / "assets/kanter.css").write_text(css)
-
-
-def ark(k):
-    return f'<div class="ark {k}" aria-hidden="true"><i class="fiber"></i><i class="blad"></i></div>'
 
 
 # ---------- Delarna ----------
@@ -276,10 +242,9 @@ def huvud(l, app, extra=""):
   <meta property="og:image" content="https://klokr.se/assets/dela-{APPAR[ton]}-{l}.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta property="og:locale" content="{"sv_SE" if l == "sv" else "en_US"}">{omdirigera}
-  {"".join(f'<link rel="preload" href="/assets/fonts/{x}.woff2" as="font" type="font/woff2" crossorigin>' for x in ([["SpaceGrotesk"], ["Kalam-Bold", "Nunito"]][ton]))}{'<link rel="modulepreload" href="/assets/brade.js" fetchpriority="low">' if app == 1 else ""}
+  {"".join(f'<link rel="preload" href="/assets/fonts/{x}.woff2" as="font" type="font/woff2" crossorigin>' for x in ([["SpaceGrotesk"], ["Kaisei-Bran", "Kaisei-Text"]][ton]))}{TRABITAR if app == 1 else ""}{'<link rel="modulepreload" href="/assets/brade.js" fetchpriority="low">' if app == 1 else ""}
   <link rel="stylesheet" href="/assets/klokr.css">
   <link rel="stylesheet" href="/assets/hem.css">
-  <link rel="stylesheet" href="/assets/kanter.css">
   <script src="/assets/neural.js" defer></script>
   <script src="/assets/hem.js" defer></script>
   <script type="module" src="/assets/iq/prov.js"></script>{extra}
@@ -288,6 +253,11 @@ def huvud(l, app, extra=""):
   <a class="hoppa" href="#innehall">{t["hoppa"]}</a>
   <div class="bg" aria-hidden="true"><div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div></div>
 '''
+
+
+# Träet under rubriken och knappen hämtas före stilmallen, så att texten aldrig syns utan sin träbit.
+TRABITAR = "".join(f'<link rel="preload" href="/assets/tra/{n}.webp" as="image"{m}>' for n, m in (
+    ("bord", ""), ("knapp", ""), ("balk", ""), ("stolpe", ""), ("rubrik", ' media="(min-width:900px)"'), ("rubrik-smal", ' media="(max-width:899px)"')))
 
 
 def topp(l, app):
@@ -305,8 +275,8 @@ def ord_(l, i, tagg):
     zoom = "" if not i else f'''
           <div class="zoom" id="zoom"><button type="button" data-z="1.7" aria-label="{t["zoom"][0]}">+</button><button type="button" data-z="0.588" aria-label="{t["zoom"][1]}">−</button><button type="button" class="hela" data-z="0">{t["zoom"][2]}</button></div>'''
     return f'''<div class="ord">
-          <p class="vilken"><img src="/assets/spel/{APPAR[i]}-ikon.webp" width="44" height="44" alt="">{t["namn"][i]}</p>
-          <{tagg} class="rubrik">{t["h"][i]}</{tagg}>
+          <div class="skylt"><p class="vilken"><img src="/assets/spel/{APPAR[i]}-ikon.webp" width="44" height="44" alt="">{t["namn"][i]}</p>
+          <{tagg} class="rubrik">{t["h"][i]}</{tagg}></div>
           <p class="pitch">{t["p"][i]}</p>
           <div class="handling"><a class="{knapp}" href="{PLAY[APPAR[i]]}">{TRE}{t["play"]}</a>{"" if i else f'<a class="btn btn-ghost" href="#prova">{t["prova"]}</a>'}</div>
           <p class="fine">{t["gratis"][i]}</p>{zoom}
@@ -322,7 +292,7 @@ HJARNA = '''<div class="brain-stage" data-brain>
 
 
 def scen(l, app):
-    """De två världarna. Klokrs natt ligger still och papperet med brädet dras in över den."""
+    """De två världarna. Klokrs natt ligger still och bordet med brädet dras in över den."""
     t = T[l]
     s = t["spel"]
     text = json.dumps(s, ensure_ascii=False).replace("'", "&#39;")
@@ -333,10 +303,10 @@ def scen(l, app):
           <div class="inre">{ord_(l, 0, "h1" if not app else "h2")}<div class="figur">{HJARNA}</div></div>
         </article>
         <article class="varld papper" id="varld-1" aria-label="{t["namn"][1]}">
-          {ark("vanster")}
           <div class="rivduk"><canvas id="brade" data-text='{text}' role="img" aria-label="{t["bradet"]}"></canvas></div>
+          <i class="stolpe" aria-hidden="true"></i>
           <div class="inre">{ord_(l, 1, "h1" if app else "h2")}</div>
-          <div class="status" id="status" role="status"><span class="spelare"><i class="sten bla"></i>{s["du"]}</span><b>{s["tur"]}</b><span class="spelare">{s["dator"]}<i class="sten rod"></i></span></div>
+          <div class="status" id="status" role="status"><span class="spelare"><i class="sten svart"></i>{s["du"]}</span><b>{s["tur"]}</b><span class="spelare">{s["dator"]}<i class="sten vit"></i></span></div>
         </article>
       </div>
     </section>'''
@@ -366,10 +336,10 @@ def provet(l):
 def innehall(l, app):
     t = T[l]
     k = "".join(f'<figure><figcaption><small>{e}</small>{h}</figcaption>{tele(l, "klokr", b, h)}</figure>' for b, e, h in t["k_bilder"])
-    f = "".join(f'<figure><figcaption>{h}</figcaption>{tele(l, "femirad", b, h)}</figure>' for b, h in t["f_bilder"])
+    f = "".join(f'<figure><figcaption><span>{h}</span></figcaption>{tele(l, "femirad", b, h)}</figure>' for b, h in t["f_bilder"])
     kt = "".join(f'<section class="glass" style="--c:var(--{c})"><h3>{h}</h3><ul>{"".join(f"<li>{x}</li>" for x in p)}</ul></section>'
                  for c, (h, p) in zip(("numeric", "core", "logic"), t["k_text"]))
-    ft = "".join(f'<section><h3><span class="over">{h}</span></h3><ul>{"".join(f"<li>{x}</li>" for x in p)}</ul></section>' for h, p in t["f_text"])
+    ft = "".join(f'<section><h3>{h}</h3><ul>{"".join(f"<li>{x}</li>" for x in p)}</ul></section>' for h, p in t["f_text"])
     return f'''<div class="om om-natt" data-for="0"{" hidden" if app else ""}>
       {KANT}
       <section class="wrap prova" id="prova"><div class="prova-ord"><h2>{t["iq_h2"]}</h2><p>{t["iq_p"]}</p><a href="{lank(l, IQ)}">{t["iq_lank"]}</a></div>{provet(l)}</section>
@@ -381,7 +351,7 @@ def innehall(l, app):
       {KANT}
       <div class="lager">
         <div class="remsa" tabindex="0" role="region" aria-label="{t["bilder"]}: {t["namn"][1]}">{f}</div>
-        <div class="wrap tre">{ft}</div>
+        <div class="wrap tre fyra">{ft}</div>
       </div>
     </div>'''
 
@@ -445,7 +415,6 @@ def sidan(l, app):
 
 
 if __name__ == "__main__":
-    kanter()
     for l in ("sv", "en"):
         for app in (0, 1, IQ):
             fil = ROT / adress(l, app).strip("/") / "index.html"

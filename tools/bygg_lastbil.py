@@ -190,6 +190,7 @@ def start():
         <ul class="lista">
           <li><b>Regeln bakom varje svar</b>Klartext, citat ur källan och länk dit.</li>
           <li><b>76 genomgångar</b>Ett ämne i taget, med exempel. Räknefrågorna visas steg för steg.</li>
+          <li><b>76 övningar</b>En till varje genomgång: flytta lasten, hitta felen i bilden och planera dagen.</li>
           <li><b>Fel kommer tillbaka</b>Dagen efter, efter tre dagar och efter en vecka.</li>
           <li><b>Övningsprov</b>Samma längd, tid och gräns som det riktiga provet.</li>
           <li><b>Provdag</b>Välj dag och se hur många frågor om dagen som räcker.</li>

@@ -108,7 +108,7 @@ def skiva():
     h += f'<path d="M{"L".join(punkter)}Z" fill="none" stroke="#24282B" stroke-width="1.9" stroke-linejoin="round"/>'
     h += (f'<circle cx="{cx}" cy="{cy}" r="{r0 - 3}" fill="#FFD300"/>'
           f'<text x="{cx}" y="{cy + 8}" text-anchor="middle" font-family="Tratex" font-size="42">42</text>'
-          f'<text x="{cx}" y="{cy + 27}" text-anchor="middle" font-size="14.5">av 55 i dag</text>')
+          f'<text x="{cx}" y="{cy + 27}" text-anchor="middle" font-size="14.5">rätt av 55</text>')
     return ('<svg viewBox="33 24 344 344" role="img" aria-label="Exempel på appens skiva: din andel rätt ritas som en linje '
             f'runt åtta områden. Här ligger bromsarna under den röda gränsen." font-family="Atkinson" fill="#24282B">{h}</svg>')
 
@@ -189,9 +189,11 @@ def start():
         <h2>Det här får du i appen</h2>
         <ul class="lista">
           <li><b>Regeln bakom varje svar</b>Klartext, citat ur källan och länk dit.</li>
+          <li><b>76 genomgångar</b>Ett ämne i taget, med exempel. Räknefrågorna visas steg för steg.</li>
           <li><b>Fel kommer tillbaka</b>Dagen efter, efter tre dagar och efter en vecka.</li>
           <li><b>Övningsprov</b>Samma längd, tid och gräns som det riktiga provet.</li>
           <li><b>Provdag</b>Välj dag och se hur många frågor om dagen som räcker.</li>
+          <li><b>Din chans att klara provet</b>En uppskattning ur dina svar, ingen garanti.</li>
           <li><b>Arbetsveckan</b>Ett spel i 3D där du jobbar en vecka som chaufför.</li>
           <li><b>Utan nät</b>Frågorna finns i telefonen.</li>
         </ul>
@@ -199,10 +201,10 @@ def start():
       <div>
         <h2>Gratis att börja</h2>
         <ul class="lista">
-          <li><b>10 frågor i varje område</b>Med regel och källa, precis som resten.</li>
+          <li><b>Minst 10 frågor i varje område</b>Med regel och källa, precis som resten.</li>
           <li><b>Ett helt övningsprov</b>Med tid och resultat.</li>
           <li><b>Måndagen i Arbetsveckan</b>Kontrollera bilen, lasta och kör.</li>
-          <li><b>199 kr för allt</b>Alla frågor för C, CE och YKB, hur många övningsprov du vill och hela veckan.</li>
+          <li><b>199 kr för allt</b>Alla 964 frågor för C, CE och YKB, hur många övningsprov du vill och hela veckan.</li>
         </ul>
       </div>
     </section>

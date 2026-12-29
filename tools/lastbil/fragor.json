@@ -75,7 +75,7 @@
   "bild": "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" viewBox=\"0 0 360 206\"><desc>Tvåaxlad lastbil från sidan. En pil pekar på den bakre axeln, som är drivaxeln.</desc><path d=\"M0 161L360 161\" fill=\"none\" stroke=\"#8FA39B\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M18 132L18 76L30 42L96 42L96 132Z\" fill=\"#FFD300\" stroke=\"#24282B\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M27 78L37 51L64 51L64 78Z\" fill=\"#FFFFFF\" stroke=\"#24282B\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M70 42L70 130\" fill=\"none\" stroke=\"#24282B\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"16\" y=\"104\" width=\"9\" height=\"12\" fill=\"#FFFFFF\" stroke=\"#24282B\" stroke-width=\"2\"/><rect x=\"96\" y=\"124\" width=\"256\" height=\"7\" fill=\"#24282B\"/><rect x=\"104\" y=\"118\" width=\"252\" height=\"7\" fill=\"#24282B\"/><path d=\"M106 118L106 70\" fill=\"none\" stroke=\"#24282B\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"134\" y=\"132\" width=\"46\" height=\"16\" fill=\"#8FA39B\" stroke=\"#24282B\" stroke-width=\"2\" rx=\"7\"/><rect x=\"348\" y=\"126\" width=\"8\" height=\"12\" fill=\"#D9262D\"/><circle cx=\"62\" cy=\"143\" r=\"17\" fill=\"#24282B\" stroke=\"#24282B\" stroke-width=\"1\"/><circle cx=\"62\" cy=\"143\" r=\"7\" fill=\"#EDF0F1\" stroke=\"#24282B\" stroke-width=\"0\"/><circle cx=\"237\" cy=\"143\" r=\"17\" fill=\"#24282B\" stroke=\"#24282B\" stroke-width=\"1\"/><circle cx=\"237\" cy=\"143\" r=\"7\" fill=\"#EDF0F1\" stroke=\"#24282B\" stroke-width=\"0\"/><rect x=\"120\" y=\"74\" width=\"200\" height=\"44\" fill=\"#C99B62\" stroke=\"#24282B\" stroke-width=\"2.5\"/><path d=\"M237 202L237 174\" fill=\"none\" stroke=\"#D9262D\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M237 166L242.3 176.7L231.7 176.7Z\" fill=\"#D9262D\" stroke=\"#D9262D\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"250\" y=\"194\" font-size=\"18\" fill=\"#24282B\" text-anchor=\"start\" font-family=\"Atkinson\">Drivaxel</text></svg>\n",
   "kalla": {
    "titel": "Trafikförordningen (1998:1276)",
-   "hanvisning": "12 §, axeltryck",
+   "hanvisning": "4 kap. 12 §, axeltryck",
    "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/_sfs-1998-1276/#:~:text=b.%20Drivande%20axel%2011%2C5,ton%20ton%20ton%20ton",
    "citat": "b. Drivande axel 11,5 10 8 11,5 ton ton ton ton",
    "stycke": [
@@ -432,7 +432,7 @@
   "bild": null,
   "kalla": {
    "titel": "Trafikförordningen (1998:1276)",
-   "hanvisning": "12 §, axeltryck",
+   "hanvisning": "4 kap. 12 §, axeltryck",
    "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/_sfs-1998-1276/#:~:text=b.%20Drivande%20axel%2011%2C5,ton%20ton%20ton%20ton",
    "citat": "b. Drivande axel 11,5 10 8 11,5 ton ton ton ton",
    "stycke": [

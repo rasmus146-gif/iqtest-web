@@ -205,7 +205,7 @@ def start():
           <li><b>Minst 10 frågor i varje område</b>Med regel och källa, precis som resten.</li>
           <li><b>Ett helt övningsprov</b>Med tid och resultat.</li>
           <li><b>Måndagen i Arbetsveckan</b>Kontrollera bilen, lasta och kör.</li>
-          <li><b>199 kr för allt</b>Alla 964 frågor för C, CE och YKB, hur många övningsprov du vill och hela veckan.</li>
+          <li><b>199 kr för allt</b>Alla 995 frågor för C, CE och YKB, hur många övningsprov du vill och hela veckan.</li>
         </ul>
       </div>
     </section>

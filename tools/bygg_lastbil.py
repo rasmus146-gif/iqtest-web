@@ -21,7 +21,7 @@ FRAGOR = ROT / "tools/lastbil/fragor.json"
 PUNKT = re.compile(r"(\d{1,2}[.)]|[a-zåäö][.)]|[-–—•])\s")
 DATUM = "29 december 2026"
 # Sätts till butikens adress när appen är släppt: https://play.google.com/store/apps/details?id=se.klokr.lastbil
-PLAY = None
+PLAY = "https://play.google.com/store/apps/details?id=se.klokr.lastbil"
 
 KALLOR = [
     ("Trafikverket, som håller proven", "https://www.trafikverket.se/"),

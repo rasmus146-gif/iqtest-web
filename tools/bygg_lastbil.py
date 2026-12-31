@@ -3,7 +3,8 @@
 
     python3 tools/bygg_lastbil.py
 
-Skriver bara lastbil/index.html, lastbil/integritet.html och lastbil/villkor.html. Frågorna läses ur
+Skriver bara lastbil/index.html, lastbil/integritet.html, lastbil/villkor.html och lastbil/skola/index.html (dit QR-koden på
+skolornas affisch leder; appen öppnar samma adress, så den får aldrig ändras). Frågorna läses ur
 tools/lastbil/fragor.json, som tools/lastbil/exportera.py hämtar ur appens repo.
 lastbil/rattelser.json skrivs för hand: appen hämtar den, så adressen får aldrig ändras.
 Påståendena i policyn bygger på appens kod (AndroidManifest.xml, Appen.kt, Kop.kt, Rattelser.kt, SpelActivity.kt,
@@ -19,7 +20,7 @@ from pathlib import Path
 ROT = Path(__file__).resolve().parent.parent
 FRAGOR = ROT / "tools/lastbil/fragor.json"
 PUNKT = re.compile(r"(\d{1,2}[.)]|[a-zåäö][.)]|[-–—•])\s")
-DATUM = "29 december 2026"
+DATUM = "31 december 2026"
 # Sätts till butikens adress när appen är släppt: https://play.google.com/store/apps/details?id=se.klokr.lastbil
 PLAY = "https://play.google.com/store/apps/details?id=se.klokr.lastbil"
 
@@ -232,6 +233,34 @@ def start():
 ''' + FOT
 
 
+def skola():
+    fran = "utm_source%3Dskola%26utm_medium%3Daffisch"
+    return huvud("Skolpris på Lastbilsprovet", "Lås upp hela Lastbilsprovet för 149 kr via din skola.", "skola/",
+                 '\n  <meta name="robots" content="noindex">\n  <script src="/lastbil/skola.js" defer></script>') + f'''  <header class="topp">
+    {MARKE}
+    <div class="wrap hero"><div>
+      <h1>Hela Lastbilsprovet för 149 kr</h1>
+      <p>Det är skolpriset. Ordinarie pris är 199 kr. Du betalar en gång i Google Play, utan prenumeration.</p>
+      <div class="knappar"><a class="knapp" id="hamta" href="{PLAY}&amp;referrer={fran}">Öppna appen</a></div>
+      <p>Har du inte appen kommer du till Google Play. Installera den och öppna den därifrån. Det är gratis att prova.</p>
+      <p id="annan" hidden>Du verkar inte läsa det här på en Android-telefon. Appen finns bara för Android.</p>
+    </div></div>
+  </header>
+  <main id="innehall" class="wrap">
+    <section>
+      <h2>Så får du skolpriset</h2>
+      <ol>
+        <li>Öppna appen och välj ditt prov.</li>
+        <li>Tryck på kugghjulet högst upp till höger och sedan på Lås upp alla frågor.</li>
+        <li>Priset ska vara 149 kr. Är det inte det trycker du på Jag har en kod från min skola och skriver <b>SKOLPRIS</b>.</li>
+      </ol>
+      <h2>Det här ingår</h2>
+      <p>Alla 995 frågor för C, CE och YKB gods, med regeln bakom varje svar, hur många övningsprov du vill och hela spelet Arbetsveckan. <a href="/lastbil/">Läs mer och prova frågor</a></p>
+    </section>
+  </main>
+''' + FOT
+
+
 def dokument(fil, titel, besk, kropp):
     return huvud(titel + " | Lastbilsprovet", besk, fil) + f'''  <header class="topp smal">{MARKE}</header>
   <main id="innehall" class="wrap dok">
@@ -267,6 +296,7 @@ INTEGRITET = '''      <p>Det här gäller appen Lastbilsprovet (se.klokr.lastbil
       <p>Googles betalningsbibliotek ingår i appen och kan skicka teknisk information om köpfunktionen till Google. Google kan också visa oss sammanlagd statistik om installationer och krascher, beroende på dina inställningar i telefonen. Se <a href="https://policies.google.com/privacy">Googles integritetspolicy</a>.</p>
       <p>Grunden för köpet är avtalet med dig. Uppgifter som bokföringslagen kräver sparas så länge lagen säger.</p>
       <p>Har du en kod från din skola öppnar appen Google Play, där koden löses in. Skolan får ingen uppgift från oss om hur du använder appen.</p>
+      <p>Kommer du via en skolas affisch kan du få ett lägre pris. Första gången appen öppnas frågar den Google Play varifrån installationen kom, och sparar i telefonen om det var från en skola. Appen skickar inte det till oss. Google visar oss hur många som har installerat appen via varje affisch, utan att vi ser vilka det är.</p>
 
       <h2>När du flaggar en fråga</h2>
       <p>Trycker du på ”Flagga frågan” och väljer en sort skickar appen frågans nummer och version, sorten, svaret du hade valt, det du skriver och appens version. Servern sätter tiden. Appen skickar inget namn, ingen adress och inget nummer för dig eller telefonen. Varje flagga får en ny slumpad nyckel så att den inte räknas två gånger om den skickas om. Nyckeln går inte att koppla till dig eller telefonen. Skriv inte personuppgifter i kommentaren. Du kan ångra tills panelen stängs och flaggan har skickats.</p>
@@ -311,7 +341,8 @@ VILLKOR = '''      <p>Villkoren gäller appen Lastbilsprovet, som ges ut av Klok
       <p>Betalning och återbetalning går genom Google Play, och <a href="https://play.google.com/intl/sv_se/about/play-terms/">Google Plays användarvillkor</a> gäller för det. Villkoren inskränker inte de rättigheter du har som konsument enligt svensk lag.</p>
 
       <h2>Koder från skolor</h2>
-      <p>En kod löses in en gång i Google Play och ger samma innehåll som köpet. Koden kan ha en sista dag, kan inte bytas mot pengar och får inte säljas vidare.</p>
+      <p>En gratiskod löses in en gång i Google Play och ger samma innehåll som köpet. Koden kan ha en sista dag, kan inte bytas mot pengar och får inte säljas vidare.</p>
+      <p>Skolpriset ger samma innehåll som köpet till ordinarie pris. Vi kan ändra eller avsluta skolpriset, men det du redan har köpt behåller du.</p>
 
       <h2>Spelet Arbetsveckan</h2>
       <p>Mynten finns bara i spelet. De är inte riktiga pengar, går inte att köpa eller växla in och har inget värde utanför spelet. Orter, kunder och händelser är påhittade. Körningen i spelet är förenklad och ersätter inte övningskörning.</p>
@@ -332,6 +363,8 @@ VILLKOR = '''      <p>Villkoren gäller appen Lastbilsprovet, som ges ut av Klok
 if __name__ == "__main__":
     for fil, sida in (("index.html", start()),
                       ("integritet.html", dokument("integritet.html", "Integritetspolicy", "Vad appen Lastbilsprovet sparar och skickar.", INTEGRITET)),
-                      ("villkor.html", dokument("villkor.html", "Villkor", "Villkor för appen Lastbilsprovet.", VILLKOR))):
+                      ("villkor.html", dokument("villkor.html", "Villkor", "Villkor för appen Lastbilsprovet.", VILLKOR)),
+                      ("skola/index.html", skola())):
+        (ROT / "lastbil" / fil).parent.mkdir(exist_ok=True)
         (ROT / "lastbil" / fil).write_text(sida)
         print("lastbil/" + fil)

@@ -9,5 +9,15 @@
         "D5:96:F2:4F:24:6F:09:FF:38:E6:75:2C:2A:4E:8F:3B:FF:1E:98:B5:2D:17:8A:9B:FE:51:A4:B1:86:BC:53:E2"
       ]
     }
+  },
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "se.klokr.lastbil",
+      "sha256_cert_fingerprints": [
+        "D8:F0:8D:CF:37:A9:A5:46:8D:BB:56:37:79:6D:11:49:CA:DD:7D:4A:E8:C3:B1:71:FE:D2:4D:F6:52:FB:56:A5"
+      ]
+    }
   }
 ]

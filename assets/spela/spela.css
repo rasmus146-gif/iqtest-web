@@ -1,0 +1,87 @@
+/* /spela/ och /play/: inbjudan och partiet i webbläsaren. Träbitarna är samma bilder som på resten av klokr.se (hem.css). */
+@font-face { font-family: "Kaisei Bran"; src: url("/assets/fonts/Kaisei-Bran.woff2") format("woff2"); }
+@font-face { font-family: "Kaisei"; src: url("/assets/fonts/Kaisei-Text.woff2") format("woff2"); font-weight: 500; }
+@font-face { font-family: "Kaisei"; src: url("/assets/fonts/Kaisei-Fet.woff2") format("woff2"); font-weight: 700; }
+:root { --kol: #24140C; --blyerts: #4A3B22; --ljus: #F3E8D4; --dov: #CDB899; --bran: "Kaisei Bran", Georgia, serif; }
+* { box-sizing: border-box; margin: 0; -webkit-tap-highlight-color: transparent; }
+[hidden] { display: none !important; }
+html { background: #1D110A; -webkit-text-size-adjust: 100%; }
+body { min-height: 100dvh; background: linear-gradient(rgba(16,8,3,.42), rgba(16,8,3,.42)), url("/assets/tra/bord.webp") 50% 0 / 820px #1D110A; color: var(--kol); font: 500 16px/1.45 Kaisei, Georgia, serif; opacity: 0; }
+body.klar { opacity: 1; transition: opacity .25s; }
+:lang(ko) { word-break: keep-all; } :lang(ja) { word-break: auto-phrase; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+:focus-visible { outline: 3px solid #EB4E12; outline-offset: 3px; }
+.ark:focus { outline: none; }
+.bran, h2, .knapp b, .status > b, .stor, .poang { font-family: var(--bran); font-weight: 400; text-shadow: 0 0 1px rgba(70,28,6,.75), 0 0 4px rgba(120,58,16,.42); }
+h2 { font-size: 26px; line-height: 1.2; text-wrap: balance; }
+
+/* Papper och träbitar. Skuggan ligger i bilden och faller 60 px nedåt: ingen text där. */
+.ark, #val, #lapp { position: relative; isolation: isolate; }
+.ark::before, #val::before, #lapp::before { content: ""; position: absolute; z-index: -1; inset: 0; pointer-events: none; border: 0 solid transparent; border-image: url("/assets/tra/papper.webp") 92 200 252 92 fill / 46px 100px 126px 46px / 16px 60px 76px 16px stretch; }
+#lapp::before { border-image: url("/assets/tra/papper.webp") 64 168 184 64 fill / 32px 84px 92px 32px / 16px 60px 76px 16px stretch; }
+.ark { padding: 22px 24px 26px; }
+.knapp { position: relative; isolation: isolate; display: flex; align-items: center; justify-content: center; width: 100%; min-height: 58px; margin-top: 22px; padding: 6px 20px 12px; color: var(--kol); text-align: center; text-decoration: none; transition: transform .12s ease; }
+.knapp::before { content: ""; position: absolute; z-index: -1; inset: 0; pointer-events: none; border: 0 solid transparent; border-image: url("/assets/tra/knapp.webp") 72 200 192 72 fill / 36px 100px 96px 36px / 16px 60px 76px 16px stretch; }
+.knapp b { font-size: 21px; line-height: 1.15; }
+.knapp:active:not(:disabled) { transform: translateY(3px); }
+.knapp:active:not(:disabled) b { color: #EB4E12; text-shadow: 0 0 6px rgba(255,106,24,.66); }
+.knapp:disabled { cursor: default; } .knapp:disabled b { opacity: .42; }
+.lank { display: block; width: 100%; min-height: 48px; padding: 12px 0 6px; font-weight: 700; text-align: center; text-decoration: underline; text-underline-offset: 4px; }
+.knapp + .lank, form + .lank { margin-top: 42px; }
+.ark > .knapp:last-child { margin-bottom: 42px; }
+.knapp + .lank b { font-weight: 700; }
+.mjuk { color: var(--blyerts); } .regel { font-weight: 700; } .fel { color: #9E1B12; font-weight: 700; } .fel:empty { display: none; }
+
+/* ---------- Inbjudan ---------- */
+#inbjudan { overflow-x: clip; max-width: 480px; min-height: 100dvh; margin: 0 auto; }
+.spelar #inbjudan, .laddar #inbjudan { display: none; }
+.topp { position: relative; left: 50%; width: 480px; height: 300px; margin-left: -240px; background: url("topp.webp") 50% 0 / 480px auto no-repeat; }
+.topp h1 { position: absolute; left: max(26px, calc(50% - 50vw + 26px)); top: 189px; height: 92px; display: flex; align-items: center; font-size: 45px; line-height: 1; }
+#inbjudan .inne { position: relative; padding: 22px 18px calc(30px + env(safe-area-inset-bottom)); }
+#inbjudan .ark p { margin-top: 8px; }
+#knappar .lank { color: var(--ljus); }
+.fint { padding-top: 26px; color: var(--dov); font-size: 14px; line-height: 1.7; text-align: center; }
+#knappar .knapp:last-child { margin-bottom: 52px; }
+.fint a { display: inline-block; padding: 7px 8px; color: inherit; text-underline-offset: 3px; }
+@media (min-width: 600px) {
+  #inbjudan { max-width: none; }
+  .topp { isolation: isolate; left: 0; width: 100%; height: max(400px, 52dvh); margin: 0; background: url("/assets/tra/balk.webp") 50% 100% / max(100%, 1655px) 126px no-repeat; }
+  .topp::before { content: ""; position: absolute; z-index: -1; inset: 0 0 110px; background: url("/assets/spel/brade.webp") 50% 55% / cover no-repeat; }
+  .topp h1 { left: calc(50% - 222px); top: auto; bottom: 38px; height: 76px; font-size: 46px; }
+  #inbjudan .inne { max-width: 480px; margin: 0 auto; }
+}
+
+/* ---------- Partiet ---------- */
+#spel { display: none; }
+.spelar #spel { display: block; position: fixed; inset: 0; overflow: hidden; }
+#duk { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
+#duk:focus-visible { outline-offset: -3px; }
+#uppe, #nere, #val { position: absolute; left: 50%; transform: translateX(-50%); width: min(480px, 100%); pointer-events: none; }
+#uppe { top: 0; padding: calc(12px + env(safe-area-inset-top)) 14px 0; }
+.status { position: relative; isolation: isolate; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 14px; min-height: 58px; padding: 5px 12px 11px; }
+.status::before { content: ""; position: absolute; z-index: -1; inset: 0; border: 0 solid transparent; border-image: url("/assets/tra/status.webp") 64 168 184 80 fill / 32px 84px 92px 40px / 16px 60px 76px 16px stretch; }
+.status > b { font-size: 17px; line-height: 1.1; text-align: center; }
+.spelare { display: flex; align-items: center; gap: 4px; min-width: 0; transition: opacity .3s; }
+.spelare span { min-width: 0; } .spelare b, .spelare small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.25; } .spelare b { font-size: 15px; } .spelare small { font-size: 12.5px; }
+#vannen { flex-direction: row-reverse; text-align: right; }
+.vila { opacity: .55; }
+.sten { flex: none; display: inline-block; width: 31px; height: 28px; margin: 2px -4px 0; background: url("/assets/tra/sten-svart.webp") center / contain no-repeat; }
+.sten.vit { background-image: url("/assets/tra/sten-vit.webp"); }
+#lapp { display: flex; align-items: center; gap: 10px; width: fit-content; max-width: 100%; margin: 14px auto 0; padding: 11px 16px 12px; font-weight: 700; font-size: 14.5px; line-height: 1.3; }
+#nere { bottom: 0; display: grid; grid-template-columns: 1fr 1.55fr 1.6fr; gap: 12px; padding: 0 14px calc(16px + env(safe-area-inset-bottom)); }
+#nere .knapp { margin: 0; padding-inline: 6px; pointer-events: auto; } #nere .knapp b { font-size: 18px; } #nere .liten b { font-size: 15.5px; }
+#val { z-index: 2; bottom: calc(88px + env(safe-area-inset-bottom)); width: min(452px, calc(100% - 28px)); padding: 18px 20px 20px; pointer-events: auto; }
+#val h2 { font-size: 22px; } #val .mjuk { margin: 4px 0 12px; font-weight: 700; font-size: 14px; line-height: 1.35; }
+.sidor { display: flex; gap: 12px; } .antal { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.sida { flex: 1; min-height: 48px; padding: 7px 4px 8px; border: 2px solid var(--kol); border-radius: 5px; font-weight: 700; font-size: 14px; line-height: 1.2; }
+.sida:active { background: rgba(120,80,30,.18); } .stor { display: flex; align-items: center; justify-content: center; min-height: 32px; font-size: 23px; }
+
+/* ---------- Rutorna ---------- */
+#ruta { position: fixed; z-index: 5; inset: 0; display: grid; place-items: center; overflow: auto; padding: 22px 22px 60px; background: rgba(18,8,4,.65); }
+#ruta .ark { width: min(420px, 100%); text-align: center; }
+#ruta p { margin-top: 8px; } #ruta .ark > .lank + .lank { margin-top: 0; padding-top: 6px; }
+#ruta form { margin-top: 16px; text-align: left; } #ruta label { font-weight: 700; font-size: 14px; color: var(--blyerts); }
+#namn { display: block; width: 100%; height: 50px; margin-top: 4px; padding: 0 14px; border: 2px solid var(--kol); border-radius: 5px; background: rgba(255,252,244,.6); color: var(--kol); font: 700 18px Kaisei, Georgia, serif; }
+.poang { font-size: 25px; } .juridik { font-size: 14px; } .juridik a { display: inline-block; padding: 7px 6px; color: inherit; }
+@media (min-width: 900px) { #uppe { padding-top: 22px; } #nere { padding-bottom: 30px; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

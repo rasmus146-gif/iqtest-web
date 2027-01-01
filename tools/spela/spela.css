@@ -8,6 +8,7 @@
 html { background: #1D110A; -webkit-text-size-adjust: 100%; }
 body { min-height: 100dvh; background: linear-gradient(rgba(16,8,3,.42), rgba(16,8,3,.42)), url("/assets/tra/bord.webp") 50% 0 / 820px #1D110A; color: var(--kol); font: 500 16px/1.45 Kaisei, Georgia, serif; opacity: 0; }
 body.klar { opacity: 1; transition: opacity .25s; }
+:lang(ko) { word-break: keep-all; } :lang(ja) { word-break: auto-phrase; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
 :focus-visible { outline: 3px solid #EB4E12; outline-offset: 3px; }
 .ark:focus { outline: none; }
@@ -32,7 +33,7 @@ h2 { font-size: 26px; line-height: 1.2; text-wrap: balance; }
 .mjuk { color: var(--blyerts); } .regel { font-weight: 700; } .fel { color: #9E1B12; font-weight: 700; } .fel:empty { display: none; }
 
 /* ---------- Inbjudan ---------- */
-#inbjudan { max-width: 480px; min-height: 100dvh; margin: 0 auto; }
+#inbjudan { overflow-x: clip; max-width: 480px; min-height: 100dvh; margin: 0 auto; }
 .spelar #inbjudan, .laddar #inbjudan { display: none; }
 .topp { position: relative; left: 50%; width: 480px; height: 300px; margin-left: -240px; background: url("topp.webp") 50% 0 / 480px auto no-repeat; }
 .topp h1 { position: absolute; left: max(26px, calc(50% - 50vw + 26px)); top: 189px; height: 92px; display: flex; align-items: center; font-size: 45px; line-height: 1; }

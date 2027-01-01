@@ -9,6 +9,7 @@
 <meta property="og:title" content="@w_share@"><meta property="og:description" content="@w_title@"><meta property="og:type" content="website">
 <meta property="og:image" content="https://klokr.se/assets/dela-femirad-@bild@.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<style>html { background: #1D110A; } body { opacity: 0; } body.klar { opacity: 1; }</style>
 <link rel="icon" href="/assets/spel/femirad-ikon.webp">
 <link rel="preload" href="/assets/fonts/Kaisei-Bran.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="@spela.css@">
@@ -69,6 +70,8 @@ try { mine = valid && localStorage.getItem("spela-" + code) === "1"; } catch { /
 if (mine) { document.body.classList.add("laddar"); start(browser); }
 const late = new Promise((ok) => setTimeout(ok, 2500)), picture = new Image();
 picture.src = innerWidth < 600 ? FILES["topp.webp"] : "/assets/spel/brade.webp";
+const css = document.querySelector("link[rel=stylesheet]"), styled = css.sheet ? 0 : new Promise((ok) => { css.onload = css.onerror = ok; });
+await styled; // utan stilmallen visas inget
 await Promise.race([late, Promise.all([document.fonts.load('20px "Kaisei Bran"'), document.fonts.load("500 16px Kaisei"), picture.decode().catch(() => {})])]);
 document.body.classList.add("klar");
 </script>

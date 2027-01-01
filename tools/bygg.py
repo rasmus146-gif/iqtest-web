@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Bygger klokr.se: / och /sv/ (börjar i Klokr), /femirad/ och /sv/femirad/ (samma sida, börjar i Fem i rad)
-och provets egna sidor /free-iq-test/ och /sv/gratis-iq-test/.
+provets egna sidor /free-iq-test/ och /sv/gratis-iq-test/, och spelets egna sidor /gomoku/ och /sv/luffarschack/ (texterna i tools/guide.py).
 
     python3 tools/bygg.py
 
-Skriver bara de sex sidorna. Juridiksidorna, /challenge/, /iqtest/, app-ads.txt
+Skriver bara de åtta sidorna. Juridiksidorna, /challenge/, /iqtest/, app-ads.txt
 och .well-known skrivs för hand och rörs aldrig härifrån. Apparna och Google Play länkar till dem.
 3D-brädet buntas för sig med tools/brade/bunta.sh. Träbitarna i assets/tra renderas med tools/tra/gor_webb.py. Provets frågor skapas av Klokrs motor med tools/iq/exportera.sh.
 
@@ -13,6 +13,8 @@ Femirad/play/grafik/gor_butik.py) och appens egna ord (strings.xml). Ändras de 
 """
 import json
 from pathlib import Path
+
+from guide import G, diagram, kontroll
 
 ROT = Path(__file__).resolve().parent.parent
 PLAY = {"klokr": "https://play.google.com/store/apps/details?id=se.klokr.app",
@@ -192,6 +194,7 @@ JUR = {"klokr": {"sv": ["/sv/privacy_policy.html", "/sv/terms.html", "/radera_ko
        "femirad": {l: [f"/femirad/{s}.html#{l}" for s in ("integritet", "villkor", "radera")] for l in ("sv", "en")}}
 APPAR = ("klokr", "femirad")
 IQ = 2
+SPEL = 3
 
 
 # ---------- Delarna ----------
@@ -199,6 +202,8 @@ def adress(l, app):
     """app: 0 Klokr, 1 Fem i rad, IQ provets egen sida."""
     if app == IQ:
         return {"sv": "/sv/gratis-iq-test/", "en": "/free-iq-test/"}[l]
+    if app == SPEL:
+        return {"sv": "/sv/luffarschack/", "en": "/gomoku/"}[l]
     return ("/sv/" if l == "sv" else "/") + ("femirad/" if app else "")
 
 
@@ -209,8 +214,9 @@ def lank(l, app):
 
 def huvud(l, app, extra=""):
     t = T[l]
-    titel, besk = (t["iq_titel"] + " | Klokr", t["iq_besk"]) if app == IQ else (t["titel"][app], t["besk"][app])
-    ton = 0 if app == IQ else app
+    titel, besk = (t["iq_titel"] + " | Klokr", t["iq_besk"]) if app == IQ else (G[l]["titel"], G[l]["besk"]) if app == SPEL else (t["titel"][app], t["besk"][app])
+    ton = {IQ: 0, SPEL: 1}.get(app, app)
+    skript = '<script src="/assets/parti.js" type="module"></script>' if app == SPEL else '<script type="module" src="/assets/iq/prov.js"></script>'
     omdirigera = "" if l == "sv" else '''
   <script>
     // Svenska webbläsare går till den svenska sidan, om engelska inte har valts.
@@ -246,12 +252,12 @@ def huvud(l, app, extra=""):
   <meta property="og:image" content="https://klokr.se/assets/dela-{APPAR[ton]}-{l}.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta property="og:locale" content="{"sv_SE" if l == "sv" else "en_US"}">{omdirigera}
-  {"".join(f'<link rel="preload" href="/assets/fonts/{x}.woff2" as="font" type="font/woff2" crossorigin>' for x in ([["SpaceGrotesk"], ["Kaisei-Bran", "Kaisei-Text"]][ton]))}{TRABITAR if app == 1 else ""}{'<link rel="modulepreload" href="/assets/brade.js" fetchpriority="low">' if app == 1 else ""}
+  {"".join(f'<link rel="preload" href="/assets/fonts/{x}.woff2" as="font" type="font/woff2" crossorigin>' for x in ([["SpaceGrotesk"], ["Kaisei-Bran", "Kaisei-Text"]][ton]))}{TRABITAR if ton else ""}{'<link rel="modulepreload" href="/assets/brade.js" fetchpriority="low">' if ton else ""}
   <link rel="stylesheet" href="/assets/klokr.css">
   <link rel="stylesheet" href="/assets/hem.css">
   <script src="/assets/neural.js" defer></script>
   <script src="/assets/hem.js" defer></script>
-  <script type="module" src="/assets/iq/prov.js"></script>{extra}
+  {skript}{extra}
 </head>
 <body data-app="{ton}">
   <a class="hoppa" href="#innehall">{t["hoppa"]}</a>
@@ -356,6 +362,7 @@ def innehall(l, app):
       <div class="lager">
         <div class="remsa" tabindex="0" role="region" aria-label="{t["bilder"]}: {t["namn"][1]}">{f}</div>
         <div class="wrap tre fyra">{ft}</div>
+        <p class="wrap lankar">{G[l]["lankar"]}</p>
       </div>
     </div>'''
 
@@ -397,6 +404,54 @@ def iqsidan(l):
 '''
 
 
+def spelsidan(l):
+    """Spelets egen sida, den som ska gå att hitta på "luffarschack" och "play gomoku". Samma bräde som på startsidan, utan svepet."""
+    t, g = T[l], G[l]
+    s = t["spel"]
+    text = json.dumps(s, ensure_ascii=False).replace("'", "&#39;")
+    ul = lambda p: "<ul>" + "".join(f"<li>{x}</li>" for x in p) + "</ul>"
+    knep = "".join(f'<section>{diagram(n, f"{h}. {x}")}<h3>{h}</h3><p>{x}</p></section>' for n, h, x in g["knep"])
+    fragor = "".join(f"<details><summary>{q}</summary><p>{x}</p></details>" for q, x in g["fragor"])
+    bilder = "".join(f'<figure><figcaption><span>{h}</span></figcaption>{tele(l, "femirad", b, h)}</figure>' for b, h in t["f_bilder"][:6])
+    data = {"@context": "https://schema.org", "@type": "WebApplication", "name": g["h1"], "url": "https://klokr.se" + adress(l, SPEL), "description": g["besk"],
+            "applicationCategory": "GameApplication", "operatingSystem": "Any", "browserRequirements": "JavaScript, WebGL", "inLanguage": l, "isAccessibleForFree": True,
+            "offers": {"@type": "Offer", "price": "0", "priceCurrency": "SEK"}, "publisher": {"@type": "Organization", "name": "Klokr", "url": "https://klokr.se/"}}
+    play = PLAY["femirad"] + "&amp;utm_source=klokr&amp;utm_campaign=" + ("luffarschack" if l == "sv" else "gomoku")
+    knapp = f'<a class="knapp gron" href="{play}">{TRE}{t["play"]}</a>'
+    return huvud(l, SPEL, f'\n  <script type="application/ld+json">{json.dumps(data, ensure_ascii=False)}</script>').replace('<body data-app="1">', '<body data-app="1" class="spelsida">') + f'''
+  {topp(l, SPEL).replace('class="brand"', 'class="brand ljus"').replace('<a data-ton href="#villkor"', '<a class="ljus" href="#villkor"').replace('class="lang"', 'class="lang ljus"').replace(" data-ton", "")}
+  <main id="innehall">
+    <article class="varld papper parti">
+      <div class="rivduk"><canvas id="brade" data-text='{text}' role="img" aria-label="{t["bradet"]}"></canvas></div>
+      <div class="inre"><div class="ord">
+        <div class="skylt"><p class="vilken"><img src="/assets/spel/femirad-ikon.webp" width="44" height="44" alt="">{t["namn"][1]}</p><h1 class="rubrik">{g["h1"]}</h1></div>
+        <p class="pitch">{g["pitch"]}</p>
+        <div class="handling">{knapp}</div>
+        <p class="fine">{t["gratis"][1]}</p>
+        <div class="zoom" id="zoom"><button type="button" data-z="1.7" aria-label="{t["zoom"][0]}">+</button><button type="button" data-z="0.588" aria-label="{t["zoom"][1]}">−</button><button type="button" class="hela" data-z="0">{t["zoom"][2]}</button></div>
+      </div></div>
+      <div class="status" id="status" role="status"><span class="spelare"><i class="sten svart"></i>{s["du"]}</span><b>{s["tur"]}</b><span class="spelare">{s["dator"]}<i class="sten vit"></i></span></div>
+    </article>
+    <div class="om om-papper">
+      {KANT}
+      <div class="lager">
+        <div class="wrap tre fyra"><section><h2>{g["h_regler"]}</h2>{ul(g["regler"])}</section><section><h2>{g["h_varianter"]}</h2>{ul(g["varianter"])}</section></div>
+        <div class="wrap knep-topp"><h2>{g["h_knep"]}</h2><p>{g["ringen"]}</p></div>
+        <div class="wrap tre fyra knep">{knep}<section class="fragor"><h2>{g["h_fragor"]}</h2>{fragor}</section></div>
+        <div class="wrap knep-topp vidare"><h2>{g["h_app"]}</h2><div class="handling">{knapp}<a href="{lank(l, 1)}">{g["mer"]}</a></div></div>
+        <div class="remsa" tabindex="0" role="region" aria-label="{t["bilder"]}: {t["namn"][1]}">{bilder}</div>
+      </div>
+    </div>
+    <div class="slut">
+      <section class="wrap" id="villkor"><h2>{t["jur"]}</h2><div class="par">{jurkort(l, 1)}</div></section>
+      <footer class="wrap foot" aria-label="{t["foten"]}"><a href="{lank(l, 0)}">{t["namn"][0]}</a><a href="mailto:support@klokr.se">support@klokr.se</a><small>{t["copy"]}</small></footer>
+    </div>
+  </main>
+</body>
+</html>
+'''
+
+
 def sidan(l, app):
     t = T[l]
     return huvud(l, app) + f'''
@@ -419,9 +474,10 @@ def sidan(l, app):
 
 
 if __name__ == "__main__":
+    kontroll()
     for l in ("sv", "en"):
-        for app in (0, 1, IQ):
+        for app in (0, 1, IQ, SPEL):
             fil = ROT / adress(l, app).strip("/") / "index.html"
             fil.parent.mkdir(parents=True, exist_ok=True)
-            fil.write_text(iqsidan(l) if app == IQ else sidan(l, app))
+            fil.write_text(iqsidan(l) if app == IQ else spelsidan(l) if app == SPEL else sidan(l, app))
             print(fil.relative_to(ROT))

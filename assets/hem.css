@@ -357,3 +357,28 @@ html:has([data-app="1"]), body[data-app="1"], .om-papper, [data-app="1"] .slut {
 [data-app="1"] .docka a { color: var(--dov); }
 [data-app="1"] .docka a[aria-current] { color: var(--kol); }
 [data-app="1"] .glid { border-radius: 8px; background: url("/assets/tra/ask.webp") 30% 40% / 620px; }
+
+/* ---------- Spelets egna sidor: /sv/luffarschack/ och /gomoku/ ---------- */
+.spelsida { --p: 1; }
+.parti { height: 100svh; min-height: 600px; max-height: 1100px; }
+.varld.papper.parti { margin-left: 0; }
+.parti .rivduk { inset: 0; }
+.lankar { margin-top: 40px; color: var(--ljus); font-size: 16.5px; }
+.lankar a, .vidare a:not(.knapp) { color: var(--ljus); text-underline-offset: 4px; }
+.spelsida .om-papper section h2 { margin: 0 0 14px; font: 400 27px/1.2 "Kaisei Bran", Georgia, serif; letter-spacing: 0; }
+.knep-topp { margin-top: 72px; }
+.knep-topp h2 { margin: 0; font: 400 clamp(28px, 4.6vw, 40px)/1.15 "Kaisei Bran", Georgia, serif; letter-spacing: 0; }
+.knep-topp p { margin: 10px 0 0; color: var(--dov); font-size: 16.5px; }
+.om-papper .tre.knep { margin-top: 30px; }
+.knep h3 { margin-top: 20px; }
+.knep p { margin: 0; font-size: 16.5px; line-height: 1.55; }
+.bit { display: block; width: 100%; height: auto; border-radius: 3px; background: url("/assets/tra/ask.webp") 30% 40% / 620px; box-shadow: 0 3px 8px rgba(40, 18, 4, .5); }
+.bit .linje { stroke: #24140C; stroke-width: 1.4; }
+.bit .ring { fill: none; stroke: #9E1B12; stroke-width: 4; }
+.fragor details { border-bottom: 1px solid rgba(74, 59, 34, .35); }
+.fragor details:last-child { border: 0; }
+.fragor summary { min-height: 48px; padding: 12px 0; font-weight: 700; font-size: 16.5px; line-height: 1.4; cursor: pointer; }
+.fragor details p { padding-bottom: 14px; }
+.fragor a { color: var(--kol); }
+.vidare .handling { display: flex; flex-wrap: wrap; align-items: center; gap: 34px; margin: 26px 0 20px; }
+.spelsida .remsa { margin-top: 30px; }

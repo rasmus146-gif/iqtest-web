@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Five in a Row</title>
+<meta name="description" content="A friend wants to play five in a row with you. You play right here in the browser. There is nothing to install.">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#1D110A">
+<meta property="og:title" content="Come and play five in a row"><meta property="og:description" content="You’re invited to a game"><meta property="og:type" content="website">
+<meta property="og:image" content="https://klokr.se/assets/dela-femirad-en.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>html { background: #1D110A; } body { opacity: 0; } body.klar { opacity: 1; }</style>
+<link rel="icon" href="/assets/spel/femirad-ikon.webp">
+<link rel="preload" href="/assets/fonts/Kaisei-Bran.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/spela/spela.css?v=cd303d16">
+<noscript><style>body { opacity: 1 !important; }</style></noscript>
+</head><body>
+<main id="inbjudan">
+  <div class="topp"><h1 class="bran" data-t="app_name">Five in a Row</h1></div>
+  <div class="inne">
+    <div class="ark"><h2 data-t="w_title">You’re invited to a game</h2><p data-t="w_other" id="text">A friend wants to play five in a row with you. You play right here in the browser. There is nothing to install.</p><p class="fel" id="fel" role="alert"></p></div>
+    <div id="knappar"></div>
+    <p class="fint"><span id="fint" data-t="w_fine_other">Free. Ages 13 and up. The app is available for Android.</span><br><a href="/femirad/villkor.html" data-t="settings_terms">Terms of service</a> <a href="/femirad/integritet.html" data-t="settings_privacy_policy">Privacy policy</a></p>
+  </div>
+</main>
+<div id="spel">
+  <canvas id="duk" tabindex="0" role="application"></canvas>
+  <div id="uppe"><div class="status"><div class="spelare" id="jag"></div><b id="tur" role="status"></b><div class="spelare" id="vannen"></div></div><div id="lapp" role="status" hidden></div></div>
+  <div id="val" hidden></div>
+  <div id="nere"><button type="button" class="knapp liten" id="meny"><b></b></button><button type="button" class="knapp liten" id="hela"><b></b></button><button type="button" class="knapp" id="lagg" disabled><b></b></button><button type="button" class="knapp" id="igen" hidden><b></b></button></div>
+</div>
+<div id="ruta" hidden></div>
+<script type="module">
+const TEXTS = {"en":{"app_name":"Five in a Row","loading":"Loading…","settings_privacy_policy":"Privacy policy","settings_terms":"Terms of service","toast_no_connection":"Couldn't reach the server. Check your connection and try again.","w_title":"You’re invited to a game","w_android":"A friend wants to play five in a row with you. Get the app, and the game opens when you start it.","w_other":"A friend wants to play five in a row with you. You play right here in the browser. There is nothing to install.","w_get":"Get it on Google Play","w_have":"I have the app","w_browser":"Play in the browser","w_fine_android":"Free. Ages 13 and up. The app shows ads between games.","w_fine_other":"Free. Ages 13 and up. The app is available for Android.","w_bad_title":"The link is incomplete","w_bad":"Ask your friend to send it again, or copy the whole link from the message.","w_gone":"It has expired, been removed or been used by someone else. If you have already started playing, open the link in the browser you used then. Otherwise, ask your friend for a new one.","w_computer":"Play the computer","w_save_title":"How to get back","w_save":"The game stays on this link. Open it in the same browser when you want to continue. You won’t be notified when it’s your turn.","w_ok":"Got it","w_on":"on","w_off":"off","w_share":"Come and play five in a row"},"sv":{"app_name":"Fem i rad","loading":"Laddar…","settings_privacy_policy":"Integritetspolicy","settings_terms":"Användarvillkor","toast_no_connection":"Det gick inte att nå servern. Kontrollera anslutningen och försök igen.","w_title":"Du är inbjuden till ett parti","w_android":"En vän vill spela fem i rad med dig. Hämta appen, så öppnas partiet när du startar den.","w_other":"En vän vill spela fem i rad med dig. Du spelar direkt här i webbläsaren och behöver inte installera något.","w_get":"Hämta på Google Play","w_have":"Jag har appen","w_browser":"Spela i webbläsaren","w_fine_android":"Gratis. Från 13 år. Appen visar annonser mellan partierna.","w_fine_other":"Gratis. Från 13 år. Appen finns för Android.","w_bad_title":"Länken är inte komplett","w_bad":"Be din vän skicka den igen, eller kopiera hela länken ur meddelandet.","w_gone":"Den har gått ut, tagits bort eller använts av någon annan. Har du redan börjat spela öppnar du länken i samma webbläsare som då. Annars kan du be din vän om en ny.","w_computer":"Spela mot datorn","w_save_title":"Så hittar du tillbaka","w_save":"Partiet finns kvar på den här länken. Öppna den i samma webbläsare när du vill fortsätta. Du får ingen notis när det är din tur.","w_ok":"Jag förstår","w_on":"på","w_off":"av","w_share":"Kom och spela fem i rad"},"ko":{"app_name":"오목","loading":"불러오는 중…","settings_privacy_policy":"개인정보처리방침","settings_terms":"이용약관","toast_no_connection":"서버에 연결할 수 없어요. 인터넷 연결을 확인하고 다시 시도해 주세요.","w_title":"대국에 초대받았어요","w_android":"친구가 오목을 함께 두고 싶어 해요. 앱을 설치하고 실행하면 대국이 열려요.","w_other":"친구가 오목을 함께 두고 싶어 해요. 설치 없이 이 브라우저에서 바로 둘 수 있어요.","w_get":"Google Play에서 설치","w_have":"앱이 있어요","w_browser":"브라우저에서 두기","w_fine_android":"무료. 13세 이상. 앱에서는 대국 사이에 광고가 나와요.","w_fine_other":"무료. 13세 이상. 앱은 Android용이에요.","w_bad_title":"링크가 완전하지 않아요","w_bad":"친구에게 다시 보내 달라고 하거나, 메시지의 링크 전체를 복사해 주세요.","w_gone":"초대가 만료되었거나 삭제되었거나 다른 사람이 사용했어요. 이미 대국을 시작했다면 그때 쓴 브라우저에서 링크를 열어 주세요. 아니면 친구에게 새 링크를 부탁해 주세요.","w_computer":"컴퓨터와 두기","w_save_title":"다시 들어오는 방법","w_save":"대국은 이 링크에 그대로 남아 있어요. 이어서 두려면 같은 브라우저에서 링크를 열어 주세요. 내 차례가 되어도 알림은 오지 않아요.","w_ok":"알겠어요","w_on":"켜짐","w_off":"꺼짐","w_share":"오목 한 판 둬요"},"ja":{"app_name":"五目並べ","loading":"読み込み中…","settings_privacy_policy":"プライバシーポリシー","settings_terms":"利用規約","toast_no_connection":"サーバーに接続できませんでした。通信状況を確認して、もう一度お試しください。","w_title":"対局への招待が届いています","w_android":"友だちが五目並べに誘っています。アプリを入れて起動すると、対局が開きます。","w_other":"友だちが五目並べに誘っています。インストールせずに、このブラウザですぐに対局できます。","w_get":"Google Playで入手","w_have":"アプリを持っています","w_browser":"ブラウザで対局する","w_fine_android":"無料。13歳以上。アプリでは対局の合間に広告が表示されます。","w_fine_other":"無料。13歳以上。アプリはAndroid版があります。","w_bad_title":"リンクが途中で切れています","w_bad":"友だちにもう一度送ってもらうか、メッセージのリンク全体をコピーしてください。","w_gone":"期限切れか、取り消されたか、ほかの人が使用済みです。すでに対局を始めている場合は、そのとき使ったブラウザでリンクを開いてください。そうでなければ、友だちに新しいリンクを頼んでください。","w_computer":"コンピューターと対局","w_save_title":"対局に戻るには","w_save":"対局はこのリンクに残ります。続けるときは、同じブラウザでリンクを開いてください。自分の番になっても通知は届きません。","w_ok":"わかりました","w_on":"オン","w_off":"オフ","w_share":"五目並べで対局しよう"},"zh-TW":{"app_name":"五子棋","loading":"載入中…","settings_privacy_policy":"隱私權政策","settings_terms":"服務條款","toast_no_connection":"無法連上伺服器。請檢查網路連線後再試一次。","w_title":"你收到一場對局邀請","w_android":"朋友想和你下五子棋。安裝 App 後打開，就會進入對局。","w_other":"朋友想和你下五子棋。不必安裝，直接在這個瀏覽器就能下。","w_get":"前往 Google Play 下載","w_have":"我已有 App","w_browser":"在瀏覽器下棋","w_fine_android":"免費。適合 13 歲以上。App 會在對局之間顯示廣告。","w_fine_other":"免費。適合 13 歲以上。App 提供 Android 版。","w_bad_title":"連結不完整","w_bad":"請朋友再傳一次，或從訊息複製完整的連結。","w_gone":"邀請已過期、被移除，或已被其他人使用。如果你已經開始下棋，請用當時的瀏覽器開啟連結。否則請向朋友要一個新的連結。","w_computer":"和電腦對局","w_save_title":"如何回到對局","w_save":"對局會保留在這個連結。想繼續時，請用同一個瀏覽器開啟。輪到你時不會收到通知。","w_ok":"知道了","w_on":"開","w_off":"關","w_share":"來下一盤五子棋"}}, FILES = {"spela.js":"/assets/spela/spela.js?v=007ee5d1","topp.webp":"/assets/spela/topp.webp?v=2c494d3f","svart.webp":"/assets/spela/svart.webp?v=7fb44290","vit.webp":"/assets/spela/vit.webp?v=11884fdb","svart-ring.webp":"/assets/spela/svart-ring.webp?v=ef0fec4c","vit-ring.webp":"/assets/spela/vit-ring.webp?v=9d9392e9","sten1.mp3":"/assets/spela/sten1.mp3?v=9c06f45d","sten2.mp3":"/assets/spela/sten2.mp3?v=b67a331c","sten3.mp3":"/assets/spela/sten3.mp3?v=51b661f9","en.json":"/assets/spela/en.json?v=f82505f0","sv.json":"/assets/spela/sv.json?v=eef2e183","ko.json":"/assets/spela/ko.json?v=44473703","ja.json":"/assets/spela/ja.json?v=e2cdf323","zh-TW.json":"/assets/spela/zh-TW.json?v=705fe5ec","ask.webp":"/assets/tra/ask.webp","bord.webp":"/assets/tra/bord.webp"};
+const $ = (s) => document.querySelector(s), langs = Object.keys(TEXTS);
+// Språket följer webbläsaren, som i appen. #ko, #ja … för att prova.
+const pick = (l) => langs.find((x) => x === l) || langs.find((x) => x.split("-")[0] === l.split("-")[0]);
+const lang = [location.hash.slice(1), ...(navigator.languages || [navigator.language])].filter(Boolean).map(pick).find(Boolean) || "en";
+const t = TEXTS[lang], code = location.search.slice(1).split("&")[0].toLowerCase(), android = /Android/i.test(navigator.userAgent);
+document.documentElement.lang = lang;
+document.title = t.app_name;
+if (android) { $("#text").dataset.t = "w_android"; $("#fint").dataset.t = "w_fine_android"; }
+const valid = /^[0-9a-f]{12}$/.test(code);
+if (!valid) { $("h2").dataset.t = "w_bad_title"; $("#text").dataset.t = "w_bad"; }
+for (const e of document.querySelectorAll("[data-t]")) e.textContent = t[e.dataset.t];
+
+const play = "https://play.google.com/store/apps/details?id=com.klokr.femirad" + (valid ? "&referrer=" + encodeURIComponent("bord=" + code) : "");
+const add = (text, className, go) => { const b = document.createElement(typeof go === "string" ? "a" : "button"); b.className = className; b.append(Object.assign(document.createElement("b"), { textContent: text })); if (typeof go === "string") b.href = go; else { b.type = "button"; b.onclick = () => go(b); } $("#knappar").append(b); return b; };
+async function start(b) {
+  const label = b?.textContent;
+  if (b) { b.disabled = true; b.firstChild.textContent = t.loading; }
+  $("#fel").textContent = "";
+  try { await (await import(FILES["spela.js"])).start({ lang, code, files: FILES }); }
+  catch (e) { console.error(e); $("#fel").textContent = t.toast_no_connection; }
+  document.body.classList.remove("laddar");
+  if (b) { b.disabled = false; b.firstChild.textContent = label; }
+}
+let browser;
+if (android) {
+  add(t.w_get, "knapp", play);
+  if (valid) {
+    add(t.w_have, "knapp", `intent://klokr.se${location.pathname}?${code}#Intent;scheme=https;package=com.klokr.femirad;S.browser_fallback_url=${encodeURIComponent(play)};end`);
+    browser = add(t.w_browser, "lank", start);
+  }
+} else if (valid) browser = add(t.w_browser, "knapp", start);
+
+// Den som redan spelar här kommer direkt till partiet.
+let mine = false;
+try { mine = valid && localStorage.getItem("spela-" + code) === "1"; } catch { /* privat läge */ }
+if (mine) { document.body.classList.add("laddar"); start(browser); }
+const late = new Promise((ok) => setTimeout(ok, 2500)), picture = new Image();
+picture.src = innerWidth < 600 ? FILES["topp.webp"] : "/assets/spel/brade.webp";
+const css = document.querySelector("link[rel=stylesheet]"), styled = css.sheet ? 0 : new Promise((ok) => { css.onload = css.onerror = ok; });
+await styled; // utan stilmallen visas inget
+await Promise.race([late, Promise.all([document.fonts.load('20px "Kaisei Bran"'), document.fonts.load("500 16px Kaisei"), picture.decode().catch(() => {})])]);
+document.body.classList.add("klar");
+</script>
+</body></html>

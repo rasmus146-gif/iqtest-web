@@ -19,5 +19,17 @@
         "D8:F0:8D:CF:37:A9:A5:46:8D:BB:56:37:79:6D:11:49:CA:DD:7D:4A:E8:C3:B1:71:FE:D2:4D:F6:52:FB:56:A5"
       ]
     }
+  },
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.klokr.femirad",
+      "sha256_cert_fingerprints": [
+        "FA:D8:3C:58:5F:CF:DB:31:0F:E9:DE:9E:3D:09:21:48:B7:05:34:9E:1C:BB:7B:21:2B:30:EF:1C:DD:41:C7:5F",
+        "44:F7:43:0F:2D:FC:0B:A1:15:13:0C:5C:FC:74:83:21:7A:10:62:03:45:23:B8:AE:93:24:7E:65:D0:46:77:07",
+        "9F:C3:25:11:8F:8C:8F:34:D3:73:0B:8F:43:E4:00:D8:10:1F:28:0F:61:9F:B8:A9:23:E1:ED:17:9F:79:79:E0"
+      ]
+    }
   }
 ]

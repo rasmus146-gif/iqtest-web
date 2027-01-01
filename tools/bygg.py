@@ -47,6 +47,7 @@ T = {
             ("dagens", "Dagens utmaning", "Fem frågor, samma för alla"), ("utmana", "Utmana en vän", "Samma tolv frågor. Högst IQ vinner."), ("topplista", "Topplista", "Ta en plats på veckans pall")],
   f_bilder=[("vinst", "Fem i rad på träbräde i 3D"), ("analys", "Se var du kunde ha vunnit"), ("skolan", "Lär dig spela och se din stil"), ("problem", "Ett nytt problem varje dag"),
             ("renju", "Renju med alla förbud"), ("niva", "Tio nivåer mot datorn"), ("lobby", "Hitta ett bord eller öppna ett eget"), ("start", "Ensam, ihop eller online")],
+  f_braden=("Välj bräde", "Med svarta och vita eller blå och röda stenar.", ["Ask", "Körsbär", "Valnöt", "Marmor", "Filt"]),
   k_text=[("Mät", ["IQ-test: 24 frågor på 10 minuter. Du får ett IQ-värde och en profil över fyra förmågor: spatial, numerisk, verbal och logisk.",
                    "Utökat test: 40 frågor och en rapport om dina styrkor, ditt tempo och dina felmönster.",
                    "Förmågeanalys: se hur du utvecklas över tid och var du är starkast och svagast."]),
@@ -60,11 +61,11 @@ T = {
   f_text=[("Spela på ditt sätt", ["Mot datorn på tio nivåer, från lugn nybörjare till nivå 10, som sällan missar ett hot. Slår du den får du en pokal bredvid ditt namn.",
                                   "Två på samma telefon, perfekt på bussen eller vid köksbordet.",
                                   "Online mot spelare på din nivå: snabbt parti med en minut per drag, eller långsamt parti där du gör ditt drag när du har tid.",
-                                  "Med en kompis bredvid dig: skapa en QR-kod och låt kompisen skanna den."]),
+                                  "Med en vän: skicka en länk. Den som inte har appen kan spela direkt i webbläsaren. Sitter ni bredvid varandra räcker en QR-kod."]),
           ("Välj regler", ["Klassiskt: oändligt bräde, fem eller fler i rad vinner.",
-                           "Renju: 15×15, där svart inte får göra dubbel trea, dubbel fyra eller fler än fem i rad. Förbjudna punkter markeras på brädet.",
-                           "Turnering: 19×19, exakt fem i rad, öppningen Swap2 och betänketid med byo-yomi.",
-                           "Egna regler: välj bräde, öppning och klocka, och spara dem till nästa gång.",
+                           "Renju: 15×15, där svart inte får göra dubbel trea, dubbel fyra eller fler än fem i rad. Förbjudna punkter markeras på brädet. Alla Renjuförbundets öppningar finns: RIF, Yamaguchi, Soosõrv, Taraguchi och Sakata.",
+                           "Turnering: 15×15 eller 19×19, exakt fem i rad, öppningen Swap2 och betänketid med byo-yomi.",
+                           "Egna regler: välj bräde, öppning (fri, Swap, Swap2, Pro eller Pro2) och klocka, och spara dem till nästa gång.",
                            "Öppna ett bord i lobbyn med dina regler eller sätt dig vid någon annans."]),
           ("Bli bättre", ["Skolan: nybörjare lär sig grunderna i fem korta lektioner och ett första parti med hjälp på vägen. Det finns även en lektion i renju.",
                           "Din stil: se om du är anfallare eller försvarare, vilka hot du stoppar och vilka du missar. Övningarna väljs efter det du missar, ibland ur dina egna partier.",
@@ -125,6 +126,7 @@ T = {
             ("dagens", "Daily puzzle", "Five questions, the same for everyone"), ("utmana", "Challenge a friend", "Same questions. Highest IQ wins."), ("topplista", "Leaderboard", "Make this week’s podium")],
   f_bilder=[("vinst", "Five in a row on a 3D wooden board"), ("analys", "See where you could have won"), ("skolan", "Learn to play and see your style"), ("problem", "A new puzzle every day"),
             ("renju", "Renju with every forbidden move"), ("niva", "Ten levels against the computer"), ("lobby", "Find a table or open your own"), ("start", "Solo, together or online")],
+  f_braden=("Choose your board", "With black and white or blue and red stones.", ["Ash", "Cherry", "Walnut", "Marble", "Felt"]),
   k_text=[("Measure", ["IQ test: 24 questions in 10 minutes. You get an IQ score and a profile of four abilities: spatial, numerical, verbal and logical.",
                        "Extended test: 40 questions and a report on your strengths, your pace and your error patterns.",
                        "Ability analysis: follow your progress over time and see where you are strongest and weakest."]),
@@ -138,11 +140,11 @@ T = {
   f_text=[("Play your way", ["Against the computer on ten levels, from a relaxed beginner to a level 10 that punishes every mistake. Beat it and you get a trophy next to your name.",
                              "Two players on one phone, perfect on the bus or at the kitchen table.",
                              "Online against players at your level: a quick game with one minute per move, or a slow game where you move when you have time.",
-                             "With a friend next to you: create a QR code and let your friend scan it."]),
+                             "With a friend: send a link. Friends without the app can play right in the browser. If you’re sitting together, a QR code is all you need."]),
           ("Choose your rules", ["Classic: endless board, five or more in a row wins.",
-                                 "Renju: 15×15, where Black can’t make a double three, a double four, or six or more in a row. Forbidden points are marked on the board.",
-                                 "Tournament: 19×19, exactly five in a row, Swap2 opening and a byo-yomi clock.",
-                                 "Custom rules: pick the board, the opening and the clock, and save them for next time.",
+                                 "Renju: 15×15, where Black can’t make a double three, a double four, or six or more in a row. Forbidden points are marked on the board. All the Renju federation’s openings are here: RIF, Yamaguchi, Soosõrv, Taraguchi and Sakata.",
+                                 "Tournament: 15×15 or 19×19, exactly five in a row, Swap2 opening and a byo-yomi clock.",
+                                 "Custom rules: pick the board, the opening (free, Swap, Swap2, Pro or Pro2) and the clock, and save them for next time.",
                                  "Open a table in the lobby with your rules, or sit down at someone else’s."]),
           ("Get better", ["School: beginners learn the basics in five short lessons and a first game with tips along the way. There’s a renju lesson too.",
                           "Your style: see whether you’re an attacker or a defender, which threats you block and which ones you miss. Practice is picked from what you miss, sometimes from your own games.",
@@ -343,6 +345,15 @@ def provet(l):
     return f'''<div class="prov" data-prov data-text='{text}'><p class="p-laddar">{t["laddar"]}</p><noscript>{t["noscript"]}</noscript></div>'''
 
 
+TEMAN = ("ask", "korsbar", "valnot", "marmor", "filt")   # Femirad/app/src/main/res/drawable-nodpi/look_*_bw.webp i 520 × 453
+
+
+def braden(l):
+    h, p, namn = T[l]["f_braden"]
+    f = "".join(f'<figure><figcaption><span>{n}</span></figcaption><img src="/assets/spel/tema-{b}.webp" width="520" height="453" alt="{h}: {n.lower()}" loading="lazy" decoding="async"></figure>' for b, n in zip(TEMAN, namn))
+    return f'<div class="wrap braden-ord"><h2>{h}</h2><p>{p}</p></div>\n        <div class="remsa braden" tabindex="0" role="region" aria-label="{h}">{f}</div>'
+
+
 def innehall(l, app):
     t = T[l]
     k = "".join(f'<figure><figcaption><small>{e}</small>{h}</figcaption>{tele(l, "klokr", b, h)}</figure>' for b, e, h in t["k_bilder"])
@@ -361,6 +372,7 @@ def innehall(l, app):
       {KANT}
       <div class="lager">
         <div class="remsa" tabindex="0" role="region" aria-label="{t["bilder"]}: {t["namn"][1]}">{f}</div>
+        {braden(l)}
         <div class="wrap tre fyra">{ft}</div>
         <p class="wrap lankar">{G[l]["lankar"]}</p>
       </div>

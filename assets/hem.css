@@ -329,6 +329,15 @@ html:has([data-app="1"]), body[data-app="1"], .om-papper, [data-app="1"] .slut {
 .om-papper figure:nth-child(even) figcaption { --bit: url("/assets/tra/skylt2.webp"); }
 .om-papper .tele { border-color: #100F0F; background: #100F0F; box-shadow: 14px 20px 34px rgba(10, 4, 0, .62), 3px 5px 9px rgba(10, 4, 0, .5); }
 
+/* De fem brädena */
+.braden-ord { margin-top: 34px; text-align: center; }
+.braden-ord h2 { margin: 0 0 8px; font: 400 clamp(27px, 4vw, 36px)/1.2 "Kaisei Bran", Georgia, serif; }
+.braden-ord p { margin: 0; font-size: 17px; line-height: 1.5; }
+.om-papper .braden figure { flex-basis: min(66vw, 236px); }
+.om-papper .braden figcaption { margin-bottom: 30px; }
+@media (min-width: 900px) { .om-papper .braden { gap: 24px; } .om-papper .braden figure { flex: 1 1 0; min-width: 0; } }
+.braden img { display: block; width: 100%; height: auto; border-radius: 4px; box-shadow: 14px 20px 34px rgba(10, 4, 0, .62), 3px 5px 9px rgba(10, 4, 0, .5); }
+
 /* Texten på papper */
 .om-papper .tre section, .legal.lappen { position: relative; isolation: isolate; color: var(--kol); }
 .om-papper .tre section { padding: 30px 30px 34px; }

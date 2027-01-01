@@ -1,7 +1,7 @@
 {
   "sv": {
     "w_title": "Du är inbjuden till ett parti",
-    "w_android": "En vän vill spela fem i rad med dig. Hämta appen, så öppnas partiet när du startar den.",
+    "w_android": "En vän vill spela fem i rad med dig. Hämta appen, så öppnas partiet när du startar den. Annars trycker du på länken igen.",
     "w_other": "En vän vill spela fem i rad med dig. Du spelar direkt här i webbläsaren och behöver inte installera något.",
     "w_get": "Hämta på Google Play",
     "w_have": "Jag har appen",
@@ -21,7 +21,7 @@
   },
   "en": {
     "w_title": "You\u2019re invited to a game",
-    "w_android": "A friend wants to play five in a row with you. Get the app, and the game opens when you start it.",
+    "w_android": "A friend wants to play five in a row with you. Get the app, and the game opens when you start it. If it doesn\u2019t, tap the link again.",
     "w_other": "A friend wants to play five in a row with you. You play right here in the browser. There is nothing to install.",
     "w_get": "Get it on Google Play",
     "w_have": "I have the app",
@@ -41,7 +41,7 @@
   },
   "ko": {
     "w_title": "대국에 초대받았어요",
-    "w_android": "친구가 오목을 함께 두고 싶어 해요. 앱을 설치하고 실행하면 대국이 열려요.",
+    "w_android": "친구가 오목을 함께 두고 싶어 해요. 앱을 설치하고 실행하면 대국이 열려요. 열리지 않으면 링크를 다시 눌러 주세요.",
     "w_other": "친구가 오목을 함께 두고 싶어 해요. 설치 없이 이 브라우저에서 바로 둘 수 있어요.",
     "w_get": "Google Play에서 설치",
     "w_have": "앱이 있어요",
@@ -61,7 +61,7 @@
   },
   "ja": {
     "w_title": "対局への招待が届いています",
-    "w_android": "友だちが五目並べに誘っています。アプリを入れて起動すると、対局が開きます。",
+    "w_android": "友だちが五目並べに誘っています。アプリを入れて起動すると、対局が開きます。開かないときは、もう一度リンクをタップしてください。",
     "w_other": "友だちが五目並べに誘っています。インストールせずに、このブラウザですぐに対局できます。",
     "w_get": "Google Playで入手",
     "w_have": "アプリを持っています",
@@ -81,7 +81,7 @@
   },
   "zh-TW": {
     "w_title": "你收到一場對局邀請",
-    "w_android": "朋友想和你下五子棋。安裝 App 後打開，就會進入對局。",
+    "w_android": "朋友想和你下五子棋。安裝 App 後打開，就會進入對局。如果沒有，請再點一次連結。",
     "w_other": "朋友想和你下五子棋。不必安裝，直接在這個瀏覽器就能下。",
     "w_get": "前往 Google Play 下載",
     "w_have": "我已有 App",

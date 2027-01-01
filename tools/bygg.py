@@ -192,6 +192,7 @@ JUR = {"klokr": {"sv": ["/sv/privacy_policy.html", "/sv/terms.html", "/radera_ko
        "femirad": {l: [f"/femirad/{s}.html#{l}" for s in ("integritet", "villkor", "radera")] for l in ("sv", "en")}}
 APPAR = ("klokr", "femirad")
 IQ = 2
+FORBUNDET = '<p class="wrap lankar">Vill du spela vid ett riktigt bräde finns <a href="https://renju.se/">Svenska Renjuförbundet</a>.</p>'
 
 
 # ---------- Delarna ----------
@@ -356,6 +357,7 @@ def innehall(l, app):
       <div class="lager">
         <div class="remsa" tabindex="0" role="region" aria-label="{t["bilder"]}: {t["namn"][1]}">{f}</div>
         <div class="wrap tre fyra">{ft}</div>
+        {FORBUNDET if l == "sv" else ""}
       </div>
     </div>'''
 

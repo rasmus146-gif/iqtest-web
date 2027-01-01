@@ -357,3 +357,6 @@ html:has([data-app="1"]), body[data-app="1"], .om-papper, [data-app="1"] .slut {
 [data-app="1"] .docka a { color: var(--dov); }
 [data-app="1"] .docka a[aria-current] { color: var(--kol); }
 [data-app="1"] .glid { border-radius: 8px; background: url("/assets/tra/ask.webp") 30% 40% / 620px; }
+
+.lankar { margin-top: 40px; color: var(--ljus); font-size: 16.5px; }
+.lankar a { color: var(--ljus); text-underline-offset: 4px; }

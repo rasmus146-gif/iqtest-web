@@ -297,13 +297,26 @@ html:has([data-app="1"]), body[data-app="1"], .om-papper, [data-app="1"] .slut {
 
 /* Telefonen: brädet överst, sedan framkanten och bordet med texten. Datorn: allt på samma bord. */
 @media (max-width: 899px) {
-  .varld.papper .inre { padding-left: calc(var(--sidled) + 12px); }
-  .papper .ord::before { content: ""; position: absolute; z-index: -2; inset: -24px calc(-1 * var(--sidled)) -104px calc(-1 * var(--sidled) - 4px); background: var(--bord) var(--morker); }
-  .papper .ord::after { content: ""; position: absolute; z-index: -1; left: calc(-1 * var(--sidled) - 4px); right: calc(-1 * var(--sidled)); top: -66px; height: 100px; }
+  /* Kanten är glimten av brädet på Klokrs sida. Framme i Fem i rad glider den undan, så att brädet får hela bredden. */
+  .stolpe { transform: translateX(calc(max(0, var(--p) - .75) * -4 * 92px)); }
+  .rivduk { left: 0; }
+  .varld.papper:not(.parti) .rivduk { bottom: -120px; }   /* brädets mitt ligger på 27 % av höjden: högre duk flyttar ner det under statusbiten */
+  .varld.papper .inre { padding-left: var(--sidled); }
+  /* Brädet ska ha minst halva skärmen: appens namn står i dockan, och beskrivningen kommer först under svepet. */
+  .papper .vilken, .papper:not(.parti) .pitch { display: none; }   /* spelsidornas beskrivning är uppgiften och ska synas */
+  .parti .pitch { text-align: center; text-wrap: balance; margin-left: auto; margin-right: auto; }
+  .papper .skylt { padding: 13px 12px; margin: 0 10px 40px; text-align: center; }
+  .papper .rubrik { font-size: clamp(25px, 7.5vw, 36px); }
+  .papper:not(.parti) .status { top: 78px; }
+  .papper .knapp { display: flex; margin: 0 auto; width: fit-content; }
+  .papper .ord .fine { margin-top: 30px; text-align: center; }
+  .papper .ord::before { content: ""; position: absolute; z-index: -2; inset: -24px calc(-1 * var(--sidled)) -104px; background: var(--bord) var(--morker); }
+  .papper .ord::after { content: ""; position: absolute; z-index: -1; left: calc(-1 * var(--sidled)); right: calc(-1 * var(--sidled)); top: -66px; height: 100px; }
   .om-papper .kant { display: none; }
   .papper .ord { padding-top: 16px; }
 }
-@media (max-width: 899px) and (max-height: 760px) { .papper .vilken, .papper .fine { display: none; } .papper .ord { padding-top: 6px; } .papper .skylt { padding: 11px 18px 10px; margin-bottom: 36px; } .papper .rubrik { font-size: clamp(25px, 7.4vw, 32px); } .papper .pitch { font-size: 15px; line-height: 1.42; margin: 0 0 12px; } .papper .knapp { min-height: 50px; margin-bottom: 14px; } .status { top: 62px; } }
+@media (max-width: 899px) and (max-height: 760px) { .papper .vilken, .papper .fine { display: none; } .papper .ord { padding-top: 6px; } .papper .skylt { padding: 11px 12px 10px; margin-bottom: 36px; } .papper .rubrik { font-size: clamp(25px, 7.4vw, 32px); } .papper .pitch { font-size: 15px; line-height: 1.42; margin: 0 0 12px; } .papper .knapp { min-height: 50px; margin-bottom: 14px; } .status { top: 66px; } }
+@media (max-width: 899px) and (max-height: 830px) { .natt .ord .fine { display: none; } }
 @media (min-width: 900px) {
   .rivduk { background-image: url("/assets/spel/brade.webp"); background-position: 72% 42%; }
   .varld.papper .inre { --vp: max(calc(var(--gutter) + 34px), var(--sidled)); z-index: 2; padding-left: var(--vp); padding-bottom: 120px; grid-template-columns: calc(45% - var(--vp) * .55) 1fr; }
@@ -328,6 +341,9 @@ html:has([data-app="1"]), body[data-app="1"], .om-papper, [data-app="1"] .slut {
 .om-papper figcaption { --bit: url("/assets/tra/skylt.webp"); --luft: -25.8% -24% -122.6% -6.4%; flex: none; min-height: 62px; margin: 0 0 46px; padding: 4px 14px; align-items: center; justify-content: center; font-size: 18.5px; line-height: 1.2; }
 .om-papper figure:nth-child(even) figcaption { --bit: url("/assets/tra/skylt2.webp"); }
 .om-papper .tele { border-color: #100F0F; background: #100F0F; box-shadow: 14px 20px 34px rgba(10, 4, 0, .62), 3px 5px 9px rgba(10, 4, 0, .5); }
+
+.pitch-under { display: none; }
+@media (max-width: 899px) { .pitch-under { display: block; margin: 4px auto 14px; font-size: 18px; line-height: 1.55; text-align: center; text-wrap: balance; } }
 
 /* De fem brädena */
 .braden-ord { margin-top: 34px; text-align: center; }

@@ -371,6 +371,7 @@ def innehall(l, app):
     <div class="om om-papper" data-for="1"{"" if app else " hidden"}>
       {KANT}
       <div class="lager">
+        <p class="wrap pitch-under">{t["p"][1]}</p>
         <div class="remsa" tabindex="0" role="region" aria-label="{t["bilder"]}: {t["namn"][1]}">{f}</div>
         {braden(l)}
         <div class="wrap tre fyra">{ft}</div>

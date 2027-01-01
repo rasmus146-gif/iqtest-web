@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="@lang@"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>@app_name@</title>
+<meta name="description" content="@w_other@">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#1D110A">
+<meta property="og:title" content="@w_share@"><meta property="og:description" content="@w_title@"><meta property="og:type" content="website">
+<meta property="og:image" content="https://klokr.se/assets/dela-femirad-@bild@.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/spel/femirad-ikon.webp">
+<link rel="preload" href="/assets/fonts/Kaisei-Bran.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="@spela.css@">
+<noscript><style>body { opacity: 1 !important; }</style></noscript>
+</head><body>
+<main id="inbjudan">
+  <div class="topp"><h1 class="bran" data-t="app_name">@app_name@</h1></div>
+  <div class="inne">
+    <div class="ark"><h2 data-t="w_title">@w_title@</h2><p data-t="w_other" id="text">@w_other@</p><p class="fel" id="fel" role="alert"></p></div>
+    <div id="knappar"></div>
+    <p class="fint"><span id="fint" data-t="w_fine_other">@w_fine_other@</span><br><a href="/femirad/villkor.html" data-t="settings_terms">@settings_terms@</a> <a href="/femirad/integritet.html" data-t="settings_privacy_policy">@settings_privacy_policy@</a></p>
+  </div>
+</main>
+<div id="spel">
+  <canvas id="duk" tabindex="0" role="application"></canvas>
+  <div id="uppe"><div class="status"><div class="spelare" id="jag"></div><b id="tur" role="status"></b><div class="spelare" id="vannen"></div></div><div id="lapp" role="status" hidden></div></div>
+  <div id="val" hidden></div>
+  <div id="nere"><button type="button" class="knapp liten" id="meny"><b></b></button><button type="button" class="knapp liten" id="hela"><b></b></button><button type="button" class="knapp" id="lagg" disabled><b></b></button><button type="button" class="knapp" id="igen" hidden><b></b></button></div>
+</div>
+<div id="ruta" hidden></div>
+<script type="module">
+const TEXTS = @texter@, FILES = @filer@;
+const $ = (s) => document.querySelector(s), langs = Object.keys(TEXTS);
+// Språket följer webbläsaren, som i appen. #ko, #ja … för att prova.
+const pick = (l) => langs.find((x) => x === l) || langs.find((x) => x.split("-")[0] === l.split("-")[0]);
+const lang = [location.hash.slice(1), ...(navigator.languages || [navigator.language])].filter(Boolean).map(pick).find(Boolean) || "en";
+const t = TEXTS[lang], code = location.search.slice(1).split("&")[0].toLowerCase(), android = /Android/i.test(navigator.userAgent);
+document.documentElement.lang = lang;
+document.title = t.app_name;
+if (android) { $("#text").dataset.t = "w_android"; $("#fint").dataset.t = "w_fine_android"; }
+const valid = /^[0-9a-f]{12}$/.test(code);
+if (!valid) { $("h2").dataset.t = "w_bad_title"; $("#text").dataset.t = "w_bad"; }
+for (const e of document.querySelectorAll("[data-t]")) e.textContent = t[e.dataset.t];
+
+const play = "https://play.google.com/store/apps/details?id=com.klokr.femirad" + (valid ? "&referrer=" + encodeURIComponent("bord=" + code) : "");
+const add = (text, className, go) => { const b = document.createElement(typeof go === "string" ? "a" : "button"); b.className = className; b.append(Object.assign(document.createElement("b"), { textContent: text })); if (typeof go === "string") b.href = go; else { b.type = "button"; b.onclick = () => go(b); } $("#knappar").append(b); return b; };
+async function start(b) {
+  const label = b?.textContent;
+  if (b) { b.disabled = true; b.firstChild.textContent = t.loading; }
+  $("#fel").textContent = "";
+  try { await (await import(FILES["spela.js"])).start({ lang, code, files: FILES }); }
+  catch (e) { console.error(e); $("#fel").textContent = t.toast_no_connection; }
+  document.body.classList.remove("laddar");
+  if (b) { b.disabled = false; b.firstChild.textContent = label; }
+}
+let browser;
+if (android) {
+  add(t.w_get, "knapp", play);
+  if (valid) {
+    add(t.w_have, "knapp", `intent://klokr.se${location.pathname}?${code}#Intent;scheme=https;package=com.klokr.femirad;S.browser_fallback_url=${encodeURIComponent(play)};end`);
+    browser = add(t.w_browser, "lank", start);
+  }
+} else if (valid) browser = add(t.w_browser, "knapp", start);
+
+// Den som redan spelar här kommer direkt till partiet.
+let mine = false;
+try { mine = valid && localStorage.getItem("spela-" + code) === "1"; } catch { /* privat läge */ }
+if (mine) { document.body.classList.add("laddar"); start(browser); }
+const late = new Promise((ok) => setTimeout(ok, 2500)), picture = new Image();
+picture.src = innerWidth < 600 ? FILES["topp.webp"] : "/assets/spel/brade.webp";
+await Promise.race([late, Promise.all([document.fonts.load('20px "Kaisei Bran"'), document.fonts.load("500 16px Kaisei"), picture.decode().catch(() => {})])]);
+document.body.classList.add("klar");
+</script>
+</body></html>
